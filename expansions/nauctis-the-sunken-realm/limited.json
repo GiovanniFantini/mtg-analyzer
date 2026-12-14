@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "events": {
+    "draft": {
+      "id": "nau-booster-draft",
+      "name": "Nauctis Draft",
+      "kind": "draft",
+      "product": "booster",
+      "packsPerPlayer": 3,
+      "seats": 8,
+      "picksPerTurn": 1,
+      "directions": [
+        1,
+        -1,
+        1
+      ],
+      "minDeckSize": 40,
+      "maxCopies": null,
+      "extraBasicLands": true,
+      "mulligan": {
+        "kind": "london",
+        "handSize": 7,
+        "freeMulligans": 0
+      },
+      "sources": [
+        "https://magic.wizards.com/en/formats/booster-draft",
+        "https://magic.wizards.com/en/news/feature/collecting-nauctis-the-sunken-realm"
+      ]
+    },
+    "sealed": {
+      "id": "nau-booster-sealed",
+      "name": "Nauctis Sealed",
+      "kind": "sealed",
+      "product": "booster",
+      "packsPerPlayer": 6,
+      "seats": 1,
+      "picksPerTurn": 0,
+      "directions": [],
+      "minDeckSize": 40,
+      "maxCopies": null,
+      "extraBasicLands": true,
+      "mulligan": {
+        "kind": "london",
+        "handSize": 7,
+        "freeMulligans": 0
+      },
+      "sources": [
+        "https://magic.wizards.com/en/formats/sealed-deck",
+        "https://magic.wizards.com/en/news/feature/collecting-nauctis-the-sunken-realm"
+      ]
+    }
+  }
+}

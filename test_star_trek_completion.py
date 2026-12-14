@@ -23,11 +23,12 @@ class CompletionTests(unittest.TestCase):
   for c in cards:
    if c['basic']:
     self.assertNotIn('limitedAnalysis',c['prospects']);self.assertEqual(c['prospects']['limitedApplicability']['status'],'mana_base_not_power_ranked')
- def test_diagnostic_values_survive_but_cannot_sort_catalog(self):
+ def test_public_events_replace_early_access_without_changing_bots(self):
   d=catalog_data(self.expansion)
-  self.assertEqual(d['catalogPerformance'],{'draft':[],'sealed':[]})
-  self.assertEqual(d['catalogWinRates']['cards'],{})
-  self.assertFalse(any(c.get('untappedPickOrder') for c in d['cards']))
+  self.assertEqual(len(d['catalogPerformance']['draft']),2)
+  self.assertEqual(len(d['catalogPerformance']['sealed']),1)
+  self.assertEqual(len(d['catalogWinRates']['cards']),336)
+  self.assertEqual(sum(bool(c.get('untappedPickOrder')) for c in d['cards']),336)
   self.assertTrue(any(c.get('untappedPickOrder') for c in self.expansion.cards))
   self.assertIn('denominatori GIH',d['statisticsNotice'])
   self.assertEqual(len(self.expansion.data['statistics']['draft'].get('cards',[])),0)
@@ -54,23 +55,22 @@ class CompletionTests(unittest.TestCase):
    self.assertEqual(sum(sum(values.values()) for values in coverage['tierDistribution'][k].values()),336)
   self.assertIn('fine turno avversario',cards['Collation Trimatrix']['prospects']['limitedAnalysis']['sealed']['note'])
  def test_current_legality_is_not_a_tournament_result(self):
-  source={r['catalogId']:r for r in read(ROOT/'research/star-trek-20261109/legalities.json')['cards']}
+  source={r['oracleId']:r for r in read(ROOT/'research/star-trek-20261214/observations.json')['cards']}
+  tournament_date=read(ROOT/'expansions/star-trek/cards.json')['tournamentResearchDate']
   for c in self.expansion.cards:
    self.assertEqual(c['legalities'],source[c['id']]['legalities'])
    for fmt,a in c['prospects']['formats'].items():
     if fmt in c['legalities']:self.assertEqual(a['legality'],c['legalities'][fmt])
-    if a.get('tournamentIndex'):self.assertEqual(a['tournamentIndex']['date'],'2026-10-28')
+    if a.get('tournamentIndex'):self.assertEqual(a['tournamentIndex']['date'],tournament_date)
  def test_offline_reintegration_preserves_current_revision(self):
-  import contextlib,io
+  import runpy
+  refresh=runpy.run_path(str(ROOT/'research/star-trek-20261214/refresh.py'))['integrate']
   original=importer.BASE
   with tempfile.TemporaryDirectory() as t:
    import shutil
-   target=Path(t);files=['cards','ratings','sources','statistics','guides','expansion']
+   target=Path(t);files=['cards','printings','prices','ratings','sources','statistics','guides','expansion']
    for name in files:shutil.copy2(original/(name+'.json'),target/(name+'.json'))
    before={name:(target/(name+'.json')).read_bytes() for name in files}
-   try:
-    importer.BASE=target
-    with contextlib.redirect_stdout(io.StringIO()):importer.main()
-    self.assertEqual(before,{name:(target/(name+'.json')).read_bytes() for name in files})
-   finally:importer.BASE=original
+   refresh(target)
+   self.assertEqual(before,{name:(target/(name+'.json')).read_bytes() for name in files})
 if __name__=='__main__':unittest.main()

@@ -2,6 +2,15 @@ import csv,gzip,tempfile,unittest,importlib.util
 from pathlib import Path
 from import_public_game_statistics import aggregate,match_card_rows,acquire,updated_limitations,MISSING_PUBLIC_DATA_NOTE,write_json_atomic
 class GameIdentityTests(unittest.TestCase):
+ def test_spaced_ellipsis_is_an_alias_not_an_extra_observation(self):
+  cards=[{'id':'one','name':'All Good Things...'}]
+  columns={'All Good Things . . .':{'games':10,'wins':6}}
+  rows,matched=match_card_rows(cards,{'cards':columns})
+  self.assertEqual(matched,set(columns))
+  self.assertEqual(rows[0]['metrics']['games'],10)
+  columns['All Good Things...']=columns['All Good Things . . .']
+  with self.assertRaisesRegex(ValueError,'Ambiguous'):
+   match_card_rows(cards,{'cards':columns})
  def test_rejected_replacement_preserves_the_previous_snapshot(self):
   from unittest.mock import patch
   with tempfile.TemporaryDirectory() as tmp:

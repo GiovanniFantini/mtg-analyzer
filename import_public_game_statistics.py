@@ -27,14 +27,19 @@ def write_json_atomic(path,value):
 def updated_limitations(notes):
     return [note for note in notes if note!=MISSING_PUBLIC_DATA_NOTE]
 
+def game_aliases(card):
+    aliases=identity_aliases(card)
+    # Arena logs can spell a trailing ellipsis with spaces between dots.
+    return aliases | {n[:-3].rstrip()+' . . .' for n in aliases if n.endswith('...')}
+
 def matching_fingerprint(cards):
-    identities=sorted((c['id'],c.get('oracleId'),sorted(identity_aliases(c))) for c in cards)
+    identities=sorted((c['id'],c.get('oracleId'),sorted(game_aliases(c))) for c in cards)
     return hashlib.sha256(json.dumps(identities,ensure_ascii=False).encode('utf-8')).hexdigest()
 
 def match_card_rows(cards,totals):
     names={name_key(n):n for n in totals['cards']};rows=[];matched=set();owners={}
     for c in cards:
-        candidates=[names[k] for k in sorted(identity_aliases(c)) if k in names]
+        candidates=[names[k] for k in sorted(game_aliases(c)) if k in names]
         if not candidates:continue
         if len(candidates)>1:raise ValueError('Ambiguous game-data aliases: '+c['id'])
         name=candidates[0];identity=c.get('oracleId') or name_key(c.get('full') or c['name'])
@@ -92,9 +97,10 @@ def acquire(manifest,event,out):
             cards=json.loads((root/'cards.json').read_text(encoding='utf-8'))['cards']
             if cached.get('matchingFingerprint')==matching_fingerprint(cards):return cached
         raise ValueError('Cached card matching predates the current method. Use a new dated --output directory; previous snapshots are preserved.')
-    url=f'https://17lands-public.s3.amazonaws.com/analysis_data/game_data/game_data_public.{code}.{event}.csv.gz'
+    url=f'https://data.17landscapes.com/analysis_data/game_data/game_data_public.{code}.{event}.csv.gz'
+    request=urllib.request.Request(url,headers={'User-Agent':'MTG-Analyzer-Research/1.0','Accept':'application/gzip'})
     try:
-        with urllib.request.urlopen(url,timeout=60) as response, tempfile.NamedTemporaryFile(suffix='.csv.gz',delete=False) as dest:
+        with urllib.request.urlopen(request,timeout=60) as response, tempfile.NamedTemporaryFile(suffix='.csv.gz',delete=False) as dest:
             digest=hashlib.sha256();size=0;last=response.headers.get('Last-Modified')
             while data:=response.read(1024*1024):digest.update(data);dest.write(data);size+=len(data)
             path=Path(dest.name)

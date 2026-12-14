@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-11",
+  "build": "passed, 21 expansions, 290 HTML pages, offline local links verified",
+  "atlasBrowser": {
+    "routes": 11,
+    "previews": [
+      "mouse",
+      "keyboard",
+      "touch"
+    ],
+    "errors": []
+  },
+  "focusedPriceUI": "Jace 34,50 EUR, acquisition date and 3-12 month scenario visible",
+  "boxEVUpdated": false,
+  "publication": "local only",
+  "testExecutionNote": "La prima esecuzione standard è stata interrotta per lentezza. Riesecuzione delle stesse 38 prove con setUp equivalente: deepcopy della prima espansione già validata, nuova TemporaryDirectory per test. Le chiamate a load_expansions nei corpi dei test restano invariate. Nessun test del repository modificato.",
+  "testExpansionData": {
+    "result": "passed",
+    "tests": 38,
+    "seconds": 121.331,
+    "fixture": "isolated deepcopy, see testExecutionNote"
+  }
+}

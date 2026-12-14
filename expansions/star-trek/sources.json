@@ -3329,6 +3329,2553 @@
         "url": "https://github.com/Senryoku/Draftmancer/blob/f2aeb566634b22fed933b8bcc8e196e414f9c1b5/src/BoosterFactory.ts",
         "retrieved": "2026-11-09",
         "context": "Modello pubblico di simulazione, con stime esplicite delle frequenze non pubblicate esattamente; licenza MIT."
+      },
+      {
+        "id": "worlds-32-20261116",
+        "publisher": "Wizards of the Coast / Magic.gg",
+        "author": "Frank Karsten; Wizards of the Coast",
+        "kind": "official-tournament-decklists-and-editorial-outlook",
+        "url": "https://magic.gg/news/magic-world-championship-32-standard-metagame-breakdown",
+        "retrieved": "2026-11-16",
+        "published": "2026-11-12",
+        "sourceUrls": [
+          "https://magic.gg/decklists/magic-world-championship-32-standard-decklists-a-l",
+          "https://magic.gg/decklists/magic-world-championship-32-standard-decklists-m-z",
+          "https://magic.gg/news/magic-world-championship-32-standard-metagame-breakdown",
+          "https://magic.gg/news/magic-world-championship-32-final-standings",
+          "https://magic.gg/news/magic-world-championship-32-top-8-players-and-decks"
+        ],
+        "coverage": "Tutte le 128 liste e le otto Top 8 verificate. Solo Standard. Piazzamenti complessivi Draft + Standard; nessuna WR causale delle carte.",
+        "rankCoverage": {
+          "publishedStandings": 127,
+          "matchedLists": 120,
+          "unmatchedPlayers": [
+            "Horie Toru",
+            "Jody Keith",
+            "Se̍k-un Khó͘",
+            "Samuel Pardee",
+            "Joseph Puglisi",
+            "Matthew Stefans",
+            "Ondřej Stráský",
+            "Robert Wagner Krankel"
+          ],
+          "note": "Nomi non coincidenti restano senza rank; tutte le otto liste Top 8 abbinate esattamente."
+        }
+      },
+      {
+        "id": "cardmarket-worlds-20261116",
+        "publisher": "Cardmarket",
+        "kind": "browser-product-listing",
+        "url": "https://www.cardmarket.com/en/Magic/Spoilers/Star-Trek",
+        "retrieved": "2026-11-16",
+        "coverage": "13 prodotti selezionati; minimo From EUR, qualsiasi finitura/lingua/condizione/paese; spedizione esclusa. Varianti e finiture separate non aggiornate."
+      },
+      {
+        "id": "cardmarket-guide-20261212",
+        "publisher": "Cardmarket",
+        "retrieved": "2026-12-14",
+        "published": "2026-12-12",
+        "url": "https://downloads.s3.cardmarket.com/productCatalog/priceGuide/price_guide_1.json",
+        "context": "Price Guide EUR, low e low-foil"
+      },
+      {
+        "id": "cardmarket-catalog-20261211",
+        "publisher": "Cardmarket",
+        "retrieved": "2026-12-14",
+        "published": "2026-12-11",
+        "url": "https://downloads.s3.cardmarket.com/productCatalog/productList/products_singles_1.json",
+        "context": "Prodotti Magic"
+      },
+      {
+        "id": "scryfall-trk-20261214",
+        "publisher": "Scryfall",
+        "retrieved": "2026-12-14",
+        "url": "https://api.scryfall.com/cards/search?q=set%3Atrk&unique=prints&include_extras=true",
+        "context": "Identità, numeri di stampa, legalità e ID Cardmarket, tutte le pagine."
+      },
+      {
+        "id": "scryfall-sds-20261214",
+        "publisher": "Scryfall",
+        "retrieved": "2026-12-14",
+        "url": "https://api.scryfall.com/cards/search?q=set%3Asds&unique=prints&include_extras=true",
+        "context": "Identità, numeri di stampa, legalità e ID Cardmarket, tutte le pagine."
+      },
+      {
+        "id": "official-tournament-corpus-20261214",
+        "publisher": "Magic Online / Wizards of the Coast",
+        "kind": "official-tournament-decklists",
+        "url": "https://www.mtgo.com/decklists/2026/12",
+        "retrieved": "2026-12-14",
+        "method": "published-deck-share-v1",
+        "period": {
+          "start": "2026-12-01",
+          "end": "2026-12-14"
+        },
+        "events": [
+          {
+            "id": "pt-mkm-2024",
+            "name": "Pro Tour Murders at Karlov Manor",
+            "date": "2024-02-23",
+            "format": "pioneer",
+            "kind": "historical-pro-tour",
+            "trendKind": null,
+            "publishedCoverage": "complete-field-published-in-parts",
+            "players": 258,
+            "pages": [
+              "https://magic.gg/decklists/pro-tour-murders-at-karlov-manor-pioneer-decklists-a-d",
+              "https://magic.gg/decklists/pro-tour-murders-at-karlov-manor-pioneer-decklists-o-s",
+              "https://magic.gg/decklists/pro-tour-murders-at-karlov-manor-pioneer-decklists-e-j",
+              "https://magic.gg/decklists/pro-tour-murders-at-karlov-manor-pioneer-decklists-t-z",
+              "https://magic.gg/decklists/pro-tour-murders-at-karlov-manor-pioneer-decklists-k-n"
+            ],
+            "publishedDecks": 258
+          },
+          {
+            "id": "pt-sos-2026",
+            "name": "Pro Tour Secrets of Strixhaven",
+            "date": "2026-05-01",
+            "format": "standard",
+            "kind": "historical-pro-tour",
+            "trendKind": null,
+            "publishedCoverage": "complete-field-published-in-parts",
+            "players": null,
+            "pages": [
+              "https://magic.gg/decklists/pro-tour-secrets-of-strixhaven-standard-decklists-a-f",
+              "https://magic.gg/decklists/pro-tour-secrets-of-strixhaven-standard-decklists-s-z",
+              "https://magic.gg/decklists/pro-tour-secrets-of-strixhaven-standard-decklists-g-l",
+              "https://magic.gg/decklists/pro-tour-secrets-of-strixhaven-standard-decklists-m-r"
+            ],
+            "publishedDecks": 325
+          },
+          {
+            "id": "pt-msh-2026",
+            "name": "Pro Tour Magic: The Gathering | Marvel Super Heroes",
+            "date": "2026-07-17",
+            "format": "modern",
+            "kind": "historical-pro-tour",
+            "trendKind": null,
+            "publishedCoverage": "complete-field-published-in-parts",
+            "players": null,
+            "pages": [
+              "https://magic.gg/decklists/pro-tour-marvel-super-heroes-modern-decklists-a-e",
+              "https://magic.gg/decklists/pro-tour-marvel-super-heroes-modern-decklists-l-p",
+              "https://magic.gg/decklists/pro-tour-marvel-super-heroes-modern-decklists-r-z",
+              "https://magic.gg/decklists/pro-tour-marvel-super-heroes-modern-decklists-f-k"
+            ],
+            "publishedDecks": 362
+          },
+          {
+            "id": "mtgo:12855458",
+            "name": "Standard Challenge 16",
+            "date": "2026-10-01",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 34,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-16-2026-10-0112855458"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12855459",
+            "name": "Modern Challenge 64",
+            "date": "2026-10-01",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 100,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-64-2026-10-0112855459"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12855463",
+            "name": "Pauper Challenge 32",
+            "date": "2026-10-01",
+            "format": "pauper",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 51,
+            "pages": [
+              "https://www.mtgo.com/decklist/pauper-challenge-32-2026-10-0112855463"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12855464",
+            "name": "Pioneer Challenge 32",
+            "date": "2026-10-01",
+            "format": "pioneer",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 40,
+            "pages": [
+              "https://www.mtgo.com/decklist/pioneer-challenge-32-2026-10-0112855464"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12855466",
+            "name": "Standard Challenge 32",
+            "date": "2026-10-02",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 45,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-32-2026-10-0212855466"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12855468",
+            "name": "Pauper Challenge 32",
+            "date": "2026-10-02",
+            "format": "pauper",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 49,
+            "pages": [
+              "https://www.mtgo.com/decklist/pauper-challenge-32-2026-10-0212855468"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12855469",
+            "name": "Modern Challenge 96",
+            "date": "2026-10-02",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 105,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-96-2026-10-0212855469"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12855471",
+            "name": "Standard Challenge 32",
+            "date": "2026-10-02",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 48,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-32-2026-10-0212855471"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12855444",
+            "name": "Modern RC Super Qualifier",
+            "date": "2026-10-03",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-qualifier",
+            "publishedCoverage": "published-lists-only",
+            "players": 344,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-rc-super-qualifier-2026-10-0312855444"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12855474",
+            "name": "Modern Challenge 64",
+            "date": "2026-10-03",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 72,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-64-2026-10-0312855474"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12855475",
+            "name": "Modern Challenge 16",
+            "date": "2026-10-03",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 31,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-16-2026-10-0312855475"
+            ],
+            "publishedDecks": 31
+          },
+          {
+            "id": "mtgo:12855476",
+            "name": "Pauper Challenge 16",
+            "date": "2026-10-03",
+            "format": "pauper",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 28,
+            "pages": [
+              "https://www.mtgo.com/decklist/pauper-challenge-16-2026-10-0312855476"
+            ],
+            "publishedDecks": 28
+          },
+          {
+            "id": "mtgo:12855490",
+            "name": "Modern Challenge 64",
+            "date": "2026-10-04",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 83,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-64-2026-10-0412855490"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12855493",
+            "name": "Pauper Challenge 32",
+            "date": "2026-10-04",
+            "format": "pauper",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 45,
+            "pages": [
+              "https://www.mtgo.com/decklist/pauper-challenge-32-2026-10-0412855493"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12855494",
+            "name": "Pioneer Challenge 16",
+            "date": "2026-10-04",
+            "format": "pioneer",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 25,
+            "pages": [
+              "https://www.mtgo.com/decklist/pioneer-challenge-16-2026-10-0412855494"
+            ],
+            "publishedDecks": 25
+          },
+          {
+            "id": "mtgo:12855496",
+            "name": "Standard Challenge 16",
+            "date": "2026-10-04",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 38,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-16-2026-10-0412855496"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12855498",
+            "name": "Modern Challenge 64",
+            "date": "2026-10-05",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 78,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-64-2026-10-0512855498"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12855500",
+            "name": "Modern Challenge 96",
+            "date": "2026-10-05",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 111,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-96-2026-10-0512855500"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12855502",
+            "name": "Pauper Challenge 32",
+            "date": "2026-10-05",
+            "format": "pauper",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 52,
+            "pages": [
+              "https://www.mtgo.com/decklist/pauper-challenge-32-2026-10-0512855502"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12855505",
+            "name": "Pioneer Challenge 32",
+            "date": "2026-10-05",
+            "format": "pioneer",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 50,
+            "pages": [
+              "https://www.mtgo.com/decklist/pioneer-challenge-32-2026-10-0512855505"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12855542",
+            "name": "Standard Challenge 32 Special",
+            "date": "2026-10-05",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 59,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-32-special-2026-10-0512855542"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12855507",
+            "name": "Modern Challenge 32",
+            "date": "2026-10-06",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 57,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-32-2026-10-0612855507"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12855508",
+            "name": "Modern Challenge 16",
+            "date": "2026-10-06",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 38,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-16-2026-10-0612855508"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12855509",
+            "name": "Pauper Challenge 16",
+            "date": "2026-10-06",
+            "format": "pauper",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 33,
+            "pages": [
+              "https://www.mtgo.com/decklist/pauper-challenge-16-2026-10-0612855509"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12855513",
+            "name": "Modern Challenge 64",
+            "date": "2026-10-06",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 72,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-64-2026-10-0612855513"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856121",
+            "name": "Standard Challenge 32 Special",
+            "date": "2026-10-06",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 44,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-32-special-2026-10-0612856121"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856130",
+            "name": "Standard Challenge 16 Special",
+            "date": "2026-10-06",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 24,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-16-special-2026-10-0612856130"
+            ],
+            "publishedDecks": 24
+          },
+          {
+            "id": "mtgo:12855515",
+            "name": "Modern Challenge 32",
+            "date": "2026-10-07",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 58,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-32-2026-10-0712855515"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12855517",
+            "name": "Pauper Challenge 32",
+            "date": "2026-10-07",
+            "format": "pauper",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 48,
+            "pages": [
+              "https://www.mtgo.com/decklist/pauper-challenge-32-2026-10-0712855517"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12855518",
+            "name": "Modern Challenge 96",
+            "date": "2026-10-07",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 104,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-96-2026-10-0712855518"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12855544",
+            "name": "Standard Challenge 16 Special",
+            "date": "2026-10-07",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 27,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-16-special-2026-10-0712855544"
+            ],
+            "publishedDecks": 27
+          },
+          {
+            "id": "mtgo:12856141",
+            "name": "Standard Challenge 16 Special",
+            "date": "2026-10-07",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 24,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-16-special-2026-10-0712856141"
+            ],
+            "publishedDecks": 24
+          },
+          {
+            "id": "mtgo:12856143",
+            "name": "Standard Challenge 16 Special",
+            "date": "2026-10-08",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 30,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-16-special-2026-10-0812856143"
+            ],
+            "publishedDecks": 30
+          },
+          {
+            "id": "mtgo:12856148",
+            "name": "Pauper Challenge 32",
+            "date": "2026-10-08",
+            "format": "pauper",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 56,
+            "pages": [
+              "https://www.mtgo.com/decklist/pauper-challenge-32-2026-10-0812856148"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856150",
+            "name": "Pioneer Challenge 32",
+            "date": "2026-10-08",
+            "format": "pioneer",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 44,
+            "pages": [
+              "https://www.mtgo.com/decklist/pioneer-challenge-32-2026-10-0812856150"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856152",
+            "name": "Standard Challenge 32 Special",
+            "date": "2026-10-09",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 44,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-32-special-2026-10-0912856152"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856154",
+            "name": "Standard Challenge 16 Special",
+            "date": "2026-10-09",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 24,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-16-special-2026-10-0912856154"
+            ],
+            "publishedDecks": 24
+          },
+          {
+            "id": "mtgo:12856155",
+            "name": "Pauper Challenge 32",
+            "date": "2026-10-09",
+            "format": "pauper",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 52,
+            "pages": [
+              "https://www.mtgo.com/decklist/pauper-challenge-32-2026-10-0912856155"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856158",
+            "name": "Standard Challenge 32 Special",
+            "date": "2026-10-09",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 61,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-32-special-2026-10-0912856158"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856334",
+            "name": "Modern Challenge 32",
+            "date": "2026-10-09",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 55,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-32-2026-10-0912856334"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856163",
+            "name": "Modern Challenge 16",
+            "date": "2026-10-10",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 29,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-16-2026-10-1012856163"
+            ],
+            "publishedDecks": 29
+          },
+          {
+            "id": "mtgo:12856164",
+            "name": "Pauper Challenge 16",
+            "date": "2026-10-10",
+            "format": "pauper",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 30,
+            "pages": [
+              "https://www.mtgo.com/decklist/pauper-challenge-16-2026-10-1012856164"
+            ],
+            "publishedDecks": 30
+          },
+          {
+            "id": "mtgo:12856171",
+            "name": "Pioneer Challenge 16",
+            "date": "2026-10-10",
+            "format": "pioneer",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 25,
+            "pages": [
+              "https://www.mtgo.com/decklist/pioneer-challenge-16-2026-10-1012856171"
+            ],
+            "publishedDecks": 25
+          },
+          {
+            "id": "mtgo:12856335",
+            "name": "Modern Challenge 32",
+            "date": "2026-10-10",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 57,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-32-2026-10-1012856335"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856339",
+            "name": "Modern Challenge 32",
+            "date": "2026-10-10",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 50,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-32-2026-10-1012856339"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856172",
+            "name": "Modern Challenge 32",
+            "date": "2026-10-11",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 51,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-32-2026-10-1112856172"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856180",
+            "name": "Pauper Challenge 32",
+            "date": "2026-10-11",
+            "format": "pauper",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 58,
+            "pages": [
+              "https://www.mtgo.com/decklist/pauper-challenge-32-2026-10-1112856180"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856181",
+            "name": "Pioneer Challenge 16",
+            "date": "2026-10-11",
+            "format": "pioneer",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 26,
+            "pages": [
+              "https://www.mtgo.com/decklist/pioneer-challenge-16-2026-10-1112856181"
+            ],
+            "publishedDecks": 26
+          },
+          {
+            "id": "mtgo:12856183",
+            "name": "Standard Challenge 16",
+            "date": "2026-10-11",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 43,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-16-2026-10-1112856183"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "rc-los-angeles-20261011",
+            "name": "United States Regional Championships: Los Angeles",
+            "date": "2026-10-11",
+            "format": "modern",
+            "kind": "recent-published-top-finishers",
+            "trendKind": null,
+            "publishedCoverage": "published-top-finishers",
+            "players": null,
+            "pages": [
+              "https://magic.gg/decklists/united-states-regional-championships-los-angeles-october-2026-top-32-modern-decklists"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856189",
+            "name": "Pauper Challenge 32",
+            "date": "2026-10-12",
+            "format": "pauper",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 44,
+            "pages": [
+              "https://www.mtgo.com/decklist/pauper-challenge-32-2026-10-1212856189"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856191",
+            "name": "Standard Challenge 32",
+            "date": "2026-10-12",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 61,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-32-2026-10-1212856191"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856192",
+            "name": "Pioneer Challenge 32",
+            "date": "2026-10-12",
+            "format": "pioneer",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 40,
+            "pages": [
+              "https://www.mtgo.com/decklist/pioneer-challenge-32-2026-10-1212856192"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856487",
+            "name": "Modern Challenge 16",
+            "date": "2026-10-12",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 24,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-16-2026-10-1212856487"
+            ],
+            "publishedDecks": 24
+          },
+          {
+            "id": "mtgo:12856194",
+            "name": "Modern Challenge 32",
+            "date": "2026-10-13",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 44,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-32-2026-10-1312856194"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856195",
+            "name": "Modern Challenge 16",
+            "date": "2026-10-13",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 25,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-16-2026-10-1312856195"
+            ],
+            "publishedDecks": 25
+          },
+          {
+            "id": "mtgo:12856196",
+            "name": "Pauper Challenge 16",
+            "date": "2026-10-13",
+            "format": "pauper",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 33,
+            "pages": [
+              "https://www.mtgo.com/decklist/pauper-challenge-16-2026-10-1312856196"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856199",
+            "name": "Standard Challenge 32",
+            "date": "2026-10-13",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 63,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-32-2026-10-1312856199"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856647",
+            "name": "Modern Challenge 16",
+            "date": "2026-10-13",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 32,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-16-2026-10-1312856647"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856203",
+            "name": "Modern Challenge 32",
+            "date": "2026-10-14",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 44,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-32-2026-10-1412856203"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856204",
+            "name": "Standard Challenge 16",
+            "date": "2026-10-14",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 26,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-16-2026-10-1412856204"
+            ],
+            "publishedDecks": 26
+          },
+          {
+            "id": "mtgo:12856206",
+            "name": "Pauper Challenge 32",
+            "date": "2026-10-14",
+            "format": "pauper",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 44,
+            "pages": [
+              "https://www.mtgo.com/decklist/pauper-challenge-32-2026-10-1412856206"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856678",
+            "name": "Modern Challenge 32",
+            "date": "2026-10-14",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 54,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-32-2026-10-1412856678"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856571",
+            "name": "Standard Challenge 16",
+            "date": "2026-10-15",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 24,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-16-2026-10-1512856571"
+            ],
+            "publishedDecks": 24
+          },
+          {
+            "id": "mtgo:12856572",
+            "name": "Standard Challenge 16",
+            "date": "2026-10-15",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 39,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-16-2026-10-1512856572"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856574",
+            "name": "Modern Challenge 64",
+            "date": "2026-10-15",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 72,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-64-2026-10-1512856574"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856578",
+            "name": "Pauper Challenge 32",
+            "date": "2026-10-15",
+            "format": "pauper",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 48,
+            "pages": [
+              "https://www.mtgo.com/decklist/pauper-challenge-32-2026-10-1512856578"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856579",
+            "name": "Pioneer Challenge 32",
+            "date": "2026-10-15",
+            "format": "pioneer",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 40,
+            "pages": [
+              "https://www.mtgo.com/decklist/pioneer-challenge-32-2026-10-1512856579"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856581",
+            "name": "Standard Challenge 32",
+            "date": "2026-10-16",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 57,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-32-2026-10-1612856581"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856583",
+            "name": "Pauper Challenge 32",
+            "date": "2026-10-16",
+            "format": "pauper",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 54,
+            "pages": [
+              "https://www.mtgo.com/decklist/pauper-challenge-32-2026-10-1612856583"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856586",
+            "name": "Standard Challenge 32",
+            "date": "2026-10-16",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 51,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-32-2026-10-1612856586"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856761",
+            "name": "Modern Challenge 32",
+            "date": "2026-10-16",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 51,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-32-2026-10-1612856761"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856566",
+            "name": "Modern Showcase Challenge",
+            "date": "2026-10-17",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-showcase",
+            "publishedCoverage": "published-lists-only",
+            "players": 286,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-showcase-challenge-2026-10-1712856566"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856590",
+            "name": "Modern Challenge 16",
+            "date": "2026-10-17",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 26,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-16-2026-10-1712856590"
+            ],
+            "publishedDecks": 26
+          },
+          {
+            "id": "mtgo:12856591",
+            "name": "Pauper Challenge 16",
+            "date": "2026-10-17",
+            "format": "pauper",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 31,
+            "pages": [
+              "https://www.mtgo.com/decklist/pauper-challenge-16-2026-10-1712856591"
+            ],
+            "publishedDecks": 31
+          },
+          {
+            "id": "mtgo:12856594",
+            "name": "Modern Challenge 32",
+            "date": "2026-10-17",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 44,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-32-2026-10-1712856594"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856598",
+            "name": "Pioneer Challenge 16",
+            "date": "2026-10-17",
+            "format": "pioneer",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 26,
+            "pages": [
+              "https://www.mtgo.com/decklist/pioneer-challenge-16-2026-10-1712856598"
+            ],
+            "publishedDecks": 26
+          },
+          {
+            "id": "mtgo:12856762",
+            "name": "Modern Challenge 32",
+            "date": "2026-10-17",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 62,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-32-2026-10-1712856762"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856599",
+            "name": "Modern Challenge 32",
+            "date": "2026-10-18",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 63,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-32-2026-10-1812856599"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856607",
+            "name": "Pauper Challenge 32",
+            "date": "2026-10-18",
+            "format": "pauper",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 64,
+            "pages": [
+              "https://www.mtgo.com/decklist/pauper-challenge-32-2026-10-1812856607"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856608",
+            "name": "Pioneer Challenge 16",
+            "date": "2026-10-18",
+            "format": "pioneer",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 32,
+            "pages": [
+              "https://www.mtgo.com/decklist/pioneer-challenge-16-2026-10-1812856608"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856610",
+            "name": "Standard Challenge 16",
+            "date": "2026-10-18",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 50,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-16-2026-10-1812856610"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856616",
+            "name": "Pauper Challenge 32",
+            "date": "2026-10-19",
+            "format": "pauper",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 56,
+            "pages": [
+              "https://www.mtgo.com/decklist/pauper-challenge-32-2026-10-1912856616"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856618",
+            "name": "Standard Challenge 32",
+            "date": "2026-10-19",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 51,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-32-2026-10-1912856618"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856619",
+            "name": "Pioneer Challenge 32",
+            "date": "2026-10-19",
+            "format": "pioneer",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 46,
+            "pages": [
+              "https://www.mtgo.com/decklist/pioneer-challenge-32-2026-10-1912856619"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856886",
+            "name": "Modern Challenge 64",
+            "date": "2026-10-19",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 72,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-64-2026-10-1912856886"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856621",
+            "name": "Modern Challenge 32",
+            "date": "2026-10-20",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": null,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-32-2026-10-2012856621"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856622",
+            "name": "Modern Challenge 16",
+            "date": "2026-10-20",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 27,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-16-2026-10-2012856622"
+            ],
+            "publishedDecks": 27
+          },
+          {
+            "id": "mtgo:12856623",
+            "name": "Pauper Challenge 16",
+            "date": "2026-10-20",
+            "format": "pauper",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 28,
+            "pages": [
+              "https://www.mtgo.com/decklist/pauper-challenge-16-2026-10-2012856623"
+            ],
+            "publishedDecks": 28
+          },
+          {
+            "id": "mtgo:12856627",
+            "name": "Standard Challenge 32",
+            "date": "2026-10-20",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 64,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-32-2026-10-2012856627"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856628",
+            "name": "Modern Challenge 64",
+            "date": "2026-10-20",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 72,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-64-2026-10-2012856628"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856630",
+            "name": "Modern Challenge 32",
+            "date": "2026-10-21",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 50,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-32-2026-10-2112856630"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856631",
+            "name": "Standard Challenge 16",
+            "date": "2026-10-21",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 36,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-16-2026-10-2112856631"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12857053",
+            "name": "Modern Challenge 64",
+            "date": "2026-10-21",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 72,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-64-2026-10-2112857053"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856957",
+            "name": "Standard Challenge 16",
+            "date": "2026-10-22",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 43,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-16-2026-10-2212856957"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856958",
+            "name": "Modern Challenge 32",
+            "date": "2026-10-22",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 62,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-32-2026-10-2212856958"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856962",
+            "name": "Pauper Challenge 32",
+            "date": "2026-10-22",
+            "format": "pauper",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 44,
+            "pages": [
+              "https://www.mtgo.com/decklist/pauper-challenge-32-2026-10-2212856962"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856963",
+            "name": "Pioneer Challenge 32",
+            "date": "2026-10-22",
+            "format": "pioneer",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 40,
+            "pages": [
+              "https://www.mtgo.com/decklist/pioneer-challenge-32-2026-10-2212856963"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856965",
+            "name": "Standard Challenge 32",
+            "date": "2026-10-23",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 49,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-32-2026-10-2312856965"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856967",
+            "name": "Pauper Challenge 32",
+            "date": "2026-10-23",
+            "format": "pauper",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 61,
+            "pages": [
+              "https://www.mtgo.com/decklist/pauper-challenge-32-2026-10-2312856967"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856968",
+            "name": "Modern Challenge 32",
+            "date": "2026-10-23",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 59,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-32-2026-10-2312856968"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856970",
+            "name": "Standard Challenge 32",
+            "date": "2026-10-23",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 48,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-32-2026-10-2312856970"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "arena-championship-13",
+            "name": "Arena Championship 13",
+            "date": "2026-10-24",
+            "format": "standard",
+            "kind": "recent-premier",
+            "trendKind": null,
+            "publishedCoverage": "complete-field-published-in-parts",
+            "players": null,
+            "pages": [
+              "https://magic.gg/decklists/arena-championship-13-standard-decklists-a-k",
+              "https://magic.gg/decklists/arena-championship-13-standard-decklists-l-z"
+            ],
+            "publishedDecks": 176
+          },
+          {
+            "id": "mtgo:12856973",
+            "name": "Modern Challenge 32",
+            "date": "2026-10-24",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 44,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-32-2026-10-2412856973"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856974",
+            "name": "Modern Challenge 16",
+            "date": "2026-10-24",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 24,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-16-2026-10-2412856974"
+            ],
+            "publishedDecks": 24
+          },
+          {
+            "id": "mtgo:12856975",
+            "name": "Pauper Challenge 16",
+            "date": "2026-10-24",
+            "format": "pauper",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 33,
+            "pages": [
+              "https://www.mtgo.com/decklist/pauper-challenge-16-2026-10-2412856975"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856977",
+            "name": "Standard Challenge 16",
+            "date": "2026-10-24",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 42,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-16-2026-10-2412856977"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856979",
+            "name": "Modern Challenge 32",
+            "date": "2026-10-24",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 52,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-32-2026-10-2412856979"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856983",
+            "name": "Pioneer Challenge 16",
+            "date": "2026-10-24",
+            "format": "pioneer",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 27,
+            "pages": [
+              "https://www.mtgo.com/decklist/pioneer-challenge-16-2026-10-2412856983"
+            ],
+            "publishedDecks": 27
+          },
+          {
+            "id": "mtgo:12856984",
+            "name": "Modern Challenge 32",
+            "date": "2026-10-25",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 46,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-32-2026-10-2512856984"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856992",
+            "name": "Pauper Challenge 32",
+            "date": "2026-10-25",
+            "format": "pauper",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 55,
+            "pages": [
+              "https://www.mtgo.com/decklist/pauper-challenge-32-2026-10-2512856992"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856993",
+            "name": "Pioneer Challenge 16",
+            "date": "2026-10-25",
+            "format": "pioneer",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 30,
+            "pages": [
+              "https://www.mtgo.com/decklist/pioneer-challenge-16-2026-10-2512856993"
+            ],
+            "publishedDecks": 30
+          },
+          {
+            "id": "mtgo:12856995",
+            "name": "Standard Challenge 16",
+            "date": "2026-10-25",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 36,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-16-2026-10-2512856995"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12856997",
+            "name": "Modern Challenge 32",
+            "date": "2026-10-26",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 50,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-32-2026-10-2612856997"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12857001",
+            "name": "Pauper Challenge 32",
+            "date": "2026-10-26",
+            "format": "pauper",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 51,
+            "pages": [
+              "https://www.mtgo.com/decklist/pauper-challenge-32-2026-10-2612857001"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12857003",
+            "name": "Standard Challenge 32",
+            "date": "2026-10-26",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 62,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-32-2026-10-2612857003"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12857004",
+            "name": "Pioneer Challenge 32",
+            "date": "2026-10-26",
+            "format": "pioneer",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 50,
+            "pages": [
+              "https://www.mtgo.com/decklist/pioneer-challenge-32-2026-10-2612857004"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12857259",
+            "name": "Modern Challenge 32",
+            "date": "2026-10-26",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 45,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-32-2026-10-2612857259"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12857006",
+            "name": "Modern Challenge 32",
+            "date": "2026-10-27",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 48,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-32-2026-10-2712857006"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12857007",
+            "name": "Modern Challenge 16",
+            "date": "2026-10-27",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 24,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-16-2026-10-2712857007"
+            ],
+            "publishedDecks": 24
+          },
+          {
+            "id": "mtgo:12857008",
+            "name": "Pauper Challenge 16",
+            "date": "2026-10-27",
+            "format": "pauper",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 33,
+            "pages": [
+              "https://www.mtgo.com/decklist/pauper-challenge-16-2026-10-2712857008"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12857012",
+            "name": "Standard Challenge 32",
+            "date": "2026-10-27",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 77,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-32-2026-10-2712857012"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12857013",
+            "name": "Modern Challenge 32",
+            "date": "2026-10-27",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 50,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-32-2026-10-2712857013"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12857015",
+            "name": "Modern Challenge 32",
+            "date": "2026-10-28",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 55,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-32-2026-10-2812857015"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12857016",
+            "name": "Standard Challenge 16",
+            "date": "2026-10-28",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 30,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-16-2026-10-2812857016"
+            ],
+            "publishedDecks": 30
+          },
+          {
+            "id": "worlds-32-2026",
+            "name": "World Championship 32",
+            "date": "2026-11-13",
+            "format": "standard",
+            "kind": "recent-premier",
+            "trendKind": null,
+            "publishedCoverage": "complete-field-published-in-parts",
+            "players": 128,
+            "pages": [
+              "https://magic.gg/decklists/magic-world-championship-32-standard-decklists-a-l",
+              "https://magic.gg/decklists/magic-world-championship-32-standard-decklists-m-z"
+            ],
+            "publishedDecks": 128
+          },
+          {
+            "id": "mtgo:12859897",
+            "name": "Modern Challenge 16",
+            "date": "2026-12-01",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": null,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-16-2026-12-0112859897"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12859898",
+            "name": "Pauper Challenge 16",
+            "date": "2026-12-01",
+            "format": "pauper",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 30,
+            "pages": [
+              "https://www.mtgo.com/decklist/pauper-challenge-16-2026-12-0112859898"
+            ],
+            "publishedDecks": 30
+          },
+          {
+            "id": "mtgo:12859903",
+            "name": "Modern Challenge 32",
+            "date": "2026-12-01",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 44,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-32-2026-12-0112859903"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12859905",
+            "name": "Modern Challenge 32",
+            "date": "2026-12-02",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 54,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-32-2026-12-0212859905"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12860508",
+            "name": "Standard Challenge 16",
+            "date": "2026-12-03",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 27,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-16-2026-12-0312860508"
+            ],
+            "publishedDecks": 27
+          },
+          {
+            "id": "mtgo:12860510",
+            "name": "Standard Challenge 16",
+            "date": "2026-12-03",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 24,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-16-2026-12-0312860510"
+            ],
+            "publishedDecks": 24
+          },
+          {
+            "id": "mtgo:12860515",
+            "name": "Pauper Challenge 32",
+            "date": "2026-12-03",
+            "format": "pauper",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 44,
+            "pages": [
+              "https://www.mtgo.com/decklist/pauper-challenge-32-2026-12-0312860515"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12860516",
+            "name": "Pioneer Challenge 32",
+            "date": "2026-12-03",
+            "format": "pioneer",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 50,
+            "pages": [
+              "https://www.mtgo.com/decklist/pioneer-challenge-32-2026-12-0312860516"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12860518",
+            "name": "Standard Challenge 32",
+            "date": "2026-12-04",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 44,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-32-2026-12-0412860518"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12860523",
+            "name": "Standard Challenge 32",
+            "date": "2026-12-04",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 49,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-32-2026-12-0412860523"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12860503",
+            "name": "Modern Showcase Qualifier",
+            "date": "2026-12-05",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-qualifier",
+            "publishedCoverage": "published-lists-only",
+            "players": 33,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-showcase-qualifier-2026-12-0512860503"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12860527",
+            "name": "Pioneer Challenge 16",
+            "date": "2026-12-05",
+            "format": "pioneer",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 31,
+            "pages": [
+              "https://www.mtgo.com/decklist/pioneer-challenge-16-2026-12-0512860527"
+            ],
+            "publishedDecks": 31
+          },
+          {
+            "id": "mtgo:12860535",
+            "name": "Modern Challenge 16",
+            "date": "2026-12-05",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 29,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-16-2026-12-0512860535"
+            ],
+            "publishedDecks": 29
+          },
+          {
+            "id": "mtgo:12860536",
+            "name": "Pauper Challenge 16",
+            "date": "2026-12-05",
+            "format": "pauper",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 24,
+            "pages": [
+              "https://www.mtgo.com/decklist/pauper-challenge-16-2026-12-0512860536"
+            ],
+            "publishedDecks": 24
+          },
+          {
+            "id": "mtgo:12860538",
+            "name": "Standard Challenge 16",
+            "date": "2026-12-05",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 39,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-16-2026-12-0512860538"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12860504",
+            "name": "Pioneer Showcase Qualifier",
+            "date": "2026-12-06",
+            "format": "pioneer",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-qualifier",
+            "publishedCoverage": "complete-field",
+            "players": 30,
+            "pages": [
+              "https://www.mtgo.com/decklist/pioneer-showcase-qualifier-2026-12-0612860504"
+            ],
+            "publishedDecks": 30
+          },
+          {
+            "id": "mtgo:12860543",
+            "name": "Pauper Challenge 32",
+            "date": "2026-12-06",
+            "format": "pauper",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 52,
+            "pages": [
+              "https://www.mtgo.com/decklist/pauper-challenge-32-2026-12-0612860543"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12860544",
+            "name": "Pioneer Challenge 16",
+            "date": "2026-12-06",
+            "format": "pioneer",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 38,
+            "pages": [
+              "https://www.mtgo.com/decklist/pioneer-challenge-16-2026-12-0612860544"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12860546",
+            "name": "Standard Challenge 16",
+            "date": "2026-12-06",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 47,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-16-2026-12-0612860546"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12860548",
+            "name": "Modern Challenge 32",
+            "date": "2026-12-07",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 50,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-32-2026-12-0712860548"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12860550",
+            "name": "Modern Challenge 32",
+            "date": "2026-12-07",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 66,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-32-2026-12-0712860550"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12860551",
+            "name": "Pauper Challenge 32",
+            "date": "2026-12-07",
+            "format": "pauper",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 50,
+            "pages": [
+              "https://www.mtgo.com/decklist/pauper-challenge-32-2026-12-0712860551"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12860553",
+            "name": "Standard Challenge 32",
+            "date": "2026-12-07",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 65,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-32-2026-12-0712860553"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12860554",
+            "name": "Pioneer Challenge 32",
+            "date": "2026-12-08",
+            "format": "pioneer",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 40,
+            "pages": [
+              "https://www.mtgo.com/decklist/pioneer-challenge-32-2026-12-0812860554"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12860557",
+            "name": "Modern Challenge 16",
+            "date": "2026-12-08",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": null,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-16-2026-12-0812860557"
+            ],
+            "publishedDecks": 28
+          },
+          {
+            "id": "mtgo:12860558",
+            "name": "Pauper Challenge 16",
+            "date": "2026-12-08",
+            "format": "pauper",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 34,
+            "pages": [
+              "https://www.mtgo.com/decklist/pauper-challenge-16-2026-12-0812860558"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12860562",
+            "name": "Standard Challenge 32",
+            "date": "2026-12-08",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 54,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-32-2026-12-0812860562"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12860563",
+            "name": "Modern Challenge 32",
+            "date": "2026-12-08",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 53,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-32-2026-12-0812860563"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12860565",
+            "name": "Modern Challenge 32",
+            "date": "2026-12-09",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 49,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-32-2026-12-0912860565"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12860566",
+            "name": "Standard Challenge 16",
+            "date": "2026-12-09",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 30,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-16-2026-12-0912860566"
+            ],
+            "publishedDecks": 30
+          },
+          {
+            "id": "mtgo:12860567",
+            "name": "Pauper Challenge 16",
+            "date": "2026-12-09",
+            "format": "pauper",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 30,
+            "pages": [
+              "https://www.mtgo.com/decklist/pauper-challenge-16-2026-12-0912860567"
+            ],
+            "publishedDecks": 30
+          },
+          {
+            "id": "mtgo:12860568",
+            "name": "Modern Challenge 32",
+            "date": "2026-12-09",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": null,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-32-2026-12-0912860568"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12861727",
+            "name": "Standard Challenge 16",
+            "date": "2026-12-10",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 44,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-16-2026-12-1012861727"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12861729",
+            "name": "Standard Challenge 16",
+            "date": "2026-12-10",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 36,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-16-2026-12-1012861729"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12861734",
+            "name": "Pioneer Challenge 32",
+            "date": "2026-12-10",
+            "format": "pioneer",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 44,
+            "pages": [
+              "https://www.mtgo.com/decklist/pioneer-challenge-32-2026-12-1012861734"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12861736",
+            "name": "Standard Challenge 32",
+            "date": "2026-12-11",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 48,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-32-2026-12-1112861736"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12861738",
+            "name": "Pauper Challenge 32",
+            "date": "2026-12-11",
+            "format": "pauper",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": null,
+            "pages": [
+              "https://www.mtgo.com/decklist/pauper-challenge-32-2026-12-1112861738"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12861741",
+            "name": "Standard Challenge 32",
+            "date": "2026-12-11",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 52,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-32-2026-12-1112861741"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12861722",
+            "name": "Standard Showcase Qualifier",
+            "date": "2026-12-12",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-qualifier",
+            "publishedCoverage": "complete-field",
+            "players": 31,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-showcase-qualifier-2026-12-1212861722"
+            ],
+            "publishedDecks": 31
+          },
+          {
+            "id": "mtgo:12861744",
+            "name": "Modern Challenge 32",
+            "date": "2026-12-12",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": null,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-32-2026-12-1212861744"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12861745",
+            "name": "Modern Challenge 16",
+            "date": "2026-12-12",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 24,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-16-2026-12-1212861745"
+            ],
+            "publishedDecks": 24
+          },
+          {
+            "id": "mtgo:12861746",
+            "name": "Pauper Challenge 16",
+            "date": "2026-12-12",
+            "format": "pauper",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 26,
+            "pages": [
+              "https://www.mtgo.com/decklist/pauper-challenge-16-2026-12-1212861746"
+            ],
+            "publishedDecks": 26
+          },
+          {
+            "id": "mtgo:12861748",
+            "name": "Standard Challenge 16",
+            "date": "2026-12-12",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 35,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-16-2026-12-1212861748"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12861752",
+            "name": "Pioneer Challenge 16",
+            "date": "2026-12-12",
+            "format": "pioneer",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "complete-field",
+            "players": 28,
+            "pages": [
+              "https://www.mtgo.com/decklist/pioneer-challenge-16-2026-12-1212861752"
+            ],
+            "publishedDecks": 28
+          },
+          {
+            "id": "mtgo:12861753",
+            "name": "Modern Challenge 32",
+            "date": "2026-12-13",
+            "format": "modern",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 50,
+            "pages": [
+              "https://www.mtgo.com/decklist/modern-challenge-32-2026-12-1312861753"
+            ],
+            "publishedDecks": 32
+          },
+          {
+            "id": "mtgo:12861764",
+            "name": "Standard Challenge 16",
+            "date": "2026-12-13",
+            "format": "standard",
+            "kind": "recent-mtgo-challenge",
+            "trendKind": "recent-mtgo-challenge",
+            "publishedCoverage": "published-lists-only",
+            "players": 42,
+            "pages": [
+              "https://www.mtgo.com/decklist/standard-challenge-16-2026-12-1312861764"
+            ],
+            "publishedDecks": 32
+          }
+        ],
+        "coverage": "MTGO, 1-14 dicembre 2026. Challenge e qualificazioni con liste pubblicate, leghe escluse. 46 eventi acquisiti, 16 pagine senza liste utilizzabili. I tornei precedenti, inclusi i Mondiali, sono nello storico."
       }
     ],
     "notes": [
@@ -3348,10 +5895,10 @@
       "commanderObservedCards": 238,
       "commanderAppendixRows": 113,
       "limitedExpertGrades": 306,
-      "observedWinRates": 0,
-      "primaryCardmarketMinima": 201,
+      "observedWinRates": 336,
+      "primaryCardmarketMinima": 341,
       "publishersRead": 15,
-      "priceObservationDate": "2026-10-27",
+      "priceObservationDate": "2026-12-12",
       "commanderObservationDate": "2026-10-27",
       "limitedReviewAuthors": 1,
       "limitedReviewPublications": 7,
@@ -3771,79 +6318,45 @@
     "untappedPickOrder": {
       "provider": "Untapped.gg",
       "url": "https://mtga.untapped.gg/limited/draft/star-trek/pick-order",
-      "retrieved": "2026-11-07",
+      "retrieved": "2026-12-14",
       "filters": {
-        "tiering": "In Hand WR",
-        "eventType": "PremierDraft",
-        "event": "Early Access 2026-11-04",
-        "rank": "Bronze-Platinum",
+        "expansion": "Star Trek",
+        "event": "Premier Draft",
+        "period": "Latest Event",
+        "rankMin": "Bronze",
+        "rankMax": "Platinum",
         "archetype": "All Archetypes",
-        "format": "PremierDraft",
-        "ranks": "Bronze-Platinum",
-        "period": "Early Access 2026-11-04"
+        "tiering": "In Hand WR"
       },
+      "inputSha256": "dae3f48f414206a533e33b79cac6a2c754b8cdbc2bdaa36b2f83ad879bf50dce",
+      "tierOrder": [
+        "S",
+        "A+",
+        "A",
+        "A-",
+        "B+",
+        "B",
+        "B-",
+        "C+",
+        "C",
+        "C-",
+        "D+",
+        "D",
+        "D-",
+        "F"
+      ],
+      "limitations": [
+        "Tier statistici In Hand WR di Arena, distinti dai voti editoriali e dalle recensioni.",
+        "Il gruppo Low Match Volume resta senza tier; le carte assenti non ricevono stime.",
+        "La posizione visualizzata entro un tier non viene interpretata come un voto o una priorità numerica.",
+        "Nessuna conversione in stelle, modifica dei pesi dei bot o dei replay."
+      ],
       "coverage": {
         "catalogCards": 341,
-        "observedCards": 322,
-        "rankedCards": 268,
-        "lowMatchVolumeCards": 54,
+        "observedCards": 336,
+        "rankedCards": 324,
+        "lowMatchVolumeCards": 12,
         "missingCards": [
-          {
-            "catalogId": "4ff07b7c-e97a-4b57-bcf1-2f22c37a8bd6",
-            "name": "Flare of Fortitude"
-          },
-          {
-            "catalogId": "fb777610-7562-4d9d-8497-62c562e6d7cb",
-            "name": "Sisay, Weatherlight Captain"
-          },
-          {
-            "catalogId": "ea2614bc-00ad-4859-98f5-689f33357fe6",
-            "name": "Empress Galina"
-          },
-          {
-            "catalogId": "0fdfe986-0216-468b-aac8-bbcf588fd894",
-            "name": "Arcum Dagsson"
-          },
-          {
-            "catalogId": "274b999f-f193-48fd-9a4a-0fdaf535e6c3",
-            "name": "Bruvac the Grandiloquent"
-          },
-          {
-            "catalogId": "8c3495bf-02e7-4ad9-949d-92eb3d2b662a",
-            "name": "Torbran, Thane of Red Fell"
-          },
-          {
-            "catalogId": "f0c5864f-83c3-4d99-8f97-0ab92608fff3",
-            "name": "Sen Triplets"
-          },
-          {
-            "catalogId": "65114758-9a75-43a7-96e8-0aa68faa6b24",
-            "name": "Isshin, Two Heavens as One"
-          },
-          {
-            "catalogId": "c803b788-4213-4fab-b841-7e5bbf66088e",
-            "name": "Jhoira, Weatherlight Captain"
-          },
-          {
-            "catalogId": "2e7a9ea9-f76c-4c12-950f-c613fa16cfa8",
-            "name": "Captain Sisay"
-          },
-          {
-            "catalogId": "8c45bf9d-a017-43bf-9e32-67810a8a217b",
-            "name": "Talon Gates of Madara"
-          },
-          {
-            "catalogId": "1861e642-21d5-4232-89f3-b5557f2946c1",
-            "name": "Phyrexian Tower"
-          },
-          {
-            "catalogId": "9ac20f38-adc4-40a9-95c9-bbdc689b928b",
-            "name": "Brazen Bluff"
-          },
-          {
-            "catalogId": "83f426db-3b25-4407-afd0-0465e3900c24",
-            "name": "Year of Hell"
-          },
           {
             "catalogId": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
             "name": "Plains"
@@ -3865,15 +6378,7 @@
             "name": "Forest"
           }
         ]
-      },
-      "limitations": [
-        "Solo early access del 4 novembre 2026, volume ridotto: tier instabili prima dell’apertura pubblica.",
-        "Tier statistici In Hand WR di Arena, distinti dai voti editoriali e dalle recensioni.",
-        "Il gruppo Low Match Volume resta senza tier; le carte assenti non ricevono stime.",
-        "La posizione visualizzata entro un tier non viene interpretata come un voto o una priorità numerica.",
-        "Nessuna conversione in stelle, modifica dei pesi dei bot o dei replay."
-      ],
-      "inputSha256": "6c8443d084f0e776f993c538b024ed0504e225fcca618c4d4b5d7a775a080b6b"
+      }
     }
   },
   "collationIntegration": {
@@ -3894,5 +6399,228 @@
       "Lo slot terra normalizza il totale arrotondato 100,2; foil al 20% come nel modello sorgente. Include Away Team foil come il modello e la lista degli slot ufficiale, pur restando una contraddizione con il paragrafo generale del trattamento.",
       "Non trasferire queste aperture a un valore economico atteso del box o a percentuali di vittoria."
     ]
+  },
+  "externalStatistics": {
+    "draft17landsPublic-traditional": {
+      "provider": "17Lands public datasets",
+      "url": "https://www.17lands.com/public_datasets",
+      "retrieved": "2026-12-14",
+      "filters": {
+        "event": "TradDraft",
+        "ranks": "Tutti i ranghi nel dataset",
+        "archetype": "Tutti gli archetipi",
+        "period": "Intero dataset pubblico; aggiornamento Tue, 08 Dec 2026 12:44:04 GMT"
+      },
+      "derivation": {
+        "datasetUrl": "https://data.17landscapes.com/analysis_data/game_data/game_data_public.TRK.TradDraft.csv.gz",
+        "sha256": "f03deb6e08e5a4b400d7a4bc4ce9c6b8e52c48ee0249049689bef494eca3898a",
+        "compressedBytes": 1737968,
+        "lastModified": "Tue, 08 Dec 2026 12:44:04 GMT",
+        "games": 20795,
+        "wins": 12867,
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "method": "Each game counts once per card if opening_hand + drawn > 0, irrespective of copies. Rate = wins / observed games * 100. Includes all ranks and archetypes in this complete public file; not the current live aggregate.",
+        "contextMethod": "Source main_colors field, primary colors only; splash_colors is not merged. Same GIH observation rule within each context.",
+        "gameOneMethod": "TradDraft game_number == 1, before between-game sideboarding; same GIH observation rule. All-game rows remain separate."
+      },
+      "coverage": {
+        "catalogCards": 341,
+        "matchedCards": 341,
+        "withWinRate": 341,
+        "missingCatalogIds": [],
+        "unmatchedSourceNames": []
+      }
+    },
+    "draftUntapped": {
+      "schemaVersion": 1,
+      "provider": "Untapped.gg",
+      "url": "https://mtga.untapped.gg/limited/draft/star-trek/card-data",
+      "retrieved": "2026-12-14",
+      "filters": {
+        "expansion": "Star Trek",
+        "event": "Premier Draft",
+        "period": "Latest Event",
+        "rankMin": "Bronze",
+        "rankMax": "Platinum",
+        "archetype": "All Archetypes"
+      },
+      "sourceUpdatedLabel": "about 3 hours ago",
+      "totalMatchesDisplay": "510,000",
+      "totalMatchesApproximate": 510000,
+      "rateUnit": "percent",
+      "countsPrecision": "source_display_rounded",
+      "inputSha256": "7626fb422bafb1102c2dce0b4032b4d1713ca06bbb82578bb5b00c7e69d47cb4",
+      "metrics": {
+        "avgLastOffered": {
+          "label": "Avg Last Offered",
+          "unit": "pick",
+          "status": "public"
+        },
+        "inHandWinRate": {
+          "label": "In Hand WR",
+          "unit": "percent",
+          "status": "public"
+        },
+        "inHandWinRateDelta": {
+          "label": "In Hand WR Δ",
+          "unit": "percent",
+          "status": "locked"
+        },
+        "inOpeningHandWinRate": {
+          "label": "In Opening Hand WR",
+          "unit": "percent",
+          "status": "public"
+        },
+        "playedWinRate": {
+          "label": "Played WR",
+          "unit": "percent",
+          "status": "locked"
+        },
+        "includedWinRate": {
+          "label": "Included WR",
+          "unit": "percent",
+          "status": "suspect"
+        },
+        "games": {
+          "label": "Games",
+          "unit": "games",
+          "status": "public"
+        }
+      },
+      "limitations": [
+        "Le date del filtro Latest Event non sono esposte. Games non è il denominatore verificato della WR in mano.",
+        "Included WR nulla o sempre zero, esclusa. Le celle Premium restano mancanti. I margini al 95% sono in punti percentuali."
+      ],
+      "coverage": {
+        "catalogCards": 341,
+        "observedCards": 336,
+        "cardsWithInHandWinRate": 336,
+        "missingCards": [
+          {
+            "catalogId": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+            "name": "Plains",
+            "reason": "not_listed_by_source"
+          },
+          {
+            "catalogId": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+            "name": "Island",
+            "reason": "not_listed_by_source"
+          },
+          {
+            "catalogId": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+            "name": "Swamp",
+            "reason": "not_listed_by_source"
+          },
+          {
+            "catalogId": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+            "name": "Mountain",
+            "reason": "not_listed_by_source"
+          },
+          {
+            "catalogId": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+            "name": "Forest",
+            "reason": "not_listed_by_source"
+          }
+        ]
+      },
+      "assessmentEligibility": {
+        "status": "eligible",
+        "assessed": "2026-12-14",
+        "reason": "Evento pubblico successivo al lancio. Tutte le carte non base osservate, margini per carta e dati mancanti conservati."
+      }
+    },
+    "sealedUntapped": {
+      "schemaVersion": 1,
+      "provider": "Untapped.gg",
+      "url": "https://mtga.untapped.gg/limited/sealed/star-trek/card-data?eventType=SEALED",
+      "retrieved": "2026-12-14",
+      "filters": {
+        "expansion": "Star Trek",
+        "event": "Sealed",
+        "period": "Latest Event",
+        "archetype": "All Archetypes",
+        "rank": "Unranked Game Mode"
+      },
+      "sourceUpdatedLabel": "5 days ago",
+      "totalMatchesDisplay": "99,000",
+      "totalMatchesApproximate": 99000,
+      "rateUnit": "percent",
+      "countsPrecision": "source_display_rounded",
+      "inputSha256": "30982a0207c787885e989bc4ba21c2c16d3ff6e020644e23bcf4ac53125831df",
+      "metrics": {
+        "inHandWinRate": {
+          "label": "In Hand WR",
+          "unit": "percent",
+          "status": "public"
+        },
+        "inHandWinRateDelta": {
+          "label": "In Hand WR Δ",
+          "unit": "percent",
+          "status": "locked"
+        },
+        "inOpeningHandWinRate": {
+          "label": "In Opening Hand WR",
+          "unit": "percent",
+          "status": "public"
+        },
+        "playedWinRate": {
+          "label": "Played WR",
+          "unit": "percent",
+          "status": "locked"
+        },
+        "includedWinRate": {
+          "label": "Included WR",
+          "unit": "percent",
+          "status": "suspect"
+        },
+        "games": {
+          "label": "Games",
+          "unit": "games",
+          "status": "public"
+        }
+      },
+      "limitations": [
+        "Le date del filtro Latest Event non sono esposte. Games non è il denominatore verificato della WR in mano.",
+        "Included WR nulla o sempre zero, esclusa. Le celle Premium restano mancanti. I margini al 95% sono in punti percentuali."
+      ],
+      "coverage": {
+        "catalogCards": 341,
+        "observedCards": 336,
+        "cardsWithInHandWinRate": 332,
+        "missingCards": [
+          {
+            "catalogId": "bc71ebf6-2056-41f7-be35-b2e5c34afa99",
+            "name": "Plains",
+            "reason": "not_listed_by_source"
+          },
+          {
+            "catalogId": "b2c6aa39-2d2a-459c-a555-fb48ba993373",
+            "name": "Island",
+            "reason": "not_listed_by_source"
+          },
+          {
+            "catalogId": "56719f6a-1a6c-4c0a-8d21-18f7d7350b68",
+            "name": "Swamp",
+            "reason": "not_listed_by_source"
+          },
+          {
+            "catalogId": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+            "name": "Mountain",
+            "reason": "not_listed_by_source"
+          },
+          {
+            "catalogId": "b34bb2dc-c1af-4d77-b0b3-a0fb342a5fc6",
+            "name": "Forest",
+            "reason": "not_listed_by_source"
+          }
+        ]
+      },
+      "assessmentEligibility": {
+        "status": "eligible",
+        "assessed": "2026-12-14",
+        "reason": "Evento pubblico successivo al lancio. Tutte le carte non base osservate, margini per carta e dati mancanti conservati."
+      }
+    }
   }
 }

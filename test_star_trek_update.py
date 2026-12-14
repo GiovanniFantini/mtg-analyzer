@@ -18,14 +18,17 @@ class StarTrekUpdateTests(unittest.TestCase):
   cls.stats=read('expansions/star-trek/statistics.json')
  def test_distinct_populations_and_missing_rates(self):
   validate_external_statistics(self.stats,self.cards)
-  for kind,count,rates in [('draft',322,280),('sealed',318,253)]:
+  for kind,count,rates in [('draft',336,336),('sealed',336,332)]:
    snapshot=self.stats[kind]['externalSources']['untapped']
    self.assertEqual(len(snapshot['cards']),count)
    self.assertEqual(sum(r['metrics']['inHandWinRate'] is not None for r in snapshot['cards']),rates)
-   self.assertIn('Early Access',snapshot['filters']['event'])
+   self.assertEqual(snapshot['filters']['event'],'Premier Draft' if kind=='draft' else 'Sealed')
+   self.assertEqual(snapshot['assessmentEligibility']['status'],'eligible')
+   self.assertEqual(sum(r['metrics']['inHandWinRate'] is not None for r in snapshot['cards']),rates)
    self.assertEqual(snapshot['metrics']['includedWinRate']['status'],'suspect')
    self.assertTrue(all(r['metrics']['playedWinRate'] is None for r in snapshot['cards']))
-  self.assertEqual(catalog_performance(self.stats),{'draft':[],'sealed':[]})
+  self.assertEqual(len(catalog_performance(self.stats)['draft']),2)
+  self.assertEqual(len(catalog_performance(self.stats)['sealed']),1)
   historic={k:{'externalSources':{'untapped':read('research/star-trek-20261107/untapped-'+k+'.json')}} for k in ['draft','sealed']}
   view=catalog_performance(historic)
   self.assertNotEqual(view['draft'][0]['cards'],view['sealed'][0]['cards'])
@@ -48,7 +51,7 @@ class StarTrekUpdateTests(unittest.TestCase):
   self.assertEqual(c['set'],'TRK')
   self.assertEqual(c['prospects']['formats']['pioneer']['legality'],c['legalities']['pioneer'])
   self.assertEqual(c['prospects']['formats']['pioneer']['historicalReleaseEligibility']['date'],'2026-11-13')
-  self.assertEqual(c['legalitiesRetrieved'],'2026-11-09')
+  self.assertEqual(c['legalitiesRetrieved'],'2026-12-14')
   self.assertTrue(any(r.get('source')=='research-audit-20261107' for r in c['prospects']['researchNotes']))
  def test_all_new_sources_resolve_and_tiers_preserve_absence(self):
   registry={s['id'] for s in read('expansions/star-trek/sources.json')['research']['sources']}
@@ -57,6 +60,10 @@ class StarTrekUpdateTests(unittest.TestCase):
   self.assertEqual(sum(r['tier'] is not None for r in snapshot['cards']),268)
   self.assertEqual(sum(r['tier'] is None for r in snapshot['cards']),54)
   self.assertTrue(all(r['tierOrder'] is None for r in snapshot['cards'] if r['tier'] is None))
+  ranking=read('expansions/star-trek/ratings.json')['cards']
+  tiers=[r['untappedPickOrder'] for r in ranking.values() if 'untappedPickOrder' in r]
+  self.assertEqual(sum(r['tier'] is not None for r in tiers),324)
+  self.assertEqual(sum(r['tier'] is None and r['tierOrder'] is None for r in tiers),12)
  def test_repeat_import_is_identical_and_keeps_unrelated_data(self):
   import integrate_star_trek_20261107 as importer
   original_base,original_out=importer.BASE,importer.OUT

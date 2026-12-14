@@ -32,7 +32,9 @@ class StarTrekResearchTests(unittest.TestCase):
             p = card['prospects']
             self.assertTrue(p['gameplayReview']['finding'])
             self.assertFalse(p['gameplayReview']['evidenceOfTournamentSuccess'])
-            self.assertEqual(p['tournamentObservations'], [])
+            for observation in p['tournamentObservations']:
+                self.assertIn(observation['source'], registry)
+                self.assertLessEqual(observation['decklistsWithCard'], observation['sampleDecks'])
             self.assertTrue(set(p['sources']) <= registry)
 
     def test_models_do_not_become_limited_votes(self):
@@ -62,12 +64,23 @@ class StarTrekResearchTests(unittest.TestCase):
                 self.assertEqual((c['set'], c['rarity']), ('TRK', 'common'))
 
     def test_price_identity_and_missing_finishes(self):
+        readings = read('research/star-trek-20261214/observations.json')['cards']
+        by_print = {r['printingId']: r for r in readings}
+        self.assertEqual(len(by_print), 616)
+        self.assertEqual(len({r['guide']['idProduct'] for r in readings}), 616)
+        self.assertEqual(sum(r['guide'].get('low') is not None for r in readings), 614)
         found = 0
         for c in self.cards:
             p = c['prospects']['price']
             self.assertEqual(p['sourceLabel'], 'Cardmarket')
             self.assertIsNone(p['nonfoil'])
-            self.assertIsNone(p['foil'])
+            ref = by_print[p['printingId']]
+            self.assertEqual((ref['oracleId'], ref['collectorNumber']), (c['oracleId'], c['number']))
+            self.assertEqual(p['idProduct'], ref['guide']['idProduct'])
+            self.assertEqual(p['foil'], ref['guide']['low-foil'])
+            self.assertEqual(p['from'], ref['guide']['low'])
+            self.assertGreater(p['foil'], 0)
+            self.assertEqual(p['date'], '2026-12-12')
             self.assertIsNone(p['comparison']['changePct'])
             if p['from'] is not None:
                 found += 1
@@ -109,11 +122,16 @@ class StarTrekResearchTests(unittest.TestCase):
         for c in self.cards:
             p = c['prospects']
             original = market['primary'].get(c['id'])
-            self.assertEqual(p['price']['from'], original['from'] if original else None)
-            self.assertEqual(p['price']['variants'], market['variants'].get(c['id'], []))
+            historical = p['price']['priorObservation']
+            if historical['date'] == '2026-11-16':
+                self.assertGreater(historical['from'], 0)
+                self.assertIn(c['name'], read('expansions/star-trek/prices.json')['references']['previousSnapshot']['selectiveWorldsUpdate']['cards'])
+            else:
+                self.assertEqual(historical['from'], original['from'] if original else None)
+            self.assertEqual(historical['variants'], market['variants'].get(c['id'], []))
             if original:
-                self.assertEqual(p['price']['sourceReading'], original)
-                self.assertEqual(p['price']['date'], '2026-10-27')
+                self.assertEqual(historical['sourceReading'], original)
+                self.assertIn(historical['date'], ('2026-10-27', '2026-11-16'))
             self.assertEqual(p['commanderObservations'], [r for r in edh['rows'] if r.get('catalogId') == c['id']])
 
     def test_current_summary_uses_current_catalog_and_preserves_price_date(self):

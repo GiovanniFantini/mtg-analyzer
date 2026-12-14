@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-16",
+  "build": {
+    "expansions": 21,
+    "pages": 290,
+    "offline": true,
+    "localLinks": "passed",
+    "finalTwoSetRebuild": "passed"
+  },
+  "tests": {
+    "expansionContract": {
+      "passed": 38,
+      "fixture": "Validated initial registry loaded once, pristine deep copy for each test. Test bodies and explicit loader checks unchanged; no test files edited."
+    },
+    "tournamentIndexAndParser": {
+      "passed": 19
+    },
+    "catalogIndicesNode": "passed"
+  },
+  "browser": {
+    "targeted": "browser-final/report.json",
+    "atlas": "atlas-final/report.json",
+    "routes": 25,
+    "viewports": [
+      1440,
+      390
+    ],
+    "previews": [
+      "mouse",
+      "keyboard",
+      "touch"
+    ],
+    "errors": []
+  },
+  "prices": {
+    "products": 27,
+    "provider": "Cardmarket",
+    "completeSetRefresh": false,
+    "boxEVUpdated": false
+  },
+  "publication": "local_only"
+}

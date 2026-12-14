@@ -1,0 +1,12 @@
+# Aggiornamento del 14 dicembre 2026
+
+Il [campione MTGO](inventory.json) comprende i Challenge e le qualificazioni pubblicati dal 1° al 14 dicembre nei quattro formati. Delle 62 pagine individuate, 46 espongono liste utilizzabili. [Copertura](coverage.json) riporta i 16 URL esclusi e i denominatori per formato. Una presenza indica una lista con almeno una copia tra mazzo principale e sideboard. La composizione dei tornei e la copertura parziale possono incidere sul confronto tra le due settimane.
+
+Lo storico comprende il [campione di ottobre](../tournament-prospects-20261028/events/) e le [128 liste dei Mondiali](../worlds-20261116/event.json). Le valutazioni editoriali di novembre conservano le proprie date. Il calcolo degli indici segue il [metodo del progetto](../../docs/statistics.md).
+
+## Riproduzione offline dalla radice del repository
+
+1. Per i prezzi usare [FRA](../reality-fracture-20261214/apply_prices.py) e [Star Trek](../star-trek-20261214/refresh.py) con gli snapshot delle rispettive cartelle. Il secondo script richiede `--apply` e importa anche le catture Untapped di Star Trek. Per FRA usare gli importatori Untapped comuni sulle due catture DOM. I listini Cardmarket del 12 dicembre riportano low senza filtro di finitura e low-foil. I minimi esclusivamente non foil sono sconosciuti.
+2. Per 17Lands usare `import_public_game_statistics.py` con `--apply`, lo slug e gli eventi espliciti. Per FRA la cache valida è [17lands-public](../reality-fracture-20261214/17lands-public/coverage.json) per PremierDraft, TradDraft e Sealed. I 403 nella cartella 17lands documentano il primo tentativo. Per Star Trek usare [17lands-matched](../star-trek-20261214/17lands-matched/coverage.json) per TradDraft. La seconda elaborazione dello stesso file riconosce i puntini spaziati di All Good Things... e copre 341 identità. Gli [altri eventi](../star-trek-20261214/17lands/coverage.json) non hanno restituito file utilizzabili. I conteggi derivati sono attribuiti a [17Lands](https://www.17lands.com/public_datasets) con licenza [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+3. Eseguire `python research/tournaments-20261214/integrate.py --apply` per ricostruire gli indici e le selezioni dei due cataloghi dalle liste salvate. Senza `--apply` si ottiene il riepilogo senza scritture.
+4. Dopo `python build_site.py`, eseguire `python research/tournaments-20261214/audit.py` per confrontare i dati generati con le rilevazioni.

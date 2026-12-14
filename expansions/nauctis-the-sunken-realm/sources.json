@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-14",
+  "links": {
+    "collecting": "https://magic.wizards.com/en/news/feature/collecting-nauctis-the-sunken-realm",
+    "gallery": "https://magic.wizards.com/en/products/nauctis-the-sunken-realm/card-image-gallery",
+    "spoilers": "https://mtga.untapped.gg/codex/spoilers",
+    "nau": "https://api.scryfall.com/cards/search?q=set%3Anau&unique=prints&include_extras=true",
+    "nac": "https://api.scryfall.com/cards/search?q=set%3Anac&unique=prints&include_extras=true"
+  },
+  "research": {
+    "date": "2026-12-14",
+    "sources": [
+      {
+        "id": "collecting",
+        "label": "Prodotti, trattamenti e calendario",
+        "url": "https://magic.wizards.com/en/news/feature/collecting-nauctis-the-sunken-realm",
+        "publisher": "Wizards of the Coast",
+        "retrieved": "2026-12-14",
+        "published": "2026-11-13"
+      },
+      {
+        "id": "gallery",
+        "label": "Galleria ufficiale",
+        "url": "https://magic.wizards.com/en/products/nauctis-the-sunken-realm/card-image-gallery",
+        "publisher": "Wizards of the Coast",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "id": "spoilers",
+        "label": "Anteprime per carta",
+        "url": "https://mtga.untapped.gg/codex/spoilers",
+        "publisher": "Untapped.gg",
+        "retrieved": "2026-12-14"
+      },
+      {
+        "id": "nau",
+        "label": "Stampe NAU",
+        "publisher": "Scryfall",
+        "url": "https://api.scryfall.com/cards/search?q=set%3Anau&unique=prints&include_extras=true",
+        "retrieved": "2026-12-14",
+        "observed": 24,
+        "included": 24,
+        "snapshot": "research/nauctis-the-sunken-realm-20261214/nau.json"
+      },
+      {
+        "id": "nac",
+        "label": "Stampe NAC",
+        "publisher": "Scryfall",
+        "url": "https://api.scryfall.com/cards/search?q=set%3Anac&unique=prints&include_extras=true",
+        "retrieved": "2026-12-14",
+        "observed": 4,
+        "included": 2,
+        "snapshot": "research/nauctis-the-sunken-realm-20261214/nac.json"
+      }
+    ]
+  }
+}

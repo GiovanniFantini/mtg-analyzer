@@ -1,26 +1,77 @@
 {
   "available": false,
   "missing": [
-    "Collazione eseguibile e copertura completa di stampe e finiture assenti: valore atteso del box non calcolabile."
+    "Mancano minimi non foil separati e frequenze fisiche esatte per il calcolo del box."
   ],
   "references": {
-    "date": "2026-10-27",
+    "date": "2026-12-12",
+    "retrieved": "2026-12-14",
     "source": "Cardmarket",
     "currency": "EUR",
-    "metric": "From",
+    "metric": "Price Guide low / low-foil",
     "finishFilter": "any",
     "catalogCards": 341,
-    "cardsWithFrom": 201,
-    "extraProductsObserved": 168,
-    "unmatchedProducts": 0,
+    "cardsWithFrom": 341,
     "nonfoilCoverage": 0,
-    "foilCoverage": 0,
-    "snapshot": "research/star-trek-20261027/cardmarket-normalized.json",
+    "foilCoverage": 341,
+    "snapshot": "research/star-trek-20261214/observations.json",
+    "previousSnapshot": {
+      "date": "2026-10-27",
+      "source": "Cardmarket",
+      "currency": "EUR",
+      "metric": "From",
+      "finishFilter": "any",
+      "catalogCards": 341,
+      "cardsWithFrom": 201,
+      "extraProductsObserved": 168,
+      "unmatchedProducts": 0,
+      "nonfoilCoverage": 0,
+      "foilCoverage": 0,
+      "snapshot": "research/star-trek-20261027/cardmarket-normalized.json",
+      "limitations": [
+        "Prezzi richiesti in prevendita, non ricavi realizzati.",
+        "Il minimo senza filtro di finitura non è un prezzo non foil o foil.",
+        "Le versioni V.n non sono equiparate a uno specifico numero di stampa senza verifica.",
+        "La lettura diretta successiva di Type-2 Phaser prevale sul listino, conservato come osservazione precedente."
+      ],
+      "selectiveWorldsUpdate": {
+        "date": "2026-11-16",
+        "source": "Cardmarket",
+        "sourceId": "cardmarket-worlds-20261116",
+        "products": 13,
+        "cards": [
+          "The Naked Time",
+          "Anthropological Mission",
+          "Ni'Var Science Academy",
+          "Jadzia Dax, Living Legacy",
+          "Ravenous Cosmozoan",
+          "Georgiou, Terran Emperor",
+          "Test of Courage",
+          "Engineered Explosives",
+          "Q, Stacking the Deck",
+          "Captain Jean-Luc Picard",
+          "Captain James T. Kirk",
+          "Salt Vampire",
+          "Malfunctioning Holodeck"
+        ],
+        "metric": "From",
+        "finishFilter": "any",
+        "boxEVUpdated": false,
+        "note": "Date e copertura dei precedenti snapshot restano distinte; non è un aggiornamento completo del catalogo."
+      }
+    },
+    "printings": 616,
+    "printingsWithLow": 614,
+    "printingsWithFoil": 614,
+    "extraProductsObserved": 275,
+    "unmatchedProducts": 0,
+    "missingProductIds": [
+      920728,
+      918717
+    ],
     "limitations": [
-      "Prezzi richiesti in prevendita, non ricavi realizzati.",
-      "Il minimo senza filtro di finitura non è un prezzo non foil o foil.",
-      "Le versioni V.n non sono equiparate a uno specifico numero di stampa senza verifica.",
-      "La lettura diretta successiva di Type-2 Phaser prevale sul listino, conservato come osservazione precedente."
+      "Il campo from riporta low, senza filtro di finitura. Il minimo foil è low-foil.",
+      "Filtri per lingua, paese e condizione non applicati. Spedizione esclusa."
     ]
   }
 }

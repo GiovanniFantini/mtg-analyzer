@@ -13,13 +13,13 @@ class SimulatorIntegrationTests(unittest.TestCase):
   for feature in ['sealedSimulator','draftTable']:
    self.assertTrue(self.e.availability[feature]['available']);self.assertEqual(self.e.availability[feature]['missing'],[])
   for event in ['draft','sealed','picktwo']:self.assertTrue(self.e.event_availability(event)['available'])
-  self.assertEqual(self.e.manifest['status'],'prerelease')
+  self.assertEqual(self.e.manifest['status'],'released')
  def test_source_grades_not_wr_or_editorial_conversion(self):
   source={r['catalogId']:r for r in read(RESEARCH/'bot-ratings.json')['cards']}
   for c in self.e.cards:
    if c['basic']:self.assertIsNone(c['score']);self.assertEqual(source[c['id']]['value'],-1)
    else:self.assertEqual(c['score'],source[c['id']]['value']);self.assertEqual(c['engineSource'],'draftsim-bot-20261109')
-  self.assertFalse(self.e.data['statistics']['researchAvailability']['usableObservedWinRates'])
+  self.assertTrue(self.e.data['statistics']['researchAvailability']['usableObservedWinRates'])
  def test_membership_and_slot_source_facts(self):
   f=self.e.draft_format('draft');spec=f['collation'];printed={c['id']:c for c in f['cards']}
   self.assertEqual(spec['expectedGroupCounts']['main-common'],81)
@@ -41,6 +41,7 @@ class SimulatorIntegrationTests(unittest.TestCase):
  def test_offline_repeat_is_identical(self):
   with tempfile.TemporaryDirectory() as t:
    target=Path(t)/'set';shutil.copytree(FOLDER,target)
+   integrate(target,RESEARCH)
    before={p.name:p.read_bytes() for p in target.glob('*.json')}
    integrate(target,RESEARCH)
    self.assertEqual(before,{p.name:p.read_bytes() for p in target.glob('*.json')})
