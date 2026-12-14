@@ -13,7 +13,7 @@ def workspace_navigation(content, catalog_url, set_name):
     toolbar = ('<div class="site-workspace-bar"><form class="site-card-search" role="search" '
                'aria-label="Cerca carte nel set" action="'+e(action, quote=True)+'" method="get">'
                '<label for="site-card-query">Cerca carte in '+e(set_name)+'</label>'
-               '<div><input id="site-card-query" name="q" type="search" placeholder="Nome, tipo o testo della carta" '
+               '<div><input id="site-card-query" name="q" type="search" placeholder="Nome, tipo o testo" '
                'required><button type="submit">Cerca carte</button></div></form>'
                '<a class="site-catalog-link" href="'+e(catalog_url, quote=True)+'">Apri tutto il catalogo →</a></div>')
     return content.replace('<main id="site-content" tabindex="-1">', '<main id="site-content" tabindex="-1">'+toolbar, 1)
@@ -98,7 +98,7 @@ def shell(content, key, root=False, expansion=None, expansions=None):
         basic = re.findall(r'<div class="filters".*?</div>', filters, re.S)
         for item in basic:
             filters = filters.replace(item, '', 1)
-        toolbar = f'<div class="toolbar"><div class="tools site-catalog-search">{search}{order}</div>{"".join(basic)}<details class="site-catalog-filters"><summary>Filtri del catalogo</summary><p class="site-filter-help">Colore, rarità, tipo e mana descrivono la carta. Stelle Sealed, ranking Draft e win rate valgono nel rispettivo contesto: non misurano la legalità Constructed.</p>{filters}</details><div class="statusrow">{status}'
+        toolbar = f'<div class="toolbar"><div class="tools site-catalog-search">{search}{order}<button type="button" id="show-results" class="action" hidden>Vai ai risultati</button></div>{"".join(basic)}<details class="site-catalog-filters"><summary>Filtri del catalogo</summary><p class="site-filter-help">Colore, rarità, tipo e mana descrivono la carta. Stelle Sealed, ranking Draft e win rate valgono nel rispettivo contesto: non misurano la legalità Constructed.</p>{filters}</details><div class="statusrow">{status}'
         content = content[:start] + toolbar + content[end:]
         content = content.replace('<title>Reality Fracture · Atlante Sealed completo</title>', '<title>Reality Fracture · Catalogo e pool Sealed</title>')
         redirects = ','.join(f"'{id_}':'{PAGES[id_][1]}'" for id_ in ['draft','analysis','simulator','combos','discovery'])
@@ -178,11 +178,12 @@ def configured_shell(content, key, expansion):
         other=read_json(confined(ROOT,entry['manifest']))
         if other['id']!=expansion['id']:
             others.append('<a href="../'+other['id']+'/'+other['presentation']['pages']['set']['url']+'">'+e(other['name'])+phase_suffix(other.get('status'))+'</a>')
+    switcher = f"""<details class="site-switch"><summary>Cambia espansione</summary>{''.join(others)}</details>""" if others else ''
     overview_url=pages['set']['url']
     storage_note=expansion.get('storageNote','Pool e carte osservate si salvano in questo browser.')
     nav=f'''<a class="site-skip" href="#site-content">Vai al contenuto</a>
 <div class="site-bar"><a class="site-brand" href="../../index.html"><span class="site-mark" aria-hidden="true">M<span>✦</span></span><span>MTG <b>Analyzer</b></span></a><span class="site-bar-note">Il tuo tavolo di Magic</span><button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-sidebar">☰ Menu</button></div>
-<div class="site-backdrop" hidden></div><aside class="site-sidebar" id="site-sidebar" aria-label="Navigazione principale"><a class="site-home" href="../../index.html">⌂ Home</a><a class="site-tournament" href="../../tournament.html">Gestisci un torneo Draft</a><div class="site-set-label"><span>ESPANSIONE</span><strong>{e(expansion['name'])}<small>{e(expansion['code'])}{phase_suffix(expansion.get('status'))}</small></strong></div>{''.join(others)}<nav>{''.join(groups)}</nav><p class="site-storage-note">{e(storage_note)}</p></aside>
+<div class="site-backdrop" hidden></div><aside class="site-sidebar" id="site-sidebar" aria-label="Navigazione principale"><a class="site-home" href="../../index.html">⌂ Home</a><a class="site-tournament" href="../../tournament.html">Gestisci un torneo Draft</a><div class="site-set-label"><span>ESPANSIONE</span><strong>{e(expansion['name'])}<small>{e(expansion['code'])}{phase_suffix(expansion.get('status'))}</small></strong></div>{switcher}<nav>{''.join(groups)}</nav><p class="site-storage-note">{e(storage_note)}</p></aside>
 <div class="site-body"><nav class="site-breadcrumb" aria-label="Percorso"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="{e(overview_url,quote=True)}">{e(expansion['name'])}</a><span aria-hidden="true">/</span><span id="site-page-label">{e(pages[key]['label'])}</span></nav>'''
     if adapt_atlas:
         content=re.sub(r'<a class="site-skip".*?(?=<main)',lambda _:nav,content,count=1,flags=re.S)

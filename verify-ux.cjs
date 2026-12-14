@@ -26,10 +26,18 @@ const pages=['','sets/reality-fracture/index.html',...['Sealed','Draft','Draft-E
    }
   }
   const draft='sets/reality-fracture/Reality-Fracture-Draft-Engine.html';
+  // The worker finishes starting, resuming and picking after the click returns.
+  const tableAction=async selector=>{
+   await page.locator(selector).first().click();
+   await page.locator('#table[aria-busy="false"]').waitFor({state:'attached',timeout:60000});
+  };
   const widths=[];
   for(const width of [360,768,1440]){
    await page.evaluate(()=>localStorage.clear());
-   await page.setViewportSize({width,height:960});await visit(draft);await page.locator('#start').click();
+   await page.setViewportSize({width,height:960});await visit(draft);
+   // Allow a classic table for geometry checks without changing the default run.
+   if(process.env.MTG_UX_POLICY)await page.selectOption('#policy-version',process.env.MTG_UX_POLICY);
+   await tableAction('#start');
    let firstWidth;
    for(let pick=0;pick<14;pick++){
     const cards=await page.locator('#pack .draft-card').evaluateAll(cards=>cards.map(c=>({width:c.getBoundingClientRect().width,art:c.querySelector('.art').getBoundingClientRect().height,pick:c.querySelector('.pick').getBoundingClientRect().bottom-c.getBoundingClientRect().top})));
@@ -38,25 +46,27 @@ const pages=['','sets/reality-fracture/index.html',...['Sealed','Draft','Draft-E
     assert.ok(cards.every(c=>Math.abs(c.width-firstWidth)<1),`Stable pack columns at ${width}, pick ${pick}`);
     assert.ok(Math.max(...cards.map(c=>c.art))-Math.min(...cards.map(c=>c.art))<1,'Equal art dimensions');
     assert.ok(Math.max(...cards.map(c=>c.pick))-Math.min(...cards.map(c=>c.pick))<1,'Aligned pick buttons');
-    await page.locator('[data-pick]').first().click();
+    await tableAction('[data-pick]');
    }
    assert.equal(await page.locator('#draft-meter').evaluate(e=>e.value),14);
-   await page.reload({waitUntil:'domcontentloaded'});await page.locator('#resume').click();assert.match(await page.locator('#progress').innerText(),/Busta 2\/3/);
+   await page.reload({waitUntil:'domcontentloaded'});await tableAction('#resume');assert.match(await page.locator('#progress').innerText(),/Busta 2\/3/);
    await page.locator('#pack .art').first().click();assert.ok(await page.locator('#card-dialog').isVisible());await page.keyboard.press('Escape');
-   for(let pick=14;pick<42;pick++)await page.locator('[data-pick]').first().click();
-   assert.equal(await page.locator('#draft-meter').evaluate(e=>e.value),42);assert.ok(await page.locator('#review').isVisible());assert.equal(await page.locator('#review-seat option').count(),7);
+   for(let pick=14;pick<42;pick++)await tableAction('[data-pick]');
+   assert.equal(await page.locator('#draft-meter').evaluate(e=>e.value),42);assert.ok(await page.locator('#review').isVisible());
+   assert.equal(await page.locator('#review-seat option[value="-1"]').count(),1);
+   assert.equal(await page.locator('#review-seat option:not([value="-1"])').count(),7);
    widths.push({width,stableCardWidth:firstWidth,uniformPicksChecked:14,completedPicks:42,review:true});
   }
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.evaluate(()=>localStorage.clear());
-  await visit(draft);await page.locator('#start').click();
+  await visit(draft);await tableAction('#start');
   assert.equal(await page.locator('.draft-card').first().evaluate(e=>getComputedStyle(e).animationName),'none');
   await page.emulateMedia({reducedMotion:'no-preference'});
   for(const width of [390,1440]){
    await page.setViewportSize({width,height:960});
    for(const [name,path] of [['home',''],['draft',draft],['guida','sets/reality-fracture/Reality-Fracture-Draft.html'],['star-trek','sets/star-trek/index.html']]){
     if(name==='draft')await page.evaluate(()=>localStorage.clear());
-    await visit(path);if(name==='draft')await page.locator('#start').click();
+    await visit(path);if(name==='draft')await tableAction('#start');
     await page.waitForTimeout(550);
     await page.screenshot({path:`ux-${name}-${width}-preview.png`,fullPage:name==='home'});
    }

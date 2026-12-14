@@ -10,6 +10,10 @@
     toggle.setAttribute('aria-expanded', String(open));
     document.body.classList.toggle('site-menu-open', open);
     backdrop.hidden = !open;
+    if (!open && mobile.matches) {
+      const chooser = sidebar.querySelector('.site-switch');
+      if (chooser) chooser.open = false;
+    }
     sidebar.inert = draftActive || mobile.matches && !open;
     const pageBody=document.querySelector('.site-body');
     if(pageBody)pageBody.inert=mobile.matches&&open;
@@ -17,14 +21,19 @@
   toggle.addEventListener('click', () => {
     const open = toggle.getAttribute('aria-expanded') !== 'true';
     setMenu(open);
-    if (open) (sidebar.querySelector('[aria-current="page"]') || sidebar.querySelector('a')).focus();
+    if (open) {
+      const current = sidebar.querySelector('[aria-current="page"]') || sidebar.querySelector('a');
+      current.focus({preventScroll:true});
+      current.scrollIntoView({block:'nearest'});
+    }
   });
   backdrop.addEventListener('click', () => { setMenu(false); toggle.focus(); });
   document.addEventListener('keydown', event => {
     if (toggle.getAttribute('aria-expanded') !== 'true') return;
     if (event.key === 'Escape') { setMenu(false); toggle.focus(); }
     if (event.key === 'Tab') {
-      const items = [toggle, ...sidebar.querySelectorAll('a[href]')];
+      const items = [toggle, ...[...sidebar.querySelectorAll('summary, a[href]')]
+        .filter(item => item.getClientRects().length)];
       if (event.shiftKey && document.activeElement === items[0]) { event.preventDefault(); items.at(-1).focus(); }
       else if (!event.shiftKey && document.activeElement === items.at(-1)) { event.preventDefault(); items[0].focus(); }
     }
@@ -39,6 +48,22 @@
   mobile.addEventListener('change', () => setMenu(false));
   document.addEventListener('draft-table-mode-change', () => setMenu(false));
   setMenu(false);
+  const showResults = document.querySelector('#show-results');
+  if (showResults) {
+    const jump = () => {
+      const results = document.querySelector('#cards');
+      results.focus({preventScroll:true});
+      results.scrollIntoView({block:'start'});
+    };
+    showResults.addEventListener('click', jump);
+    showResults.hidden = false;
+    document.querySelector('#search').addEventListener('keydown', event => {
+      if (event.key === 'Enter' && !event.isComposing) {
+        event.preventDefault();
+        jump();
+      }
+    });
+  }
   const advanced = document.querySelector('.site-catalog-filters');
   if (advanced && matchMedia('(max-width: 700px)').matches) advanced.open = false;
   // The same card query works from every workspace, including links shared by users.
@@ -46,9 +71,14 @@
     const query = new URLSearchParams(location.search).get('q');
     const input = document.querySelector('#search, #trk-search');
     if (query && input && document.querySelector('#cards, #trk-cards')) {
-      input.value = query;
-      input.dispatchEvent(new Event('input', {bubbles:true}));
-      if (document.querySelector('#gallery')) location.hash = 'gallery';
+      if (input.value !== query) {
+        input.value = query;
+        input.dispatchEvent(new Event('input', {bubbles:true}));
+      }
+      // The submitted search and its gallery view are one navigation.
+      if (document.querySelector('#gallery') && location.hash !== '#gallery') {
+        location.replace('#gallery');
+      }
     }
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyCardQuery);
@@ -91,16 +121,45 @@
     });
     if (active) document.querySelector('#site-page-label').textContent = active.textContent.replace('⌂ ', '');
   };
-  addEventListener('hashchange', sync); sync();
+  addEventListener('hashchange', sync);
+  addEventListener('popstate', sync);
+  sync();
   const search = document.querySelector('#set-search');
-  search?.addEventListener('input', () => {
-    let n = 0;
-    document.querySelectorAll('[data-set]').forEach(card => {
-      card.hidden = !card.dataset.set.includes(search.value.trim().toLocaleLowerCase('it'));
-      if (!card.hidden) n++;
+  if (search) {
+    const normalize = value => value.toLocaleLowerCase('it').normalize('NFD')
+      .replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    const sets = [...document.querySelectorAll('#set-list [data-set]')].map(card =>
+      ({card, code: normalize(card.dataset.code), text: normalize(card.dataset.set)}));
+    const clear = document.querySelector('#clear-sets');
+    const status = document.querySelector('.site-search-status');
+    const filter = () => {
+      const query = normalize(search.value);
+      const exactCode = query && sets.some(set => set.code === query);
+      const words = query.split(' ');
+      let count = 0;
+      for (const {card, code, text} of sets) {
+        card.hidden = exactCode ? code !== query : !words.every(word => text.includes(word));
+        if (!card.hidden) count++;
+      }
+      document.querySelector('#empty').hidden = count > 0;
+      document.querySelector('#set-count').textContent = count === sets.length
+        ? String(count) : count + ' su ' + sets.length;
+      const message = count
+        ? count + (count === 1 ? ' espansione su ' : ' espansioni su ') + sets.length
+        : document.querySelector('#empty').textContent;
+      if (status.textContent !== message) status.textContent = message;
+      clear.hidden = !search.value;
+    };
+    clear.addEventListener('click', () => {
+      search.value = '';
+      filter();
+      search.focus();
     });
-    document.querySelector('#empty').hidden = n > 0;
-  });
+    search.addEventListener('input', filter);
+    search.closest('label').hidden = false;
+    addEventListener('pageshow', filter);
+    filter();
+  }
 
   const top = document.querySelector('.site-to-top');
   const updateTop = () => { top.hidden = scrollY < 650; };

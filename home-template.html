@@ -1,7 +1,31 @@
 <!doctype html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MTG Analyzer · Espansioni, Limited e metagame</title><meta name="description" content="Il tuo tavolo di Magic: carte, guide Draft, pool Sealed, combo e metagame. Scegli cosa vuoi fare e accedi direttamente agli strumenti."></head><body>
-<main><section class="site-hero"><div><p class="site-eyebrow">CARTE, SCELTE, PIANI DI GIOCO</p><h1>Trova le carte.<br><em>Prepara il tuo tavolo.</em></h1><p class="site-lead">Scegli un’espansione per cercare carte, preparare Draft e Sealed o esplorare il metagame. Gestisci iscritti, turni e classifica del tuo torneo da un unico spazio.</p><div class="site-start-actions"><a class="site-button" href="#sets-heading">Scegli un’espansione</a><a href="tournament.html">Gestisci un torneo Draft →</a></div></div><aside class="site-hero-note"><p class="site-eyebrow">__FEATURED_CODE__ / __FEATURED_STATUS__</p><p>__FEATURED_LEAD__</p><p>Catalogo, regole del formato e strumenti dedicati.</p><a href="__FEATURED_RULES_URL__">Prepara Draft e Sealed →</a><p><a href="__PRIMARY_URL__">Continua con __PRIMARY_NAME__ →</a></p></aside></section>
-<section aria-labelledby="sets-heading"><div class="site-section-heading"><div><h2 id="sets-heading">Le espansioni</h2><p>Prima scegli il set. Poi cerca le carte o apri lo strumento che ti serve.</p></div><label class="site-search">Cerca un’espansione<input type="search" id="set-search" placeholder="Nome o codice dell’espansione" aria-controls="set-list"></label></div><div class="sets" id="set-list">__EXPANSIONS__</div><p id="empty" role="status" hidden>Nessuna espansione trovata. Prova il nome completo o il codice del set.</p></section>
+<main>
+<section class="site-hero">
+  <div>
+    <p class="site-eyebrow">MTG Analyzer / Carte e formati</p>
+    <h1>Scegli <em>un’espansione</em></h1>
+    <p class="site-lead">Apri un set per consultare il catalogo, preparare un Draft o costruire il mazzo Sealed.</p>
+    <label class="site-search" hidden>Nome o codice del set
+      <input type="search" id="set-search" placeholder="Es. __FEATURED_CODE__" aria-controls="set-list" autocomplete="off">
+    </label>
+  </div>
+  <aside class="site-hero-note">
+    <p class="site-eyebrow">__FEATURED_CODE__ / __FEATURED_STATUS__</p>
+    <strong><a href="__FEATURED_URL__">__FEATURED_NAME__</a></strong>
+    <a href="__FEATURED_RULES_URL__">Regole di Draft e Sealed →</a>
+  </aside>
+</section>
+<section aria-labelledby="sets-heading">
+  <div class="site-section-heading">
+    <h2 id="sets-heading">Espansioni <span id="set-count" aria-hidden="true"></span></h2>
+    <span class="site-search-status" role="status"></span>
+    <button id="clear-sets" type="button" hidden>Mostra tutte</button>
+    <a href="tournament.html">Gestisci un torneo Draft →</a>
+  </div>
+  <div class="sets" id="set-list">__EXPANSIONS__</div>
+  <p id="empty" hidden>Nessuna espansione trovata. Prova con una parte del nome o con il codice del set.</p>
+</section>
 <section aria-labelledby="start-heading"><div class="site-section-heading"><div><h2 id="start-heading">__PRIMARY_NAME__: scegli cosa fare</h2><p>Strumenti di __PRIMARY_NAME__. Per gli altri set scegli la sezione dedicata tra le espansioni.</p></div></div><div class="site-task-grid">
 <a class="site-task" href="__PRIMARY_DRAFT_URL__"><span class="site-task-number">01 / DRAFT</span><h3>Scegliere il prossimo pick</h3><p>Priorità, archetipi e confronti fra carte per dare una direzione al tuo draft.</p><span class="site-task-link">Apri Draft e pick →</span></a>
 <a class="site-task" href="__PRIMARY_POOL_URL__"><span class="site-task-number">02 / SEALED</span><h3>Costruire dalle mie buste</h3><p>Registra le carte aperte, confronta i colori e controlla la profondità del pool.</p><span class="site-task-link">Vai al mio pool Sealed →</span></a>

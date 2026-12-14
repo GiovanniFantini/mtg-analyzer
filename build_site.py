@@ -16,12 +16,19 @@ def homepage(expansions):
         slug=item['slug']
         if not re.fullmatch(r'[a-z0-9-]+',slug):
             raise ValueError('Invalid expansion slug')
-        url=f"sets/{slug}/{item['presentation']['pages']['set']['url']}"
         e=html.escape
         base=f'sets/{slug}/'
-        discovery=item['presentation']['pages']['discovery']['url']
-        draft=item['presentation']['pages']['draft']['url']
-        cards.append(f'''<article class="set" data-set="{e((item['name']+' '+item['code']).lower())}"><div class="set-head"><span>{e(item['code'])}</span><h3>{e(item['name'])}</h3></div><div class="set-body"><p>{e(item['description'])}</p><div class="links"><a class="primary" href="{url}">Esplora il set →</a><a href="{base}{discovery}">{e(item['presentation']['pages']['discovery']['label'])}</a><a href="{base}{draft}">{e(item['presentation']['pages']['draft']['label'])}</a></div></div></article>''')
+        pages=item['presentation']['pages']
+        name=e(item['name'],quote=True)
+        links=''.join(
+            f'<a href="{base}{e(pages[key]["url"],quote=True)}" aria-label="{e(label)} · {name}"'
+            + (' class="primary"' if key=='set' else '') + f'>{e(label)}</a>'
+            for key,label in [('set','Esplora il set →'),('gallery','Catalogo'),('draft','Draft e pick'),
+                              ('pool',pages.get('pool',{}).get('label','Pool Sealed')),
+                              ('discovery',pages.get('discovery',{}).get('label','Metagame'))]
+            if key in pages
+        )
+        cards.append(f'''<article class="set" data-code="{e(item['code'])}" data-set="{e((item['name']+' '+item['code']+' '+slug).lower())}"><div class="set-head"><span>{e(item['code'])}</span><h3>{name}</h3></div><div class="set-body"><p>{e(item['description'])}</p><div class="links">{links}</div></div></article>''')
     primary=next((item for item in expansions if item.get('home',{}).get('quickTools')),expansions[0] if expansions else None)
     featured=next((item for item in expansions if item.get('home',{}).get('featured')),expansions[-1] if expansions else None)
     def route(item,key):

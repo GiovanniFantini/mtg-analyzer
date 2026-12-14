@@ -90,7 +90,9 @@ const output=process.env.MTG_QA_DIR||fs.mkdtempSync(path.join(os.tmpdir(),'mtg-d
   await phoneContext.route('https://**/*',r=>r.abort());
   await phone.goto(url);await phone.locator('#start').tap();
   await phone.locator('#pack .card-ref').first().tap();await phone.locator('#card-dialog').waitFor({state:'visible'});await phone.locator('#close-card').tap();
-  await phone.locator('#pack [data-pick]').first().tap();await phone.locator('[data-table-view=pool]').tap();
+  await phone.locator('#pack [data-pick]').first().tap();
+  await phone.locator('#table[aria-busy="false"]').waitFor({state:'attached',timeout:60000});
+  await phone.locator('[data-table-view=pool]').tap();
   assert.equal(await phone.locator('#human-pool .stack-card').count(),1);
   await phone.locator('#human-pool .stack-card').tap();await phone.locator('#card-dialog').waitFor({state:'visible'});await phone.locator('#close-card').tap();
   await phone.screenshot({path:path.join(output,'phone-pick.png')});
