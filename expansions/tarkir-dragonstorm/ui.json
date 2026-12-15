@@ -1,6 +1,20 @@
 {
+  "$schema": "../../schemas/ui.schema.json",
   "storageNote": "Pool separati per espansione. Esporta i salvataggi per conservarli.",
   "setLabels": {
-    "TDM": "Tarkir: La Dracotempesta"
+    "TDM": "Tarkir: La Dracotempesta",
+    "SPG": "Special Guests"
+  },
+  "analysisPresets": {
+    "mobilize": {
+      "keyword": "Mobilize"
+    },
+    "renew": {
+      "keyword": "Renew"
+    }
+  },
+  "analysisPresetLabels": {
+    "mobilize": "Esplora Mobilize",
+    "renew": "Esplora Renew"
   }
 }

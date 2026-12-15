@@ -1,6 +1,20 @@
 {
+  "$schema": "../../schemas/ui.schema.json",
   "storageNote": "Pool separati per espansione. Esporta i salvataggi per conservarli.",
   "setLabels": {
-    "EOE": "Ai Confini dell’Eternità"
+    "EOE": "Ai Confini dell’Eternità",
+    "SPG": "Special Guests"
+  },
+  "analysisPresets": {
+    "warp": {
+      "keyword": "Warp"
+    },
+    "station": {
+      "keyword": "Station"
+    }
+  },
+  "analysisPresetLabels": {
+    "warp": "Esplora Warp",
+    "station": "Esplora Station"
   }
 }

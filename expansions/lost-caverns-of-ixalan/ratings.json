@@ -9470,17 +9470,52 @@
       "community": 3.5,
       "communitySource": "https://draftsim.com/mtg-lci-limited-set-review/",
       "communityMethod": "Voto normalizzato della prima recensione attribuita in evidence; nessuna media fra fonti."
+    },
+    "69f317fc-f603-45b5-9208-545be4dcbf36": {
+      "score": 2.8,
+      "engineRetrieved": "2026-12-14",
+      "engineScaleMax": 5,
+      "engineSource": "draftsim-bot-20261214",
+      "why": "Voto originale della simulazione Draftsim su scala 0–5.",
+      "condition": "Valutazione per il Draft. Verifica ruolo, colori e curva nel tuo pool."
+    },
+    "9fa06aed-52c1-48f1-9906-362db12a3cf7": {
+      "score": 2.7,
+      "engineRetrieved": "2026-12-14",
+      "engineScaleMax": 5,
+      "engineSource": "draftsim-bot-20261214",
+      "why": "Voto originale della simulazione Draftsim su scala 0–5.",
+      "condition": "Valutazione per il Draft. Verifica ruolo, colori e curva nel tuo pool."
+    },
+    "a942939a-c06e-4b90-a404-ae5acfffcff9": {
+      "score": 2.8,
+      "engineRetrieved": "2026-12-14",
+      "engineScaleMax": 5,
+      "engineSource": "draftsim-bot-20261214",
+      "why": "Voto originale della simulazione Draftsim su scala 0–5.",
+      "condition": "Valutazione per il Draft. Verifica ruolo, colori e curva nel tuo pool."
+    },
+    "b8685d46-99fc-44b3-be95-707a4b7b8327": {
+      "score": 2.8,
+      "engineRetrieved": "2026-12-14",
+      "engineScaleMax": 5,
+      "engineSource": "draftsim-bot-20261214",
+      "why": "Voto originale della simulazione Draftsim su scala 0–5.",
+      "condition": "Valutazione per il Draft. Verifica ruolo, colori e curva nel tuo pool."
+    },
+    "f67fd04f-05da-4418-97de-abeb7346cc69": {
+      "score": 2.7,
+      "engineRetrieved": "2026-12-14",
+      "engineScaleMax": 5,
+      "engineSource": "draftsim-bot-20261214",
+      "why": "Voto originale della simulazione Draftsim su scala 0–5.",
+      "condition": "Valutazione per il Draft. Verifica ruolo, colori e curva nel tuo pool."
     }
   },
   "coverage": {
-    "rated": 281,
+    "rated": 286,
     "catalogCards": 291,
     "missingIds": [
-      "69f317fc-f603-45b5-9208-545be4dcbf36",
-      "b8685d46-99fc-44b3-be95-707a4b7b8327",
-      "f67fd04f-05da-4418-97de-abeb7346cc69",
-      "a942939a-c06e-4b90-a404-ae5acfffcff9",
-      "9fa06aed-52c1-48f1-9906-362db12a3cf7",
       "b5453630-bfff-4403-a9a9-49f1534e1d42",
       "338e5b63-1fee-4a7c-af9b-483d383f79b7",
       "a825ac86-d642-42fd-b6aa-94aa804907d9",
@@ -9488,5 +9523,5 @@
       "8c13cafb-3078-4856-a5b0-c38aace8a34a"
     ]
   },
-  "method": "Voti Limited attribuiti, scala originale conservata. MTG Arena Zone usa 0-5; Draftsim usa 0-10, convertita linearmente dividendo per due. Se esistono entrambi i voti, quello MTG Arena Zone resta principale e Draftsim è evidenza separata. Nessuna media automatica fra fonti."
+  "method": "Voti Limited attribuiti, scala originale conservata. MTG Arena Zone usa 0-5; Draftsim usa 0-10, convertita linearmente dividendo per due. Se esistono entrambi i voti, quello MTG Arena Zone resta principale e Draftsim è evidenza separata. Nessuna media automatica fra fonti. Per le sole voci con engineSource il voto aggiunto proviene dalla tabella dei bot Draftsim, su scala 0-5 senza conversione."
 }

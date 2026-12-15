@@ -1,0 +1,389 @@
+{
+  "date": "2026-12-14",
+  "base": "b6a158cb682b94c72537bc26006f41c09a59f6cf",
+  "sha256": {
+    "bot_profiles.py": "99b144bfb24cef55172b75d8c0526226ed4707886ca66118162348dbe4d11170",
+    "draft-engine.js": "1a1144b30b791f7b6025e97be30c799f7bcac9ef27da3a6259ed664eea0f08b9",
+    "draft-policy.js": "da0f777fa596d917f368b7290551645b430b46d64a57f2eac311e86e4f9726a8",
+    "draft-table.js": "4d4b4b55d654111158cd184c3bb133f6d5588e5559ce63e747d4923ae8881bbe",
+    "expansion_data.py": "18eeaf3b845801072b6252ee1b4bec34616b7aab9d78b565e03bbf6387c7d20f",
+    "schemas/bot-policy.schema.json": "1c51aac9db3e9ad3e3b2d25c73ad0202384891047a63f274ee1dc8f1a3013e89",
+    "verify-contextual-browser.cjs": "4a70b7cfc803059588fe9540e08d234ef2e90786a79a1296e7429b9a7a007020",
+    "verify-contextual-profiles.cjs": "6f40337232b083b7bf5fe9109ee099ba61862054cc35479d152dda7c7fe7ce0f",
+    "verify-pick-two-contextual.cjs": "93c5fd3658ecc068d921a05708502f717584d209a1129af951f2717365a15e20",
+    "test_bot_profiles.py": "fa5550925e3f1b63f5cacb738e815ad4e1c35d50a3afb4d003f17634356c3645"
+  },
+  "previousAlgorithm": "6a4ac2067d880c86190b2c88a0d52583c38135f9c762cdff763e51a46d3db594",
+  "algorithm": "1b6fa1ef240b9926661695bc053c96629ff52b39cc174e652dd741a4962fee01",
+  "events": {
+    "FRA/draft": {
+      "picksPerTurn": 1,
+      "previousProfileCoverage": true,
+      "previousSelectable": true,
+      "available": true,
+      "eventRevision": "b8507e3f2b0065d879d9c570c3f321bd5c8ad90f64097d8b72967de38cf88bab",
+      "policyRevision": "4f88f3fad15cafbde63808bac449969a667d1b67901f44f888c3c92f4dc6088a"
+    },
+    "TRK/draft": {
+      "picksPerTurn": 1,
+      "previousProfileCoverage": true,
+      "previousSelectable": true,
+      "available": true,
+      "eventRevision": "9c8a030067f89393df7c4bc4c0e20d55a52cf4f63b6dbfba1b10161285355447",
+      "policyRevision": "acce3a42dc9845e45c34c4b9b5ffd11ce70ef756057a9ddf046097cf847eefa2"
+    },
+    "TRK/picktwo": {
+      "picksPerTurn": 2,
+      "previousProfileCoverage": true,
+      "previousSelectable": false,
+      "available": true,
+      "eventRevision": "b2f91488118c4596d15fef3f1ec75005f3c8a95dc016a59b77fd3451667ac52b",
+      "policyRevision": "b7e3a7ed11829623bd6ea0880b969e36b6d54006425393def03e01d94a35cf7b"
+    },
+    "HOB/draft": {
+      "picksPerTurn": 1,
+      "previousProfileCoverage": false,
+      "previousSelectable": false,
+      "available": true,
+      "eventRevision": "c3aebdf5dc5a9fc0acab5cddd31490bc664504b5b200dc75489d24aa3f3deda8",
+      "policyRevision": "ad76932b278e05bb2b2957f90369ba7708251b33c96e892a70da5a6177ead82d"
+    },
+    "MSH/draft": {
+      "picksPerTurn": 1,
+      "previousProfileCoverage": true,
+      "previousSelectable": true,
+      "available": true,
+      "eventRevision": "9ec5c902550348e70d618a4de6075f8747d4f2414f92ab5ba359ae22966efb70",
+      "policyRevision": "8eaad9fe1ae06becd2edc1402a0ca79fcaae8b219695b563bae6ff839ed5b20a"
+    },
+    "SOS/draft": {
+      "picksPerTurn": 1,
+      "previousProfileCoverage": false,
+      "previousSelectable": false,
+      "available": true,
+      "eventRevision": "8b18f663ff7b42f73326da85ac3adec2a779e547f1a5c66ef31b724f84f6cf02",
+      "policyRevision": "b5189cef27fb34cbf53afd84fc7d613bfba8bcfad9802b9dd10051574672c8bf"
+    },
+    "TMT/draft": {
+      "picksPerTurn": 1,
+      "previousProfileCoverage": true,
+      "previousSelectable": true,
+      "available": true,
+      "eventRevision": "e1abf530f7ebc583e7554633ffe476a155f0ef70f139840236f197f9f3fbbea8",
+      "policyRevision": "c0df83a3e5eff7c57466dffcd0999b674dd6af88c9905a57d3d2f5f50ad5eeeb"
+    },
+    "ECL/draft": {
+      "picksPerTurn": 1,
+      "previousProfileCoverage": true,
+      "previousSelectable": true,
+      "available": true,
+      "eventRevision": "a12d51d03db51eec9db55f8e93888682084f1780aaa3b56fe10490421f142b55",
+      "policyRevision": "a7741e0072189d4fb95c660f74b055181ff616bd624b1c232d56317e29dd6ee0"
+    },
+    "TLA/draft": {
+      "picksPerTurn": 1,
+      "previousProfileCoverage": true,
+      "previousSelectable": true,
+      "available": true,
+      "eventRevision": "3b7915ce1806afadd2ccd8d0a4d3547d2b5e711c9e42fdfd0200a433919eaa72",
+      "policyRevision": "7bdc9c62d0575080d1c173d5178149a2d773e5fa97671daf8c8318304dd95773"
+    },
+    "OM1/draft-training": {
+      "picksPerTurn": 2,
+      "previousProfileCoverage": true,
+      "previousSelectable": false,
+      "available": true,
+      "eventRevision": "7f6f166be4b600bdb97cf504c4951341f7774f0fc2d405056fceaa924ff6c5bd",
+      "policyRevision": "caf7b6187d39a899255d0d8e5194d6e8a95916cf9c933ab1133048e045088b49"
+    },
+    "SPM/draft": {
+      "picksPerTurn": 2,
+      "previousProfileCoverage": true,
+      "previousSelectable": false,
+      "available": true,
+      "eventRevision": "b92cc429ee146af1876eb9dc559906baf6bb7485872160479f1cadea3657c152",
+      "policyRevision": "b385ce3900b5d0900c81af1079401a59e9ca1444c66472a5501bf64ef81be587"
+    },
+    "EOE/draft": {
+      "picksPerTurn": 1,
+      "previousProfileCoverage": true,
+      "previousSelectable": true,
+      "available": true,
+      "eventRevision": "11c71dffebc610351f0df7c33d9cf2d3cc0300d0d9a157f90b8dda6682736588",
+      "policyRevision": "551062f705448e4152f297daf66634473f5ac7f9cfd6ce8040aea9201a09bec9"
+    },
+    "FIN/draft": {
+      "picksPerTurn": 1,
+      "previousProfileCoverage": true,
+      "previousSelectable": true,
+      "available": true,
+      "eventRevision": "2a83bd670ae0dd8714904d2b332dd1ef22c0640360cfd15e3ba49a2a7a289af2",
+      "policyRevision": "ffb4277381390c577a645a7512467f46f743eed3b6cac5b35d2b0c22d0103423"
+    },
+    "TDM/draft": {
+      "picksPerTurn": 1,
+      "previousProfileCoverage": false,
+      "previousSelectable": false,
+      "available": true,
+      "eventRevision": "ab9fe05db387949cda223db308291606a0c1b387b69397747e7d745417c4e8c6",
+      "policyRevision": "47f42abdcdb434938378593ae2da577d3f6933c741272b995a2dd6ed25886e13"
+    },
+    "DFT/draft": {
+      "picksPerTurn": 1,
+      "previousProfileCoverage": true,
+      "previousSelectable": true,
+      "available": true,
+      "eventRevision": "74831d37f3493a995c62cdfbb81ac132cf8361a176379b84d920af5dfc9e7e2c",
+      "policyRevision": "9fb7197d1394fac2784506f48badde3a441d05e8868d782b0d7a53930c3b63ff"
+    },
+    "FDN/draft": {
+      "picksPerTurn": 1,
+      "previousProfileCoverage": true,
+      "previousSelectable": true,
+      "available": true,
+      "eventRevision": "837091f0a54796464043bcacb9475e5bdd45e2a150d884ddfa8daf65c1a63e53",
+      "policyRevision": "b001a14d441ab4123ade9ae1cf9d8771ea32d9788c302ff8a1d76d11e787dbe5"
+    },
+    "DSK/draft": {
+      "picksPerTurn": 1,
+      "previousProfileCoverage": false,
+      "previousSelectable": false,
+      "available": true,
+      "eventRevision": "71d0a15d2f735d57571096afcbf5aa2cf47d5b7d1106f02933b19b668e00edc7",
+      "policyRevision": "a864a4317bb045e9a3e7878d975c64d284d336c22fca8c25d4964d34f669c0ee"
+    },
+    "BLB/draft": {
+      "picksPerTurn": 1,
+      "previousProfileCoverage": true,
+      "previousSelectable": true,
+      "available": true,
+      "eventRevision": "5f25f0e9a2d7ac13c4e4985a8186681c67e895b960aa4b3c933939216ee91048",
+      "policyRevision": "312fa12f2447ea166f9e9bf77583d3693f2cf5ef6385fef453bfa2e133899a30"
+    },
+    "OTJ/draft": {
+      "picksPerTurn": 1,
+      "previousProfileCoverage": false,
+      "previousSelectable": false,
+      "available": true,
+      "eventRevision": "1cc768e351fe7c70ba705f5a7f72c04624d9abc5eb5753c55dea96dc8dbafb47",
+      "policyRevision": "5463243f249da038e8d2861fa2f256adf737bd82d1a594fcf5001ce97564f035"
+    },
+    "MKM/draft": {
+      "picksPerTurn": 1,
+      "previousProfileCoverage": false,
+      "previousSelectable": false,
+      "available": true,
+      "eventRevision": "4f246ede8eb3949ecb2f42610736cf27a1bd7d9aa80592400dd9fc09a2f919d5",
+      "policyRevision": "1dd300016b71da797fe51ff557e73d3c468c4e02e390d9c96718830bed2cceb3"
+    },
+    "LCI/draft": {
+      "picksPerTurn": 1,
+      "previousProfileCoverage": false,
+      "previousSelectable": false,
+      "available": true,
+      "eventRevision": "eb07aefcc0ee821fb028a00f437caff85214ec8d26977b173205688ccddc2a7f",
+      "policyRevision": "41125bbd7426efa569d2fdcae7c01b871fbf94f1de540ad58f2cd2a7c9326a14"
+    },
+    "WOE/draft": {
+      "picksPerTurn": 1,
+      "previousProfileCoverage": false,
+      "previousSelectable": false,
+      "available": true,
+      "eventRevision": "a3b2f2bd9d5a5ec5984701563eeeefd52521b14695c1a742184d4cf5f1aee321",
+      "policyRevision": "970f47d811dfd800cd63fb9b51aad1be04dc505a7d266d30fef45864aa03d0ee"
+    }
+  },
+  "pickTwo": [
+    {
+      "event": "trk-play-picktwo",
+      "revision": "b2f91488118c4596d15fef3f1ec75005f3c8a95dc016a59b77fd3451667ac52b",
+      "algorithm": "1b6fa1ef240b9926661695bc053c96629ff52b39cc174e652dd741a4962fee01",
+      "policy": "b7e3a7ed11829623bd6ea0880b969e36b6d54006425393def03e01d94a35cf7b",
+      "seed": "sol-trk-20261214",
+      "strategies": [
+        "signals",
+        "bomb",
+        "synergy"
+      ],
+      "cards": 168,
+      "turns": 21,
+      "syncP95ms": 5184.543300000005,
+      "digest": "165a5cad97c47e6d49adba639cf0f3a9fff5652cbebfc51ccc58d25bcd89a5ae"
+    },
+    {
+      "event": "om1-draft-training",
+      "revision": "7f6f166be4b600bdb97cf504c4951341f7774f0fc2d405056fceaa924ff6c5bd",
+      "algorithm": "1b6fa1ef240b9926661695bc053c96629ff52b39cc174e652dd741a4962fee01",
+      "policy": "caf7b6187d39a899255d0d8e5194d6e8a95916cf9c933ab1133048e045088b49",
+      "seed": "sol-trk-20261214",
+      "strategies": [
+        "signals",
+        "bomb",
+        "synergy"
+      ],
+      "cards": 168,
+      "turns": 21,
+      "syncP95ms": 9411.922099999996,
+      "digest": "416792c684d6c4ddfde86500339566af01a4c821f00272b30ca0a31c09071eeb"
+    },
+    {
+      "event": "spm-draft",
+      "revision": "b92cc429ee146af1876eb9dc559906baf6bb7485872160479f1cadea3657c152",
+      "algorithm": "1b6fa1ef240b9926661695bc053c96629ff52b39cc174e652dd741a4962fee01",
+      "policy": "b385ce3900b5d0900c81af1079401a59e9ca1444c66472a5501bf64ef81be587",
+      "seed": "sol-trk-20261214",
+      "strategies": [
+        "signals",
+        "bomb",
+        "synergy"
+      ],
+      "cards": 168,
+      "turns": 21,
+      "syncP95ms": 5196.029500000004,
+      "digest": "4b1bab411609c8b0edffe2160dd9dada3719dab0b7ce1104c7925dd032f91422"
+    }
+  ],
+  "training": {
+    "sha256": "ee3363d48aa2f412bafdf8d6104276fa74084094aabc87ba9523649dd65c1cf2",
+    "runs": [
+      {
+        "seed": "policy-train-0",
+        "scenario": "mixed",
+        "version": 3,
+        "botDigest": "4d4c6b4a96ebf8beff254c4b7d2d7402d346c80770bc64560bd5c858f7daebae",
+        "collationHash": "103c3b497562796355fe4f6564cd52b7a565e467e52e0e10cdab6338a2269371"
+      },
+      {
+        "seed": "policy-train-0",
+        "scenario": "mixed",
+        "version": 4,
+        "botDigest": "222e64c10b8e12aee91dafd5189764d2e6fb4f3d7e559dabfc3fd6a56ef4621f",
+        "collationHash": "103c3b497562796355fe4f6564cd52b7a565e467e52e0e10cdab6338a2269371"
+      },
+      {
+        "seed": "policy-train-1",
+        "scenario": "mixed",
+        "version": 3,
+        "botDigest": "234c0734fc8d12790b952458f6dbaf27085b8344862d21115d4ce79228e84b70",
+        "collationHash": "e4c52b1a3abe2ee89741cefabd52bf2d248ce69d738ccd125f72ef82ec35f5a6"
+      },
+      {
+        "seed": "policy-train-1",
+        "scenario": "mixed",
+        "version": 4,
+        "botDigest": "e13234f54642766cb80a72be74521a073bd5e4e723f325398d5bb6d070b8fdde",
+        "collationHash": "e4c52b1a3abe2ee89741cefabd52bf2d248ce69d738ccd125f72ef82ec35f5a6"
+      }
+    ]
+  },
+  "reserved": {
+    "sha256": "008f0fd5cd4863b80ba25806193cdce7a5d05c64073d8dfe39166aa6be048f12",
+    "runs": [
+      {
+        "seed": "policy-reserved-17",
+        "scenario": "mixed",
+        "version": 3,
+        "botDigest": "ad699b75e15503803ad666e4af1a20576803241c8f5175091e875a67230c0245",
+        "collationHash": "f249cdc81487a4e109b0b759f94c8fd48865137a497fd39a0fc039a31877bdf9"
+      },
+      {
+        "seed": "policy-reserved-17",
+        "scenario": "mixed",
+        "version": 4,
+        "botDigest": "a80cb11bc6b4fd35f45876352ac57f7893703a1fe13596af61a1777bed71070c",
+        "collationHash": "f249cdc81487a4e109b0b759f94c8fd48865137a497fd39a0fc039a31877bdf9"
+      },
+      {
+        "seed": "policy-reserved-29",
+        "scenario": "mixed",
+        "version": 3,
+        "botDigest": "6ae120fceb9f7ae3ea0d8c01ab96c7eed16a642d8e4adaf5b70a2d1feb687ede",
+        "collationHash": "570ece4798232f9c5e9e34eb176c9d892274c16b650099e843b05470de090046"
+      },
+      {
+        "seed": "policy-reserved-29",
+        "scenario": "mixed",
+        "version": 4,
+        "botDigest": "ff5adaf60a3193c268f200d21f55b4da38b7e52684254eb79c1261a49dbe97a3",
+        "collationHash": "570ece4798232f9c5e9e34eb176c9d892274c16b650099e843b05470de090046"
+      },
+      {
+        "seed": "policy-reserved-43",
+        "scenario": "mixed",
+        "version": 3,
+        "botDigest": "e67ab15cb23dd47ce1ff7514f0fee38e81a436d56697c90cf523d7fb817a41f3",
+        "collationHash": "e964433ad516451a56b5eab923c687e3a795b9b94960cf9f744475e55ffc10a3"
+      },
+      {
+        "seed": "policy-reserved-43",
+        "scenario": "mixed",
+        "version": 4,
+        "botDigest": "586ed924b831df13b7da9c32ae3a28164583330cb10d42a616bb78249e8ace82",
+        "collationHash": "e964433ad516451a56b5eab923c687e3a795b9b94960cf9f744475e55ffc10a3"
+      },
+      {
+        "seed": "policy-reserved-71",
+        "scenario": "mixed",
+        "version": 3,
+        "botDigest": "5fbeacdd29904429060c29e62aa440d7e0178681d0bcaa3287057a4673fb9343",
+        "collationHash": "b629a108cc35cac51bd7ce43a03e45109a449e7cff1f3d57997bd130f9ac3aa5"
+      },
+      {
+        "seed": "policy-reserved-71",
+        "scenario": "mixed",
+        "version": 4,
+        "botDigest": "55d3f1517eface41bda01bbcde5c68d3a212617bb0885bd74b14e627c22e7653",
+        "collationHash": "b629a108cc35cac51bd7ce43a03e45109a449e7cff1f3d57997bd130f9ac3aa5"
+      },
+      {
+        "seed": "policy-reserved-17-homogeneous",
+        "scenario": "signals",
+        "version": 3,
+        "botDigest": "a13ccf06e12380a71dd5928d408a47af9c7fb1465fd8f6b056127cf99272e047",
+        "collationHash": "4b7922293bb20152bcb434e9af1f1d512453994c6ac6e826aaacc16747ba9d3b"
+      },
+      {
+        "seed": "policy-reserved-17-homogeneous",
+        "scenario": "signals",
+        "version": 4,
+        "botDigest": "d1569da1ff41a1c7c04ae38516a9fc42405dce27d1fd0352628837707d91e153",
+        "collationHash": "4b7922293bb20152bcb434e9af1f1d512453994c6ac6e826aaacc16747ba9d3b"
+      },
+      {
+        "seed": "policy-reserved-17-homogeneous",
+        "scenario": "adaptive",
+        "version": 4,
+        "botDigest": "a0df949931341b5f848fa8f66ae0781b80151507e44b440230c5611a93d59cc0",
+        "collationHash": "4b7922293bb20152bcb434e9af1f1d512453994c6ac6e826aaacc16747ba9d3b"
+      },
+      {
+        "seed": "policy-reserved-17",
+        "scenario": "mixedAdaptive",
+        "version": 4,
+        "botDigest": "1b0147e81688d3ba4f906f2fe0b39008fc0b9308821a73f6d6a89d72c78e8255",
+        "collationHash": "f249cdc81487a4e109b0b759f94c8fd48865137a497fd39a0fc039a31877bdf9"
+      },
+      {
+        "seed": "policy-reserved-29",
+        "scenario": "mixedAdaptive",
+        "version": 4,
+        "botDigest": "824236299a6bffdc1591785eede68d4e56a668d722f2e886623dde21bdac7958",
+        "collationHash": "570ece4798232f9c5e9e34eb176c9d892274c16b650099e843b05470de090046"
+      },
+      {
+        "seed": "policy-reserved-43",
+        "scenario": "mixedAdaptive",
+        "version": 4,
+        "botDigest": "6dab62b10ded635afeaecc9a7340ea84632ec7d5c965ea56e0fe980bd4c36f87",
+        "collationHash": "e964433ad516451a56b5eab923c687e3a795b9b94960cf9f744475e55ffc10a3"
+      },
+      {
+        "seed": "policy-reserved-71",
+        "scenario": "mixedAdaptive",
+        "version": 4,
+        "botDigest": "6d04af63881c1a9710b6325af1533f833ff77664c5c0180e35179d0ee87768c2",
+        "collationHash": "b629a108cc35cac51bd7ce43a03e45109a449e7cff1f3d57997bd130f9ac3aa5"
+      }
+    ]
+  }
+}

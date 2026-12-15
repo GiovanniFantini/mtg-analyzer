@@ -1,4 +1,5 @@
 {
+  "$schema": "../../schemas/products.schema.json",
   "schemaVersion": 1,
   "products": {
     "booster": {
@@ -8,7 +9,20 @@
       "published": {
         "date": "2026-11-13",
         "source": "https://magic.wizards.com/en/news/feature/collecting-nauctis-the-sunken-realm",
-        "packSize": 14
+        "packSize": 14,
+        "checked": "2026-12-14",
+        "packsPerBox": 30,
+        "slots": [
+          "6 comuni",
+          "1 comune o SPG",
+          "3 non comuni",
+          "1 rara o mitica",
+          "1 non comune, rara o mitica",
+          "1 comune non foil oppure rara o mitica foil tradizionale",
+          "1 terra base"
+        ],
+        "extra": "Pedina",
+        "godPack": "Circa 1 su 1000. Dieci rare o mitiche non foil, due rare o mitiche Booster Fun non foil, due rare o mitiche Booster Fun foil tradizionali e una carta celebrativa."
       },
       "missing": [
         "Restano da verificare la lista completa, le probabilità e le dipendenze tra gli slot."

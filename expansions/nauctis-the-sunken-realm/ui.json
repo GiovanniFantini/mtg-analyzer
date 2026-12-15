@@ -1,6 +1,19 @@
 {
+  "$schema": "../../schemas/ui.schema.json",
   "storageNote": "Pool separati per espansione. Esporta i salvataggi per conservarli.",
   "setLabels": {
     "NAU": "Nauctis: The Sunken Realm"
+  },
+  "analysisPresets": {
+    "descend": {
+      "keyword": "Descend"
+    },
+    "exhaust": {
+      "keyword": "Exhaust"
+    }
+  },
+  "analysisPresetLabels": {
+    "descend": "Esplora Descend",
+    "exhaust": "Esplora Exhaust"
   }
 }

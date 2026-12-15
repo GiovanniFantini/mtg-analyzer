@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mtg-analyzer:ratings:1",
+  "title": "MTG Analyzer ratings v1",
+  "type": "object",
+  "properties": {
+    "cards": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "score": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 5
+          },
+          "community": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 5
+          },
+          "role": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
+          "condition": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "scale": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "cards"
+  ]
+}

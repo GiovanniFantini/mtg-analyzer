@@ -22,7 +22,7 @@ assert.throws(()=>E.replay({...data,revision:'changed'},restored.export()));
 // A different event/product, no pairs, four seats, two picks and an odd pack size.
 const fixture={...structuredClone(data),id:'test-pick-two',revision:'test-v1',legacyReplay:false,seats:4,packSize:5,picksPerTurn:2};
 fixture.collation={schemaVersion:1,groups:{cards:data.collation.groups.common},recipe:[{op:'draw',id:'cards',count:5,unique:true,branches:[{group:'cards',weight:1}]}]};
-const session=E.createSession(fixture,'odd-packs',configs.slice(0,3));
+const session=E.createSession(fixture,'odd-packs',configs.slice(0,3),3);
 const first=session.current().map(e=>e.uid);
 session.step(first[0]);assert.equal(session.current().length,4);assert.equal(session.pick,1);
 assert.ok(session.current().every(e=>first.includes(e.uid)));assert.equal(session.bots[0].pool.length,0);

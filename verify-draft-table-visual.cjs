@@ -20,6 +20,7 @@ const output=process.env.MTG_QA_DIR||fs.mkdtempSync(path.join(os.tmpdir(),'mtg-d
   const partial=simulation.export();
   while(!simulation.complete)simulation.step(simulation.current()[0].uid);
   const complete=simulation.export();
+  await page.selectOption('#policy-version','3');
   await page.locator('#start').click();
   assert.equal(await page.locator('.site-sidebar').evaluate(n=>n.inert),true);
   assert.equal(await page.locator('#pack .draft-card small').first().isVisible(),true);
@@ -88,7 +89,7 @@ const output=process.env.MTG_QA_DIR||fs.mkdtempSync(path.join(os.tmpdir(),'mtg-d
   assert.equal(await page.locator('.site-sidebar').evaluate(n=>n.inert),true);
   const phoneContext=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true}),phone=await phoneContext.newPage();phone.on('pageerror',e=>errors.push(e.message));
   await phoneContext.route('https://**/*',r=>r.abort());
-  await phone.goto(url);await phone.locator('#start').tap();
+  await phone.goto(url);await phone.locator('#start').tap();await phone.waitForFunction(()=>!document.querySelector('#start').disabled);
   await phone.locator('#pack .card-ref').first().tap();await phone.locator('#card-dialog').waitFor({state:'visible'});await phone.locator('#close-card').tap();
   await phone.locator('#pack [data-pick]').first().tap();
   await phone.locator('#table[aria-busy="false"]').waitFor({state:'attached',timeout:60000});

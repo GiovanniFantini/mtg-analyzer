@@ -25,7 +25,13 @@ fs.mkdirSync(directory,{recursive:true});
    assert.match(await panel.innerText(),/2 × Unflinching Hortimancer/);
    assert.match(await panel.innerText(),/non di una lista finale/);
    assert.match(await panel.innerText(),/Quick, Premier e Traditional/);
-   assert.match(await page.locator('#dp-prompt').inputValue(),/pedine future, magie preparate e recuperi/);
+   const prompt=page.locator('#dp-prompt');
+   assert.doesNotMatch(await prompt.inputValue(),/magie preparate/);
+   assert.ok((await prompt.inputValue()).includes(await page.evaluate(()=>DraftPool.rules.name)));
+   const prepared=await page.evaluate(()=>DRAFT_DATA.poolCards.find(c=>c.keywords.includes('Prepared')).name);
+   await page.evaluate(name=>DraftPool.change(name,1),prepared);
+   assert.match(await prompt.inputValue(),/pedine future, magie preparate e recuperi/);
+   await page.evaluate(name=>DraftPool.change(name,-1),prepared);
    assert.match(await page.locator('#dp-prompt').inputValue(),/singola run non dimostra/);
    // Use the same preview overlay contract as the existing workspace checks.
    const card=panel.locator('[data-card-preview="Unflinching Hortimancer"]').first();

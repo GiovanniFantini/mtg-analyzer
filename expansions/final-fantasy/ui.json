@@ -1,6 +1,19 @@
 {
+  "$schema": "../../schemas/ui.schema.json",
   "storageNote": "Pool separati per espansione. Esporta i salvataggi per conservarli.",
   "setLabels": {
     "FIN": "Magic: The Gathering | FINAL FANTASY"
+  },
+  "analysisPresets": {
+    "job-select": {
+      "keyword": "Job select"
+    },
+    "transform": {
+      "keyword": "Transform"
+    }
+  },
+  "analysisPresetLabels": {
+    "job-select": "Esplora Job select",
+    "transform": "Esplora Transform"
   }
 }

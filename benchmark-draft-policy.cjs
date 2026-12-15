@@ -65,7 +65,7 @@ const manifest={mode,codeHash,acquiredAt,formatSnapshotHash:hash(f),fixtureHash:
  benchmarkHash:hash(benchmarkSource),
  node:process.version,platform:process.platform,arch:process.arch,
  caveats:['Internal objectives share the candidate evaluator: internal coherence only, not independent strength or WR.',
-  'Results apply only to this event and data revision. The default remains v3.','The v2 human evaluator is fixed, seeded separately, with real observed packet IDs.']};
+  'Results apply only to this event and data revision. Default engine: v'+f.botPolicy.defaultEngineVersion+'.','The v2 human evaluator is fixed, seeded separately, with real observed packet IDs.']};
 fs.writeFileSync(path.join(output,'results.json'),JSON.stringify({manifest,results},null,2)+'\n');
 fs.writeFileSync(path.join(output,'blind-sample.json'),JSON.stringify({cards:[...catalog.values()].sort((a,b)=>a.id.localeCompare(b.id)),decks:blind.sort((a,b)=>a.id.localeCompare(b.id)),picks:blindPicks.sort((a,b)=>a.id.localeCompare(b.id))},null,2)+'\n');
 fs.writeFileSync(path.join(output,'blind-mapping.json'),JSON.stringify(mapping,null,2)+'\n');

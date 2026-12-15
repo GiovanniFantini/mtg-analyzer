@@ -1,6 +1,19 @@
 {
+  "$schema": "../../schemas/ui.schema.json",
   "storageNote": "Pool separati per espansione. Esporta i salvataggi per conservarli.",
   "setLabels": {
     "SPM": "Magic: The Gathering | Marvel’s Spider-Man"
+  },
+  "analysisPresets": {
+    "mayhem": {
+      "keyword": "Mayhem"
+    },
+    "web-slinging": {
+      "keyword": "Web-slinging"
+    }
+  },
+  "analysisPresetLabels": {
+    "mayhem": "Esplora Mayhem",
+    "web-slinging": "Esplora Web-slinging"
   }
 }

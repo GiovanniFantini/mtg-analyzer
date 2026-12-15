@@ -14,6 +14,22 @@ Confrontare soltanto prodotto, metrica e filtri omogenei. Valori storici esclusi
 
 Quando la scheda prodotto viene letta dopo il listino, a parità verificata di prodotto, metrica e filtri, usare quella lettura diretta successiva come riferimento attivo e conservare entrambe le osservazioni negli snapshot. Registrare l'ordine delle acquisizioni: questa precedenza non vale automaticamente per una scheda più vecchia di un listino nuovo, né consente confronti fra finiture o metriche diverse. Se identità, filtri o cronologia non sono verificabili, mantenere esplicita l'incertezza.
 
+## Monitoraggio manuale per espansione
+
+La pagina `prices.html` usa le medie Cardmarket in euro a 1, 7 e 30 giorni del prodotto e le corrispondenti serie foil. La serie standard conserva il filtro `any`. Ogni espansione include una stampa di riferimento per carta del suo catalogo principale cartaceo, senza set ospiti. Le carte senza valore nella finestra selezionata sono escluse dalla media e dalla mediana. Un prezzo esplicito pari a zero conta come osservazione. Il confronto percentuale fra due date usa solo gli stessi ID prodotto, stessa metrica e stessa finitura in entrambe, con denominatore positivo. Le colonne 7 e 30 giorni descrivono finestre sovrapposte, non una variazione storica.
+
+Nel sito, aprire «Aggiorna prezzi», scaricare la [guida Magic originale](https://downloads.s3.cardmarket.com/productCatalog/priceGuide/price_guide_1.json) e selezionare il JSON. Il file viene letto localmente, senza caricamento sul server. L'importazione verifica formato e copertura sui prodotti già abbinati, non può certificare l'autenticità del file scelto. Lo storico importato è in IndexedDB per origine e profilo del browser. Un aggiornamento del sito per la stessa data ha precedenza nella visualizzazione. Per ritrovare le letture su un altro dispositivo conservare e reimportare i file ufficiali.
+
+Per aggiungere una rilevazione al repository eseguire manualmente `python market_prices.py` e poi `python build_site.py`. In alternativa `--directory` accetta una cartella contenente guida e [catalogo dei singoli](https://downloads.s3.cardmarket.com/productCatalog/productList/products_singles_1.json) originali. La build rimane offline. I file giornalieri in `market/` conservano data ufficiale, data di acquisizione, URL, impronte, unità, filtri, nomi dei campi e valori per prodotto. Un ID assente o una quotazione nulla non danno luogo a stime sostitutive. Date duplicate, copertura in forte calo e guide arretrate non sovrascrivono lo storico.
+
+La tabella `market/products.json` collega lo UUID della stampa a ID prodotto, ID espansione Cardmarket e nome del prodotto. Gli abbinamenti iniziali usano `cardmarket_id` dai cataloghi Scryfall e il riscontro nel catalogo ufficiale del 14 dicembre 2026. Per nuove stampe verificare nuovamente tale associazione. Scryfall fornisce solo identità e immagini. La guida prezzi è datata dal campo `createdAt` di Cardmarket e può precedere la data di acquisizione. Il monitor è indipendente dai minimi From, dalle previsioni economiche e dal valore del box.
+
+Entrambi gli importatori rifiutano duplicati dei prodotti monitorati, date future e guide senza quotazioni. Richiedono almeno il 95% degli ID abbinati e, per ogni serie, almeno il 95% dei prodotti già quotati nella guida di riferimento ancora presenti nel catalogo corrente. Gli zeri espliciti contano. Il riferimento è la data precedente disponibile. Per un'importazione locale antecedente all'intero archivio si usa la prima data disponibile. La soglia è un controllo prudenziale del progetto. Un file respinto non sostituisce le letture salvate.
+
+Il comando Python riserva l'archivio con `market/.refresh.lock` durante l'aggiornamento. Se si interrompe in modo anomalo, verificare che nessuna importazione sia in corso prima di rimuovere un eventuale blocco residuo. Nel browser, se un'altra scheda aggiunge una data durante la validazione, ricaricare e ripetere l'importazione.
+
+Eseguire `python -m unittest test_market_prices.py` e `node verify-market-browser.cjs` con le [variabili per le prove browser](verification.md) e il sito servito da `dist/`. Le date sintetiche esistono solo nei contesti temporanei dei test.
+
 ## Calcolo del box
 
 1. Cercare e leggere snapshot e JSON più recenti, comprese osservazioni e analisi per carta, senza limitarsi a una proprietà chiamata `findings`. La data di ricerca non attesta un aggiornamento completo del modello.

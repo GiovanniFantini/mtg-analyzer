@@ -1,4 +1,5 @@
 {
+  "$schema": "../../schemas/limited.schema.json",
   "schemaVersion": 1,
   "events": {
     "draft": {
@@ -41,8 +42,161 @@
             "url": "https://www.17lands.com/public_datasets",
             "note": "Riferimento empirico per identità canonica; non trasferisce collazione o WR complessiva al prodotto fisico. Un dato assente conserva il ripiego editoriale dichiarato."
           }
+        },
+        "synergyStudy": {
+          "version": 1,
+          "catalogHash": "6eedf4ebf79d3d7d77c5bf0796b502fe1a198c07141ae26695513471be8d8dbf",
+          "source": "https://magic.wizards.com/en/news/feature/outlaws-of-thunder-junction-mechanics",
+          "date": "2026-12-14",
+          "axes": [
+            {
+              "id": "fuorilegge",
+              "effect": "Assassini, Mercenari, Pirati, Farabutti e Warlock sono fuorilegge.",
+              "enablers": [
+                "Akul the Unrepentant",
+                "Aloe Alchemist",
+                "Annie Flash, the Veteran",
+                "Aven Interrupter",
+                "Blood Hustler",
+                "Boneyard Desecrator",
+                "Brazen Borrower // Petty Theft",
+                "Breeches, the Blastmaker",
+                "Cactusfolk Sureshot",
+                "Claim Jumper",
+                "Daring Thunder-Thief",
+                "Deadeye Duelist",
+                "Deepmuck Desperado",
+                "Discerning Peddler",
+                "Eriette, the Beguiler",
+                "Forsaken Miner",
+                "Freestrider Commando",
+                "Freestrider Lookout",
+                "Generous Plunderer",
+                "Geralf, the Fleshwright",
+                "Gisa, the Hellraiser",
+                "Hardbristle Bandit",
+                "Hellspur Brute",
+                "Hellspur Posse Boss",
+                "Hollow Marauder",
+                "Honest Rutstein",
+                "Hostile Investigator",
+                "Jolene, Plundering Pugilist",
+                "Kaervek, the Punisher",
+                "Kellan, the Kid",
+                "Laughing Jasper Flint",
+                "Lilah, Undefeated Slickshot",
+                "Loan Shark",
+                "Longhorn Sharpshooter",
+                "Malcolm, the Eyes",
+                "Marauding Sphinx",
+                "Marchesa, Dealer of Death",
+                "Mine Raider",
+                "Morbid Opportunist",
+                "Nezumi Linkbreaker",
+                "Nimble Brigand",
+                "Notion Thief",
+                "Nurturing Pixie",
+                "Obeka, Splitter of Seconds",
+                "Omenport Vigilante",
+                "Outcaster Greenblade",
+                "Outlaw Medic",
+                "Outlaw Stitcher",
+                "Overzealous Muscle",
+                "Peerless Ropemaster",
+                "Port Razer",
+                "Prickly Pair",
+                "Rakdos, the Muscle",
+                "Rattleback Apothecary",
+                "Reckless Lackey",
+                "Rictus Robber",
+                "Rodeo Pyromancers",
+                "Rooftop Assassin",
+                "Ruthless Lawbringer",
+                "Satoru, the Infiltrator",
+                "Scalestorm Summoner",
+                "Servant of the Stinger",
+                "Silver Deputy",
+                "Slickshot Lockpicker",
+                "Slickshot Vault-Buster",
+                "Sterling Keykeeper",
+                "Taii Wakeen, Perfect Shot",
+                "Tinybones, the Pickpocket",
+                "Treasure Dredger",
+                "Unscrupulous Contractor",
+                "Vadmir, New Blood",
+                "Vault Plunderer",
+                "Vial Smasher, Gleeful Grenadier",
+                "Visage Bandit",
+                "Vraska, the Silencer"
+              ],
+              "payoffs": [
+                "At Knifepoint",
+                "Double Down",
+                "Hellspur Posse Boss",
+                "Vial Smasher, Gleeful Grenadier"
+              ]
+            },
+            {
+              "id": "crimine",
+              "effect": "Bersagliare un avversario o un suo permanente permette di commettere un crimine.",
+              "enablers": [
+                "Ambush Gigapede",
+                "Archive Trap",
+                "Binding Negotiation",
+                "Blood Hustler",
+                "Collective Defiance",
+                "Cruel Ultimatum",
+                "Deadeye Duelist",
+                "Generous Plunderer",
+                "Great Train Heist",
+                "Heartless Pillage",
+                "Hostile Investigator",
+                "Humiliate",
+                "Iron-Fist Pulverizer",
+                "Laughing Jasper Flint",
+                "Neutralize the Guards",
+                "Oko, Thief of Crowns",
+                "Overwhelming Forces",
+                "Quick Draw",
+                "Rakdos Joins Up",
+                "Rooftop Assassin",
+                "Rush of Dread",
+                "Shackle Slinger",
+                "Siphon Insight",
+                "Skulduggery",
+                "Vial Smasher, Gleeful Grenadier",
+                "Villainous Wealth"
+              ],
+              "payoffs": [
+                "At Knifepoint",
+                "Bandit's Haul",
+                "Blood Hustler",
+                "Deepmuck Desperado",
+                "Duelist of the Mind",
+                "Forsaken Miner",
+                "Freestrider Lookout",
+                "Gisa, the Hellraiser",
+                "Hardbristle Bandit",
+                "Intimidation Campaign",
+                "Kaervek, the Punisher",
+                "Lazav, Familiar Stranger",
+                "Magda, the Hoardmaster",
+                "Marauding Sphinx",
+                "Marchesa, Dealer of Death",
+                "Rattleback Apothecary",
+                "Raven of Fell Omens",
+                "Vadmir, New Blood"
+              ]
+            }
+          ]
         }
-      }
+      },
+      "poolKeywords": [
+        "Plot",
+        "Spree",
+        "Flashback",
+        "Cycling"
+      ]
     },
     "sealed": {
       "id": "otj-play-sealed",
@@ -63,6 +217,12 @@
       },
       "sources": [
         "https://magic.wizards.com/en/formats/sealed-deck"
+      ],
+      "poolKeywords": [
+        "Plot",
+        "Spree",
+        "Flashback",
+        "Cycling"
       ]
     }
   }

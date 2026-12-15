@@ -22,7 +22,11 @@ Tutte le espansioni registrate usano la presentazione Atlas e i template condivi
 
 I token `fragment:chiave` richiedono la stessa chiave in `guides.fragments`; `source:chiave` richiede un URL grezzo in `sources.links`. Chiavi mancanti fermano la build con documento e chiave da completare. `optionalFragment` e i frammenti `draft.report-N` possono essere omessi. Le guide strutturate, comprese le situazioni di scelta, non richiedono i frammenti del report. `sources.downloads` dichiara i download opzionali con `url` e `label`, e i relativi file vanno inclusi negli asset. Il catalogo e le statistiche conservano date separate (`ratings.date`, `statistics.catalogDate`, `statistics.draft.date`).
 
-`ui.json` contiene esempi dei bot, alias, etichette dei set, esempi di importazione, preset di analisi ed eventuale ordine `discoveryLevels`. I formati della discovery derivano dalle carte. Un preset di analisi con un valore assente nei filtri non viene mostrato. I calcolatori delle combo sono opzionali: `calculator.kind: netMana`, `netPerCycle`, `unit`, `label` e `note` descrivono un guadagno fisso per ciclo senza codice eseguibile nei dati.
+`ui.json` contiene esempi dei bot, alias, etichette dei set, esempi di importazione, preset di analisi ed eventuale ordine `discoveryLevels`. I formati della discovery derivano dalle carte. I calcolatori delle combo sono opzionali: `calculator.kind: netMana`, `netPerCycle`, `unit`, `label` e `note` descrivono un guadagno fisso per ciclo senza codice eseguibile nei dati.
+
+Il [profilo di interfaccia](../schemas/ui.schema.json) integra i [filtri condivisi](../expansions/atlas-ui.json) per chiave. In `analysisPresets` ogni identificatore definisce una combinazione di filtri con valori testuali. Una definizione locale sostituisce l'intera combinazione omonima. In `analysisPresetLabels` lo stesso identificatore fornisce il testo del pulsante. Vedi [Star Trek](../expansions/star-trek/ui.json) per un esempio. I filtri con `role` compaiono sotto Interazione e mana, quelli con `keyword` sotto Meccaniche e supporto, gli altri sotto La base del mazzo. La pagina parte dal set principale e nasconde le combinazioni senza risultati. Per includere gli altri prodotti usare `"set": "all"`. Con il sito servito da `dist/`, `node verify-analysis-presets.cjs` controlla i pulsanti di tutte le espansioni registrate.
+
+`setLabels` associa i codici del catalogo alle etichette visibili. `legacyRoutes` associa eventuali URL storici alle chiavi di `presentation.pages` della stessa espansione. Gli URL già configurati hanno precedenza.
 
 Il catalogo usa `ratings.cards.<id>.community` per filtri e ordinamento delle recensioni esterne; `score` resta il voto usato dagli strumenti Limited. Quando viene esposta una singola recensione, `communitySource` ne identifica l’URL in `evidence` e `communityMethod` descrive la selezione, senza implicare una media fra editori. Il catalogo mostra autore e voto originale di quella fonte accanto al valore normalizzato. Carte prive di una recensione numerica conservano il valore assente.
 
@@ -37,6 +41,15 @@ I contratti di `cards.json` e `printings.json` sono descritti anche in `schemas/
 Le rinomine digitali documentate possono usare i nomi e i testi stampati per la visualizzazione, anche su entrambe le facce. `oracleName` e `canonicalOracleText` conservano l’identità e il testo di riferimento; il collegamento fra prodotti viene verificato tramite `oracle_id`, senza dedurre l’equivalenza soltanto dai nomi. L’importatore applica questa trasformazione solo quando richiesta esplicitamente.
 
 La homepage deriva percorsi e nomi dal registro. `home.featured` e `home.quickTools` nel manifest scelgono rispettivamente il set in evidenza e gli accessi rapidi; in assenza di indicazioni usa l’ultima e la prima espansione registrata. Il catalogo completo/parziale e la data della legalità derivano dai dati, anche nella presentazione di anteprima. I collegamenti locali alle sezioni assenti o non disponibili vengono omessi.
+
+## Guide per espansione
+
+Il [contratto delle guide](../schemas/guides.schema.json) estende i documenti v1. Ogni blocco è facoltativo e indipendente dagli altri.
+
+- In `guides.json`, `draftOverview` contiene `title` e `intro`. La pagina Draft mostra le voci di `archetypes.json` con `plan` valorizzato, nell'ordine del documento. La chiave identifica il piano anche per temi a tre colori. `core` e `support` sono liste di nomi del catalogo, eventualmente vuote. La sintesi non richiede statistiche e non assegna voti.
+- I frammenti storici `draft.report-N` sono ordinati per indice numerico e richiedono statistiche Draft disponibili. Gli indici possono essere discontinui. Ogni sezione contiene il proprio ancoraggio `report-N`. Le etichette facoltative sono in `ui.reportLabels`.
+- `sealedSummary` contiene paragrafi di testo sulla costruzione del pool. La sintesi resta visibile quando la guida completa manca. Per la guida completa servono `sealed: true` e il contenuto `fragments["gallery.strategy"]`. Tenere gli approfondimenti specifici del Draft fuori dalla sintesi Sealed.
+- In un frammento di Fonti, `{{availabilityTable}}` inserisce la stessa tabella calcolata dalla build per la panoramica. Evitare copie statiche dello stato degli strumenti.
 
 ## Analisi per carta e prezzi
 
@@ -70,6 +83,12 @@ In `prospects.price` conservare `date`, `currency`, `metric`, stampa e provenien
 
 ## Regole delle buste e degli eventi
 
+Ogni voce di `limited.events` collega un evento al suo prodotto. La lista facoltativa `poolKeywords` indica le parole chiave da contare usando `cards[].keywords` e le quantità effettive. Può variare tra Draft, Pick-Two e Sealed. I contatori descrivono le copie, senza attribuire bonus o stimare la frequenza nelle buste. In Sealed i passaggi sono vuoti, le carte scelte per turno sono zero e il campo `botPolicy` è assente.
+
+Nel Draft, `botPolicy.seatStrategies` può sostituire la [sequenza iniziale dei bot](../expansions/bot-defaults.json). Se i posti sono più numerosi la sequenza si ripete. Il giocatore può cambiare ciascun profilo prima della partenza. I profili dei salvataggi già iniziati e i pesi delle strategie restano invariati. Vedi gli schemi [evento](../schemas/limited.schema.json) e [bot](../schemas/bot-policy.schema.json).
+
+In `runtime.json`, `eventCoverage` usa le stesse chiavi di `events`. Se manca una collazione verificata, il numero di stampe attive, le corrispondenze e le stampe senza voto restano nulli. Per il Draft, `bots.catalogRated` conta le carte non base con voto nel catalogo, comprese quelle la cui presenza nelle buste non è confermata. La disponibilità dipende da `eventAvailability`. Il Sealed non richiede voti o archetipi.
+
 I documenti sono letti come oggetti JSON, attraverso un caricatore comune. Non serve un database: il sito resta statico e la build risolve i riferimenti, poi incorpora i dati necessari agli strumenti. I documenti pubblici si trovano anche sotto `sets/<slug>/data/`, compresi `runtime.json` e `availability.json`.
 
 La collazione è una ricetta dichiarativa ordinata, eseguita da `collation.js` sia nel Draft sia nel Sealed. Le operazioni supportate sono:
@@ -94,6 +113,8 @@ Esempio di uno slot, i cui gruppi sono definiti nello stesso documento:
 ```
 
 Questi pesi sono soltanto un esempio di struttura. Non sono probabilità di un prodotto reale. I pesi di ogni slot devono sommare a uno. I tassi pubblicati come `<1%` rimangono separati dai pesi modellati, con le assunzioni dichiarate. Un prodotto incompleto ha `collation: null`: i dati ufficiali disponibili possono essere conservati in `published`, ma il sito non li trasforma automaticamente in una simulazione.
+
+Per una ricetta verificata, `printingCoverage` può attestare la copertura del singolo prodotto anche con un catalogo generale parziale. Contiene il numero di identificativi distinti estraibili e il digest SHA-256 dei loro valori ordinati e separati da LF, codificati in UTF-8 senza LF finale. Il controllo include le coppie collegate. Ogni stampa deve comunque corrispondere a una carta locale e il Draft richiede i voti delle carte giocabili non base. Senza questa attestazione resta necessario il catalogo completo. Per il metodo di conversione e i limiti vedere [modelli Limited](../research/limited-20261214/README.md).
 
 Le regole dell’evento sono indipendenti dalla busta:
 

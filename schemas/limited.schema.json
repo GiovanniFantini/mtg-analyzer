@@ -8,6 +8,9 @@
     "events": {"type": "object", "additionalProperties": {
       "type": "object",
       "required": ["id", "name", "kind", "product", "packsPerPlayer", "seats", "picksPerTurn", "directions", "minDeckSize", "mulligan", "sources"],
+      "if": {"properties": {"kind": {"const": "sealed"}}},
+      "then": {"properties": {"picksPerTurn": {"const": 0}, "directions": {"maxItems": 0}, "botPolicy": false}},
+      "else": {"properties": {"seats": {"minimum": 2}, "picksPerTurn": {"minimum": 1}, "directions": {"minItems": 1}}},
       "properties": {
         "id": {"type": "string"}, "name": {"type": "string"}, "kind": {"enum": ["draft", "sealed"]},
         "product": {"type": "string"}, "packsPerPlayer": {"type": "integer", "minimum": 1},
@@ -15,7 +18,8 @@
         "directions": {"type": "array", "items": {"enum": [1, -1]}},
         "minDeckSize": {"type": "integer", "minimum": 1},
         "maxCopies": {"type": ["integer", "null"], "minimum": 1}, "extraBasicLands": {"type": "boolean"},
-        "botPolicy": {"$ref": "bot-policy.schema.json"},
+        "poolKeywords": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "\\S"}},
+        "botPolicy": {"$ref": "urn:mtg-analyzer:bot-policy:1"},
         "mulligan": {"type": "object", "required": ["kind", "handSize", "freeMulligans"], "properties": {"kind": {"const": "london"}, "handSize": {"type": "integer", "minimum": 1}, "freeMulligans": {"type": "integer", "minimum": 0}}},
         "sources": {"type": "array", "minItems": 1, "items": {"type": "string"}}
       }

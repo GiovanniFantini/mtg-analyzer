@@ -1,4 +1,5 @@
 {
+  "$schema": "../../schemas/limited.schema.json",
   "schemaVersion": 1,
   "events": {
     "draft": {
@@ -41,8 +42,174 @@
             "url": "https://www.17lands.com/public_datasets",
             "note": "Riferimento empirico per identità canonica; non trasferisce collazione o WR complessiva al prodotto fisico. Un dato assente conserva il ripiego editoriale dichiarato."
           }
+        },
+        "synergyStudy": {
+          "version": 1,
+          "catalogHash": "7962430aa8fbf594592bd8c7b4666a940089208dfad6f207d39f68136326a958",
+          "source": "https://magic.wizards.com/en/news/feature/tarkir-dragonstorm-mechanics",
+          "date": "2026-12-14",
+          "axes": [
+            {
+              "id": "draghi",
+              "effect": "Una magia Drago lanciata come creatura sostiene il piano Draghi.",
+              "enablers": [
+                "Armament Dragon",
+                "Betor, Kin to All",
+                "Bloomvine Regent // Claim Territory",
+                "Bloomvine Regent // Claim Territory // Bloomvine Regent",
+                "Boulderborn Dragon",
+                "Clarion Conqueror",
+                "Clarion Conqueror // Clarion Conqueror",
+                "Dirgur Island Dragon // Skimming Strike",
+                "Disruptive Stormbrood // Petty Revenge",
+                "Feral Deathgorger // Dusk Sight",
+                "Jeskai Shrinekeeper",
+                "Karakyk Guardian",
+                "Kheru Goldkeeper",
+                "Magmatic Hellkite",
+                "Magmatic Hellkite // Magmatic Hellkite",
+                "Marang River Regent // Coil and Catch",
+                "Marang River Regent // Coil and Catch // Marang River Regent",
+                "Neriv, Heart of the Storm",
+                "Purging Stormbrood // Absorb Essence",
+                "Riling Dawnbreaker // Signaling Roar",
+                "Runescale Stormbrood // Chilling Screech",
+                "Sagu Wildling // Roost Seek",
+                "Scavenger Regent // Exude Toxin",
+                "Scavenger Regent // Exude Toxin // Scavenger Regent",
+                "Shiko, Paragon of the Way",
+                "Sonic Shrieker",
+                "Stormscale Scion",
+                "Stormshriek Feral // Flush Out",
+                "Teval, Arbiter of Virtue",
+                "Twinmaw Stormbrood // Charring Bite",
+                "Ureni, the Song Unending",
+                "Whirlwing Stormbrood // Dynamic Soar"
+              ],
+              "payoffs": [
+                "Runescale Stormbrood // Chilling Screech",
+                "Sarkhan, Dragon Ascendant",
+                "Stormscale Scion",
+                "Whirlwing Stormbrood // Dynamic Soar"
+              ]
+            },
+            {
+              "id": "mobilitare",
+              "effect": "Le pedine di Mobilize possono morire in combattimento e di norma si sacrificano a fine turno.",
+              "enablers": [
+                "Bone-Cairn Butcher",
+                "Dalkovan Packbeasts",
+                "Dragonback Lancer",
+                "Nightblade Brigade",
+                "Reigning Victor",
+                "Shock Brigade",
+                "Stadium Headliner",
+                "Venerated Stormsinger",
+                "Voice of Victory",
+                "Zurgo's Vanguard",
+                "Zurgo, Thunder's Decree"
+              ],
+              "payoffs": [
+                "Venerated Stormsinger"
+              ]
+            },
+            {
+              "id": "economiche",
+              "effect": "Una magia economica facilita il lancio della seconda magia del turno.",
+              "enablers": [
+                "Abzan Devotee",
+                "Abzan Monument",
+                "Agent of Kotis",
+                "Ainok Wayfarer",
+                "Alchemist's Assistant",
+                "Alesha's Legacy",
+                "Auroral Procession",
+                "Bearer of Glory",
+                "Caustic Exhale",
+                "Channeled Dragonfire",
+                "Coordinated Maneuver",
+                "Cori-Steel Cutter",
+                "Corroding Dragonstorm",
+                "Delta Bloodflies",
+                "Descendant of Storms",
+                "Desperate Measures",
+                "Devoted Duelist",
+                "Dispelling Exhale",
+                "Dragon Sniper",
+                "Dragonbroods' Relic",
+                "Dragonfire Blade",
+                "Dragonstorm Forecaster",
+                "Duty Beyond Death",
+                "Embermouth Sentinel",
+                "Fire-Rim Form",
+                "Fleeting Effigy",
+                "Formation Breaker",
+                "Fortress Kin-Guard",
+                "Fresh Start",
+                "Frontline Rush",
+                "Furious Forebear",
+                "Glacial Dragonhunt",
+                "Herd Heirloom",
+                "Heritage Reclamation",
+                "Hollowmurk Siege",
+                "Humbling Elder",
+                "Jeskai Devotee",
+                "Jeskai Monument",
+                "Kishla Skimmer",
+                "Krumar Initiate",
+                "Lightfoot Technique",
+                "Mardu Devotee",
+                "Mardu Monument",
+                "Molten Exhale",
+                "Osseous Exhale",
+                "Piercing Exhale",
+                "Rebellious Strike",
+                "Reverberating Summons",
+                "Ringing Strike Mastery",
+                "Roiling Dragonstorm",
+                "Rot-Curse Rakshasa",
+                "Sarkhan's Resolve",
+                "Sarkhan, Dragon Ascendant",
+                "Shock Brigade",
+                "Shocking Sharpshooter",
+                "Sidisi, Regent of the Mire",
+                "Sinkhole Surveyor",
+                "Snakeskin Veil",
+                "Stadium Headliner",
+                "Stillness in Motion",
+                "Stormbeacon Blade",
+                "Strategic Betrayal",
+                "Sultai Devotee",
+                "Sultai Monument",
+                "Sunpearl Kirin",
+                "Sunset Strikemaster",
+                "Synchronized Charge",
+                "Taigam, Master Opportunist",
+                "Temur Devotee",
+                "Temur Monument",
+                "Traveling Botanist",
+                "Twin Bolt",
+                "Unburied Earthcarver",
+                "Undergrowth Leopard",
+                "Unending Whisper",
+                "Ureni's Rebuff",
+                "Veteran Ice Climber",
+                "Voice of Victory",
+                "Wild Ride",
+                "Wingspan Stride",
+                "Worthy Cost"
+              ],
+              "payoffs": [
+                "Wingblade Disciple"
+              ]
+            }
+          ]
         }
-      }
+      },
+      "poolKeywords": [
+        "Mobilize",
+        "Renew"
+      ]
     },
     "sealed": {
       "id": "tdm-sealed",
@@ -63,6 +230,10 @@
       },
       "sources": [
         "https://magic.wizards.com/en/formats/sealed-deck"
+      ],
+      "poolKeywords": [
+        "Mobilize",
+        "Renew"
       ]
     }
   },

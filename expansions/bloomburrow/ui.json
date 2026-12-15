@@ -1,6 +1,20 @@
 {
+  "$schema": "../../schemas/ui.schema.json",
   "storageNote": "Pool separati per espansione. Esporta i salvataggi per conservarli.",
   "setLabels": {
-    "BLB": "Bloomburrow"
+    "BLB": "Bloomburrow",
+    "SPG": "Special Guests"
+  },
+  "analysisPresets": {
+    "gift": {
+      "keyword": "Gift"
+    },
+    "offspring": {
+      "keyword": "Offspring"
+    }
+  },
+  "analysisPresetLabels": {
+    "gift": "Esplora Gift",
+    "offspring": "Esplora Offspring"
   }
 }

@@ -1994,6 +1994,20 @@
             "publishedDecks": 30
           }
         ]
+      },
+      {
+        "id": "draftsim-bot-20261214",
+        "publisher": "Draftsim",
+        "url": "https://draftsim.com/HOB-pick-order/",
+        "retrieved": "2026-12-14",
+        "context": "Valori originali della tabella del simulatore Draft, scala 0–5, solo per carte senza voto numerico."
+      },
+      {
+        "id": "mtgjson-20261214",
+        "publisher": "MTGJSON",
+        "url": "https://mtgjson.com/api/v5/HOB.json",
+        "retrieved": "2026-12-14",
+        "context": "Simulazione di allenamento basata sulle buste play di MTGJSON. I pesi descrivono il modello, non le frequenze di una scatola reale."
       }
     ]
   },
@@ -2088,5 +2102,20 @@
         "unmatchedSourceNames": []
       }
     }
+  },
+  "collationIntegration": {
+    "date": "2026-12-14",
+    "source": "https://mtgjson.com/api/v5/HOB.json",
+    "sourceDate": "2026-12-13",
+    "booster": "play",
+    "model": "MTGJSON",
+    "activePrintings": 248,
+    "physicalExactnessClaimed": false,
+    "limitations": [
+      "Le estrazioni multiple nello stesso slot escludono nomi già usciti. Il peso del gruppo resta invariato dopo le esclusioni.",
+      "Non sono modellati il bilanciamento dei colori, la sequenza dei fogli di stampa o le correlazioni tra buste."
+    ],
+    "ratingsSource": "https://draftsim.com/HOB-pick-order/",
+    "additionalRatings": 5
   }
 }

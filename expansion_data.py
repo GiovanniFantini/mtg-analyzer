@@ -20,8 +20,8 @@ FEATURES = {
     'pickBaits': ('Rare e mitiche: bait', 'draft', ['guides:pickBaits']),
     'pickDecisions': ('Situazioni di scelta', 'draft', ['guides:pickDecisions']),
     'draftCombos': ('Sinergie Draft', 'draft', ['guides:draftCombos']),
-    'sealedSimulator': ('Apertura delle buste Sealed', 'simulator', ['completeCards','collation:sealed','catalogMapping:sealed','limited:sealed']),
-    'draftTable': ('Tavolo Draft con bot', 'draft-engine', ['completeCards','collation','catalogMapping:draft','ratingsComplete','archetypes','limited:draft']),
+    'sealedSimulator': ('Apertura delle buste Sealed', 'simulator', ['productCatalog:sealed','collation:sealed','catalogMapping:sealed','limited:sealed']),
+    'draftTable': ('Tavolo Draft con bot', 'draft-engine', ['productCatalog:draft','collation','catalogMapping:draft','ratingsComplete','archetypes','limited:draft']),
     'combos': ('Combo e sinergie', 'combos', ['combos']),
     'sentiment': ('Sentiment', 'analysis', ['sentiment']),
     'discovery': ('Metagame documentato', 'discovery', ['discovery']),
@@ -30,6 +30,8 @@ FEATURES = {
 }
 REASONS = {
     'completeCards':'Catalogo completo delle carte ammesse al prodotto.',
+    'productCatalog:draft':'Copertura completa delle stampe del prodotto Draft.',
+    'productCatalog:sealed':'Copertura completa delle stampe del prodotto Sealed.',
     'collation':'Profilo di collazione completo, verificato e supportato dal motore.',
     'collation:sealed':'Profilo di collazione Sealed completo, verificato e supportato dal motore.',
     'catalogMapping:sealed':'Corrispondenza fra stampe della busta Sealed e carte del catalogo.',
@@ -110,6 +112,17 @@ class Expansion:
                      for key in DATASETS if key in m['datasets']}
         missing = set(DATASETS) - self.data.keys()
         if missing: raise ValueError(f'{m["id"]}: documenti mancanti: {sorted(missing)}')
+        for key, document in self.data.items():
+            if not isinstance(document, list if key == 'combos' else dict):
+                raise ValueError(f'{m["id"]}/{key}.json: struttura non valida')
+        for key, field, expected in (('limited','events',dict), ('products','products',dict),
+                                     ('ratings','cards',dict), ('sentiment','cards',dict),
+                                     ('discovery','cards',list), ('sources','links',dict)):
+            if not isinstance(self.data[key].get(field, expected()), expected):
+                raise ValueError(f'{m["id"]}/{key}.json: {field} non valido')
+        for key, field in (('limited','events'), ('products','products')):
+            if field not in self.data[key]:
+                raise ValueError(f'{m["id"]}/{key}.json: manca {field}')
         for key in ('products','limited'):
             if self.data[key].get('schemaVersion')!=1:raise ValueError(f'{m["id"]}: versione {key} non supportata')
         for key in ('cards','printings'):
@@ -117,6 +130,17 @@ class Expansion:
             self.data[key]['cards']=[normalize_card(card,key+'.json') for card in self.data[key]['cards']]
         if type(self.data['cards'].get('complete',False)) is not bool:raise ValueError(m['id']+'/cards.json: complete deve essere booleano')
         self.data['cards'].setdefault('print_count',len(self.data['printings']['cards']) or sum(max(1,len(card['prints'])) for card in self.data['cards']['cards']))
+        ui = self.data['ui']
+        if not isinstance(ui, dict):
+            raise ValueError(f'{m["id"]}/ui.json: oggetto richiesto')
+        defaults = read_json(ROOT/'expansions'/'atlas-ui.json')
+        for field in ('analysisPresets', 'analysisPresetLabels', 'setLabels', 'legacyRoutes'):
+            if not isinstance(ui.get(field, {}), dict):
+                raise ValueError(f'{m["id"]}/ui.json: {field} deve essere un oggetto')
+        for field in ('analysisPresets', 'analysisPresetLabels'):
+            if not isinstance(defaults.get(field, {}), dict):
+                raise ValueError(f'atlas-ui.json: {field} deve essere un oggetto')
+            ui[field] = {**defaults.get(field, {}), **ui.get(field, {})}
         self.validate()
         self.availability = self.capabilities()
 
@@ -205,13 +229,33 @@ class Expansion:
         from statistics_data import validate_external_statistics
         validate_external_statistics(self.data['statistics'], self.data['cards']['cards'])
         if not set(self.data['ratings'].get('cards',{})) <= set(ids): fail('valutazione di carta inesistente')
+        for card_id, review in self.data['ratings'].get('cards',{}).items():
+            if not isinstance(review, dict): fail(f'ratings.json: {card_id} non valido')
+            for field in ('score','community'):
+                value = review.get(field)
+                if value is not None and (type(value) not in (int,float) or not 0 <= value <= 5):
+                    fail(f'ratings.json: {card_id}.{field} fuori scala')
         if not set(self.data['sentiment'].get('cards',{})) <= set(ids): fail('sentiment di carta inesistente')
         names = {c.get('full',c['name']) for c in self.cards} | {c['name'] for c in self.cards}
         for card in self.cards:
             names.update(f['name'] for f in card.get('faces',[]))
+        for i, card in enumerate(self.data['discovery'].get('cards', [])):
+            if (not isinstance(card,dict) or any(not isinstance(card.get(field),str) or not card[field].strip() for field in ('name','product'))
+                    or not isinstance(card.get('formats'),list) or any(not isinstance(f,str) or not f.strip() for f in card['formats'])
+                    or not isinstance(card.get('sources'),list) or any(not isinstance(pair,list) or len(pair)!=2
+                    or not all(isinstance(s,str) for s in pair) for pair in card['sources'])):
+                fail(f'discovery.json: carta {i} non valida')
         ui=self.data['ui']
         if 'discoveryLevels' in ui and not {c['level'] for c in self.data['discovery'].get('cards',[])}<=set(ui['discoveryLevels']):fail('livello discovery assente da ui.discoveryLevels')
-        if any(field not in {'set','color','colorMode','mana','type','rarity','keyword','role','lands','query'} for preset in ui.get('analysisPresets',{}).values() for field in preset):fail('campo non supportato in ui.analysisPresets')
+        fields = {'set','color','colorMode','mana','type','rarity','keyword','role','lands','query'}
+        for name, preset in ui['analysisPresets'].items():
+            if not name.strip() or not isinstance(preset, dict) or not preset or not set(preset) <= fields:
+                fail(f'ui.analysisPresets.{name}: filtri non validi')
+            if not all(isinstance(value, str) for value in preset.values()):
+                fail(f'ui.analysisPresets.{name}: valori dei filtri non testuali')
+        for field in ('analysisPresetLabels', 'setLabels', 'legacyRoutes'):
+            if not all(isinstance(value, str) and value.strip() for value in ui.get(field, {}).values()):
+                fail(f'ui.{field}: valori non validi')
         printing_names={p['name'] for p in self.data['printings']['cards']} | {p.get('full',p['name']) for p in self.data['printings']['cards']}
         examples={name for text in ui.get('botExamples',{}).values() for name in re.findall(r'\[\[([^\]]+)\]\]',text)}
         if not examples<=printing_names:fail('carte sconosciute in ui.botExamples: '+str(sorted(examples-printing_names)))
@@ -219,13 +263,45 @@ class Expansion:
         referenced.update(item['name'] for item in ui.get('drilldownFindings',[]))
         if not referenced<=names:fail('carte sconosciute in ui: '+str(sorted(referenced-names)))
         if any(item['pair'] not in self.data['archetypes'] for item in ui.get('drilldownFindings',[])):fail('archetipo sconosciuto in ui.drilldownFindings')
+        guides=self.data['guides']
+        overview=guides.get('draftOverview',{})
+        if 'draftOverview' in guides and (not isinstance(overview,dict) or
+                any(not isinstance(overview.get(k),str) or not overview[k].strip() for k in ('title','intro'))):
+            fail('guides.draftOverview richiede title e intro')
+        if 'sealedSummary' in guides:
+            parts=guides['sealedSummary']
+            if not isinstance(parts,list) or not parts or any(not isinstance(t,str) or not t.strip() for t in parts):
+                fail('guides.sealedSummary richiede paragrafi non vuoti')
+        fragments=guides.get('fragments',{})
+        if not isinstance(fragments,dict) or any(not isinstance(v,str) for v in fragments.values()):
+            fail('guides.fragments richiede testi')
         for key, archetype in self.data['archetypes'].items():
+            if not isinstance(archetype,dict) or any(not isinstance(archetype.get(k),list) or
+                    any(not isinstance(name,str) for name in archetype[k]) for k in ('core','support')):
+                fail(f'archetipo {key}: core e support devono essere liste di nomi')
+            if any(not isinstance(archetype.get(k,''),str) for k in ('name','theme','plan','risk')):
+                fail(f'archetipo {key}: testi non validi')
             if not set(archetype['core'] + archetype['support']) <= names: fail(f'carte sconosciute in archetipo {key}')
         for combo in self.data['combos']:
+            if (not isinstance(combo,dict) or not isinstance(combo.get('colors'),str)
+                    or not isinstance(combo.get('steps'),list) or not all(isinstance(s,dict) for s in combo['steps'])):
+                fail('combos.json: colori o passaggi non validi')
             if not set(combo['cards']) <= set(ids): fail('carte sconosciute in combo')
             calculator=combo.get('calculator')
             if calculator and (calculator.get('kind')!='netMana' or type(calculator.get('netPerCycle')) not in (int,float) or any(not isinstance(calculator.get(field),str) for field in ('label','unit','note'))):fail('calcolatore combo non supportato o incompleto')
+        event_ids = set()
         for key, event in self.data['limited']['events'].items():
+            if not isinstance(event,dict) or any(not isinstance(event.get(k),str) or not event[k].strip()
+                                                 for k in ('id','name','product')):
+                fail(f'limited.json: identità evento non valida per {key}')
+            if event['id'] in event_ids: fail(f'limited.json: id evento duplicato per {key}')
+            event_ids.add(event['id'])
+            keywords = event.get('poolKeywords', [])
+            if (not isinstance(keywords, list) or any(not isinstance(k,str) or not k.strip() for k in keywords)
+                    or len(set(keywords)) != len(keywords)):
+                fail(f'{key}: poolKeywords non valide')
+            if event.get('kind') == 'sealed' and (event.get('directions') != [] or event.get('picksPerTurn') != 0 or 'botPolicy' in event):
+                fail(f'{key}: evento Sealed con parametri Draft')
             if 'botPolicy' in event:
                 from bot_profiles import validate_config
                 validate_config(event['botPolicy'], [p['id'] for p in self.data['printings']['cards']], self.data['archetypes'])
@@ -241,7 +317,10 @@ class Expansion:
             if not event.get('sources'):fail(f'{key}: fonti delle regole mancanti')
         printing_ids = [c['id'] for c in self.data['printings']['cards']]
         if len(printing_ids)!=len(set(printing_ids)): fail('stampe duplicate')
-        for product in self.data['products']['products'].values():
+        for product_id, product in self.data['products']['products'].items():
+            if (not isinstance(product,dict) or not isinstance(product.get('name'),str) or not product['name'].strip()
+                    or type(product.get('packSize')) is not int or product['packSize'] < 1):
+                fail(f'products.json: prodotto non valido {product_id}')
             recipe = product.get('collation')
             if not recipe: continue
             if recipe.get('schemaVersion') != 1: fail('versione collazione non supportata')
@@ -327,6 +406,17 @@ class Expansion:
             if Path(page['url'].split('#')[0]).name != page['url'].split('#')[0]: fail(f'URL pagina non valido: {key}')
             if 'template' in page and not confined(ROOT,page['template']).is_file(): fail(f'template mancante: {key}')
 
+    def product_catalog_complete(self, event_id):
+        # A partial expansion can still cover an entire dated booster model.
+        spec = self.product_for(event_id).get('collation') or {}
+        coverage = spec.get('printingCoverage')
+        if coverage is None:
+            return bool(self.data['cards'].get('complete'))
+        active = self.product_printings(event_id)
+        digest = hashlib.sha256('\n'.join(sorted(active)).encode()).hexdigest()
+        return bool(active and spec.get('verified') and isinstance(coverage,dict)
+                    and coverage.get('count') == len(active) and coverage.get('sha256') == digest)
+
     def event_availability(self,event_id):
         event=self.data['limited']['events'].get(event_id)
         product=self.product_for(event_id)
@@ -336,7 +426,7 @@ class Expansion:
         missing=[]
         kind=event['kind'] if event else 'draft'
         if not event:missing.append(REASONS['limited:'+kind])
-        if not self.data['cards'].get('complete'):missing.append(REASONS['completeCards'])
+        if not self.product_catalog_complete(event_id):missing.append(REASONS['productCatalog:'+kind])
         if not recipe.get('verified'):missing.extend([REASONS['collation:sealed' if kind=='sealed' else 'collation'],*product.get('missing',[])])
         if not ids or any(not catalog.get(id_) for id_ in ids):missing.append(REASONS['catalogMapping:'+kind])
         missing.extend('Stampa senza carta del catalogo: '+id_+'.' for id_ in sorted(ids) if not catalog.get(id_))
@@ -349,6 +439,19 @@ class Expansion:
         event=self.data['limited']['events'].get(event_id)
         if not event or event['kind']!='draft':return {'available':False,'missing':[REASONS['limited:draft']]}
         return self.event_availability(event_id)
+
+    def draft_plans(self):
+        if not self.data['guides'].get('draftOverview'):
+            return {}
+        return {key:plan for key,plan in self.data['archetypes'].items() if plan.get('plan','').strip()}
+
+    def report_sections(self):
+        sections={}
+        for key,body in self.data['guides'].get('fragments',{}).items():
+            match=re.fullmatch(r'draft\.report-(0|[1-9][0-9]*)',key)
+            if match and body.strip():
+                sections[int(match[1])]=body
+        return sorted(sections.items())
 
     def capabilities(self):
         d = self.data
@@ -377,12 +480,16 @@ class Expansion:
         present['statistics:drill']=bool(present['statistics:draft'] and drill.get('contexts') and drill.get('retrieved'))
         guides=d['guides']
         present['guides:sealed']=bool(guides.get('sealed') and guides.get('fragments',{}).get('gallery.strategy'))
-        present['guides:draft']=bool((guides.get('fragments',{}).get('draft.report-3') and present['statistics:draft']) or any((guides.get(key) or {}).get('groups') for key in ('pickGuide','pickBaits')) or guides.get('pickDecisions') or (guides.get('draftCombos') or {}).get('packages'))
         for key in ('pickGuide','pickBaits'):
             present['guides:'+key]=any(group.get('cards') for group in (guides.get(key) or {}).get('groups',[]))
         present['guides:pickDecisions']=any(group.get('cases') for group in guides.get('pickDecisions',[]))
         present['guides:draftCombos']=bool((guides.get('draftCombos') or {}).get('packages'))
+        present['guides:draft']=bool(self.draft_plans() or
+            (self.report_sections() and present['statistics:draft'] and self.manifest['features'].get('draftStatistics',{}).get('requested')) or
+            any(present['guides:'+key] and self.manifest['features'].get(key,{}).get('requested')
+                for key in ('pickGuide','pickBaits','pickDecisions','draftCombos')))
         for event_id in ('draft','sealed'):
+            present['productCatalog:'+event_id]=self.product_catalog_complete(defaults[event_id])
             ids=self.product_printings(defaults[event_id])
             present['catalogMapping:'+event_id]=bool(ids) and all(catalog.get(id_) for id_ in ids)
         result = {}
@@ -409,8 +516,8 @@ class Expansion:
             result['draftTable'].update(available=ready,missing=[] if ready else list(dict.fromkeys(reason for event in events for reason in event['missing'])) or [REASONS['limited:draft']])
         return result
 
-    def draft_format(self, event_id='draft'):
-        event_id=self.resolve_event_id(event_id)
+    def draft_format(self, event_id=None):
+        event_id=self.default_event_id('draft') if event_id is None else self.resolve_event_id(event_id)
         event = self.data['limited']['events'][event_id]
         product = self.data['products']['products'][event['product']]
         archetypes = self.data['archetypes']
@@ -448,12 +555,46 @@ class Expansion:
                 'compatibleRevisions':previous,
                 'legacyReplay':event.get('legacyReplay',False) and self.manifest.get('legacyDraftRevision') in previous, 'ui':self.data['ui']}
 
+    def bot_seats(self, event_id):
+        event = self.data['limited']['events'][event_id]
+        if event['kind'] != 'draft':
+            return []
+        from bot_profiles import validate_config
+        defaults = read_json(ROOT/'expansions'/'bot-defaults.json')
+        validate_config(defaults, [])
+        if 'seatStrategies' not in defaults:
+            raise ValueError('bot-defaults.json: manca seatStrategies')
+        strategies = event.get('botPolicy',{}).get('seatStrategies', defaults['seatStrategies'])
+        return [strategies[i % len(strategies)] for i in range(event['seats']-1)]
+
+    def event_coverage(self, event_id):
+        """Distinguish catalog evidence from the verified product's active printings."""
+        event = self.data['limited']['events'][event_id]
+        product = self.product_for(event_id)
+        active = self.product_printings(event_id) if (product.get('collation') or {}).get('verified') else None
+        mapped = self.printing_catalog() if active else {}
+        result = {'product':event['product'], 'kind':event['kind'],
+                  'activePrintings':len(active) if active is not None else None,
+                  'mappedPrintings':sum(bool(mapped.get(i)) for i in active) if active is not None else None}
+        if event['kind'] == 'draft':
+            catalog = [c for c in self.cards if not c['basic']]
+            result['bots'] = {
+                'seatStrategies':self.bot_seats(event_id),
+                'archetypes':list(self.data['archetypes']),
+                'catalogNonbasic':len(catalog),
+                'catalogRated':sum(c['score'] is not None for c in catalog),
+                'unratedPrintings':sorted(i for i in active if mapped.get(i) and not mapped[i]['basic']
+                                          and mapped[i]['score'] is None) if active is not None else None,
+                'statisticsReference':event.get('botPolicy',{}).get('statisticsReference')}
+        return result
+
     def runtime(self):
         return {'schemaVersion':1,'id':self.manifest['id'],'name':self.manifest['name'],'code':self.manifest['code'],
                 'storage':self.storage,'events':self.data['limited']['events'],
                 'routes':{key:p['url'] for key,p in self.manifest['presentation']['pages'].items()},
                 'availability':self.availability,'ui':self.data['ui'],
                 'defaultEvents':{kind:self.default_event_id(kind) for kind in ('draft','sealed')},
+                'eventCoverage':{key:self.event_coverage(key) for key in self.data['limited']['events']},
                 'eventAvailability':{key:self.event_availability(key) for key in self.data['limited']['events']}}
 
 

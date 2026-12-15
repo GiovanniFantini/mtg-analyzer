@@ -33,7 +33,7 @@ with tempfile.TemporaryDirectory(prefix='mtg-review-') as temporary:
             # move to Atlas. These scenarios still exercise old saved records.
             # Live TRK now has real structured guides. Keep these historical
             # scenarios independent; shared-preview supplies its own ready data.
-            for guide_key in ('pickGuide','pickBaits','pickDecisions','draftCombos','sealed'):
+            for guide_key in ('draftOverview','pickGuide','pickBaits','pickDecisions','draftCombos','sealed'):
                 data['guides'].pop(guide_key,None)
             pages=manifest['presentation']['pages']
             if 'practice' in pages:pages['simulator']['url']=pages['practice']['url']
@@ -50,7 +50,7 @@ with tempfile.TemporaryDirectory(prefix='mtg-review-') as temporary:
         source=directory/'source'/name;source.mkdir(parents=True)
         for key,path in manifest['datasets'].items():(source/path).write_text(json.dumps(data[key]),encoding='utf-8')
         path=source/'expansion.json';path.write_text(json.dumps(manifest),encoding='utf-8')
-        expansion=Expansion(path);build(expansion,directory/'sets'/manifest['id'])
+        expansion=Expansion(path);build(expansion,directory/'sets'/manifest['id'],registry=originals)
         fixtures[name]={'base':'sets/'+manifest['id']+'/','routes':{k:v['url'] for k,v in expansion.manifest['presentation']['pages'].items()}}
     def renamed(m,d):
         m.update(name='Review Atlas',code='TST')

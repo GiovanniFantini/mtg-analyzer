@@ -1,4 +1,5 @@
 {
+  "$schema": "../../schemas/limited.schema.json",
   "schemaVersion": 1,
   "events": {
     "draft": {
@@ -41,8 +42,208 @@
             "url": "https://www.17lands.com/public_datasets",
             "note": "Riferimento empirico per identità canonica; non trasferisce collazione o WR complessiva al prodotto fisico. Un dato assente conserva il ripiego editoriale dichiarato."
           }
+        },
+        "synergyStudy": {
+          "version": 1,
+          "catalogHash": "4fa8adc082df3f44ab39f96fa7d5e952047dfa8f3ef4acd78831bc26ed6633c7",
+          "source": "https://magic.wizards.com/en/news/feature/murders-at-karlov-manor-mechanics",
+          "date": "2026-12-14",
+          "axes": [
+            {
+              "id": "detective",
+              "effect": "Un Detective che entra a faccia in su alimenta la ricompensa.",
+              "enablers": [
+                "Aftermath Analyst",
+                "Agency Outfitter",
+                "Agrus Kos, Spirit of Justice",
+                "Alquist Proft, Master Sleuth",
+                "Basilica Stalker",
+                "Case File Auditor",
+                "Cold Case Cracker",
+                "Conspiracy Unraveler",
+                "Crimestopper Sprite",
+                "Curious Cadaver",
+                "Evidence Examiner",
+                "Exit Specialist",
+                "Ezrim, Agency Chief",
+                "Faerie Snoop",
+                "Forensic Gadgeteer",
+                "Forensic Researcher",
+                "Granite Witness",
+                "Griffnaut Tracker",
+                "Hedge Whisperer",
+                "Homicide Investigator",
+                "Hotshot Investigators",
+                "Izoni, Center of the Web",
+                "Jaded Analyst",
+                "Kellan, Inquisitive Prodigy // Tail the Suspect",
+                "Lazav, Wearer of Faces",
+                "Loxodon Eavesdropper",
+                "Marketwatch Phantom",
+                "Meddling Youths",
+                "Mistway Spy",
+                "Novice Inspector",
+                "Perimeter Enforcer",
+                "Persuasive Interrogators",
+                "Private Eye",
+                "Projektor Inspector",
+                "Reckless Detective",
+                "Rubblebelt Maverick",
+                "Sample Collector",
+                "Seasoned Consultant",
+                "Sharp-Eyed Rookie",
+                "Steamcore Scholar",
+                "Surveillance Monitor",
+                "Undercover Crocodelf",
+                "Unscrupulous Agent",
+                "Vengeful Tracker",
+                "Vitu-Ghazi Inspector",
+                "Wojek Investigator"
+              ],
+              "payoffs": [
+                "Perimeter Enforcer",
+                "Private Eye",
+                "Projektor Inspector"
+              ]
+            },
+            {
+              "id": "indizi",
+              "effect": "Investigare crea un Indizio sacrificabile spendendo due mana.",
+              "enablers": [
+                "Alquist Proft, Master Sleuth",
+                "Auspicious Arrival",
+                "Case of the Filched Falcon",
+                "Cold Case Cracker",
+                "Curious Inquiry",
+                "Deduce",
+                "Detective's Satchel",
+                "Eliminate the Impossible",
+                "Evidence Examiner",
+                "Ezrim, Agency Chief",
+                "Forensic Gadgeteer",
+                "Gleaming Geardrake",
+                "Hard Evidence",
+                "Homicide Investigator",
+                "Hotshot Investigators",
+                "Innocent Bystander",
+                "Kellan, Inquisitive Prodigy // Tail the Suspect",
+                "Loxodon Eavesdropper",
+                "Magnifying Glass",
+                "Meddling Youths",
+                "Mistway Spy",
+                "Novice Inspector",
+                "Officious Interrogation",
+                "On the Job",
+                "Out Cold",
+                "Persuasive Interrogators",
+                "Teysa, Opulent Oligarch",
+                "The Chase Is On",
+                "They Went This Way",
+                "Tireless Tracker",
+                "Torch the Witness",
+                "Toxin Analysis",
+                "Undercover Crocodelf",
+                "Wojek Investigator"
+              ],
+              "payoffs": [
+                "Crime Novelist",
+                "Gleaming Geardrake"
+              ]
+            },
+            {
+              "id": "camuffare",
+              "effect": "Girare a faccia in su una creatura con camuffare attiva la ricompensa.",
+              "enablers": [
+                "Alley Assailant",
+                "Aurelia's Vindicator",
+                "Basilica Stalker",
+                "Bolrac-Clan Basher",
+                "Bubble Smuggler",
+                "Concealed Weapon",
+                "Coveted Falcon",
+                "Crowd-Control Warden",
+                "Culvert Ambusher",
+                "Defenestrated Phantom",
+                "Dog Walker",
+                "Essence of Antiquity",
+                "Exit Specialist",
+                "Faerie Snoop",
+                "Flourishing Bloom-Kin",
+                "Forum Familiar",
+                "Fugitive Codebreaker",
+                "Gadget Technician",
+                "Granite Witness",
+                "Greenbelt Radical",
+                "Hunted Bonebrute",
+                "Lumbering Laundry",
+                "Mistway Spy",
+                "Museum Nightwatch",
+                "Nervous Gardener",
+                "Nightdrinker Moroii",
+                "Offender at Large",
+                "Pyrotechnic Performer",
+                "Rakish Scoundrel",
+                "Riftburst Hellion",
+                "Sanguine Savior",
+                "Shady Informant",
+                "Undercover Crocodelf",
+                "Unyielding Gatekeeper",
+                "Vengeful Creeper"
+              ],
+              "payoffs": [
+                "Pyrotechnic Performer",
+                "Sumala Sentry"
+              ]
+            },
+            {
+              "id": "artefatti",
+              "effect": "Un artefatto lanciato e risolto sostiene il piano artefatti.",
+              "enablers": [
+                "Barbed Servitor",
+                "Candlestick",
+                "Combine Chrysalis",
+                "Concealed Weapon",
+                "Coveted Falcon",
+                "Cryptex",
+                "Cryptic Coat",
+                "Detective's Satchel",
+                "Essence of Antiquity",
+                "Gleaming Geardrake",
+                "Granite Witness",
+                "Gravestone Strider",
+                "Knife",
+                "Krenko's Buzzcrusher",
+                "Krovod Haunch",
+                "Kylox's Voltstrider",
+                "Lead Pipe",
+                "Lumbering Laundry",
+                "Magnetic Snuffler",
+                "Magnifying Glass",
+                "Metalspinner's Puzzleknot",
+                "Millstone",
+                "Mystery Key",
+                "Polygraph Orb",
+                "Red Herring",
+                "Rope",
+                "Sanctuary Wall",
+                "Sanitation Automaton",
+                "Shard of Broken Glass",
+                "Thinking Cap",
+                "Wrench"
+              ],
+              "payoffs": [
+                "Forensic Gadgeteer"
+              ]
+            }
+          ]
         }
-      }
+      },
+      "poolKeywords": [
+        "Investigate",
+        "Disguise",
+        "Cycling",
+        "Landcycling"
+      ]
     },
     "sealed": {
       "id": "mkm-play-sealed",
@@ -63,6 +264,12 @@
       },
       "sources": [
         "https://magic.wizards.com/en/formats/sealed-deck"
+      ],
+      "poolKeywords": [
+        "Investigate",
+        "Disguise",
+        "Cycling",
+        "Landcycling"
       ]
     }
   }

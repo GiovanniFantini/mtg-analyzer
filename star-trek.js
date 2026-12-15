@@ -178,6 +178,20 @@
     if(!$('trk-deck')) return;
     $('trk-deck').innerHTML=Object.keys(state.pool).length?DATA.cards.filter(c=>state.pool[c.id]>0).map(c=>`<div class="trk-card"><h3>${ref(c)}</h3>${actions(c,true)}</div>`).join(''):'<p>Il pool è vuoto. Cerca le carte qui sotto e aggiungi le copie.</p>';
     $('trk-basics').innerHTML=basics.map((name,i)=>`<label>${esc(name)} aggiunte<input type="number" min="0" max="999" step="1" value="${state.basics[basicIds[i]]||0}" data-basic="${basicIds[i]}" aria-label="${esc(name)} aggiunte al mazzo" ${eventRules().extraBasicLands?'':'disabled'}></label>`).join('');
+    let mechanics=$('trk-mechanics');
+    if(!mechanics){
+      mechanics=document.createElement('p');
+      mechanics.id='trk-mechanics';
+      $('trk-curve').after(mechanics);
+    }
+    const counts=(eventRules().poolKeywords||[]).map(keyword=>{
+      const matches=c=>c.keywords?.includes(keyword);
+      const poolCount=DATA.cards.reduce((n,c)=>n+(matches(c)?state.pool[c.id]||0:0),0);
+      const deckCount=entries.reduce((n,x)=>n+(matches(x.c)?x.n:0),0);
+      return poolCount?keyword+' '+deckCount+'/'+poolCount:'';
+    }).filter(Boolean);
+    mechanics.hidden=!counts.length;
+    mechanics.textContent=counts.length?'Copie nel mazzo / pool per parola chiave: '+counts.join(' · '):'';
     const curve=Array(8).fill(0);
     entries.filter(x=>!x.c.type.includes('Land')).forEach(x=>curve[Math.min(7,Math.floor(x.c.cmc))]+=x.n);
     const max=Math.max(1,...curve);

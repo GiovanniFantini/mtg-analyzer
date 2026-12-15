@@ -1,6 +1,19 @@
 {
+  "$schema": "../../schemas/ui.schema.json",
   "storageNote": "Pool separati per espansione. Esporta i salvataggi per conservarli.",
   "setLabels": {
     "WOE": "Terre Selvagge di Eldraine"
+  },
+  "analysisPresets": {
+    "bargain": {
+      "keyword": "Bargain"
+    },
+    "celebration": {
+      "keyword": "Celebration"
+    }
+  },
+  "analysisPresetLabels": {
+    "bargain": "Esplora Bargain",
+    "celebration": "Esplora Celebration"
   }
 }

@@ -1,4 +1,5 @@
 {
+  "$schema": "../../schemas/limited.schema.json",
   "schemaVersion": 1,
   "events": {
     "draft": {
@@ -41,8 +42,106 @@
             "url": "https://www.17lands.com/public_datasets",
             "note": "Riferimento empirico per identità canonica; non trasferisce collazione o WR complessiva al prodotto fisico. Un dato assente conserva il ripiego editoriale dichiarato."
           }
+        },
+        "synergyStudy": {
+          "version": 1,
+          "catalogHash": "88341a76e2439b54984613adae9e1243bf39f891eed659c27450afdccc4c8e0c",
+          "source": "https://magic.wizards.com/en/news/feature/teenage-mutant-ninja-turtles-mechanics",
+          "date": "2026-12-14",
+          "axes": [
+            {
+              "id": "artefatti",
+              "effect": "Un artefatto lanciato e risolto sostiene il piano artefatti.",
+              "enablers": [
+                "Anchovy & Banana Pizza",
+                "Arcbound Ravager",
+                "Bespoke Bō",
+                "Buzz Bots",
+                "Chrome Dome",
+                "Conqueror's Flail",
+                "Everything Pizza",
+                "Fugitive Droid",
+                "General Traag, Heart of Stone",
+                "Guac & Marshmallow Pizza",
+                "Hard-Won Jitte",
+                "Henchbots",
+                "Ice Cream Kitty",
+                "Improvised Arsenal",
+                "Krang, Master Mind",
+                "Krang, Utrom Warlord",
+                "Mechanized Ninja Cavalry",
+                "Metalhead",
+                "Metallic Mimic",
+                "Mouser Foundry",
+                "Mouser Mark III",
+                "Nobody",
+                "Novel Nunchaku",
+                "Omni-Cheese Pizza",
+                "Pizza Face, Gastromancer",
+                "Quintessential Katana",
+                "Ravenous Robots",
+                "Rock Soldiers",
+                "Sewer-veillance Cam",
+                "Shadowspear",
+                "Shredder's Armor",
+                "Skateboard",
+                "Spicy Oatmeal Pizza",
+                "Sword of Sinew and Steel",
+                "Technodrome",
+                "The Ooze",
+                "Turtle Blimp",
+                "Turtle Van",
+                "Umezawa's Jitte",
+                "Utrom Scientists",
+                "Weather Maker"
+              ],
+              "payoffs": [
+                "Don & Raph, Hard Science",
+                "Donatello, Mutant Mechanic",
+                "Fugitive Droid",
+                "Improvised Arsenal",
+                "Krang, Master Mind",
+                "Ravenous Robots"
+              ]
+            },
+            {
+              "id": "robot",
+              "effect": "Una creatura artefatto riceve i bonus del beneficiario.",
+              "enablers": [
+                "Arcbound Ravager",
+                "Buzz Bots",
+                "Chrome Dome",
+                "Fugitive Droid",
+                "General Traag, Heart of Stone",
+                "Henchbots",
+                "Ice Cream Kitty",
+                "Krang, Master Mind",
+                "Krang, Utrom Warlord",
+                "Mechanized Ninja Cavalry",
+                "Metalhead",
+                "Metallic Mimic",
+                "Mouser Mark III",
+                "Nobody",
+                "Pizza Face, Gastromancer",
+                "Ravenous Robots",
+                "Rock Soldiers",
+                "Technodrome",
+                "Utrom Scientists"
+              ],
+              "payoffs": [
+                "Chrome Dome",
+                "Krang, Utrom Warlord"
+              ]
+            }
+          ]
         }
-      }
+      },
+      "poolKeywords": [
+        "Sneak",
+        "Disappear",
+        "Cycling",
+        "Landcycling"
+      ]
     },
     "sealed": {
       "id": "tmt-play-sealed",
@@ -63,6 +162,12 @@
       },
       "sources": [
         "https://magic.wizards.com/en/formats/sealed-deck"
+      ],
+      "poolKeywords": [
+        "Sneak",
+        "Disappear",
+        "Cycling",
+        "Landcycling"
       ]
     }
   }

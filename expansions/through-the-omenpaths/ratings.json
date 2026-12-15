@@ -1,7 +1,7 @@
 {
   "date": "2026-10-28",
   "source": "https://draftsim.com/mtg-spm-limited-set-review/",
-  "method": "Per OM1, identità digitale e controparte SPM sono collegate dallo stesso oracle_id Scryfall, verificato nello snapshot digital-identity-crosswalk.json. I titoli della recensione sono abbinati esattamente a oracleName o ai nomi Oracle delle facce. I voti originali 0-10 sono divisi per due; nessuna stima per carte prive di voto.",
+  "method": "Per OM1, identità digitale e controparte SPM sono collegate dallo stesso oracle_id Scryfall, verificato nello snapshot digital-identity-crosswalk.json. I titoli della recensione sono abbinati esattamente a oracleName o ai nomi Oracle delle facce. I voti originali 0-10 sono divisi per due; nessuna stima per carte prive di voto. Per le sole voci con engineSource il voto aggiunto proviene dalla tabella dei bot Draftsim, su scala 0-5 senza conversione.",
   "cards": {
     "84285f17-dbf3-49f6-a61e-2f779cb3e798": {
       "score": 3.0,
@@ -5210,6 +5210,94 @@
       "community": 3.5,
       "communitySource": "https://draftsim.com/mtg-spm-limited-set-review/",
       "communityMethod": "Voto normalizzato della prima recensione attribuita in evidence; nessuna media fra fonti."
+    },
+    "371b03a1-7707-4a8a-8c0e-0272418c801f": {
+      "score": 2.0,
+      "engineRetrieved": "2026-12-14",
+      "engineScaleMax": 5,
+      "engineSource": "draftsim-bot-20261214",
+      "why": "Voto originale della simulazione Draftsim su scala 0–5.",
+      "condition": "Valutazione per il Draft. Verifica ruolo, colori e curva nel tuo pool."
+    },
+    "442dc5fd-0b44-4263-b2af-155703514e65": {
+      "score": 3.2,
+      "engineRetrieved": "2026-12-14",
+      "engineScaleMax": 5,
+      "engineSource": "draftsim-bot-20261214",
+      "why": "Voto originale della simulazione Draftsim su scala 0–5.",
+      "condition": "Valutazione per il Draft. Verifica ruolo, colori e curva nel tuo pool."
+    },
+    "4aef9732-28a6-4e6a-b1ba-79b28d85d78b": {
+      "score": 2.2,
+      "engineRetrieved": "2026-12-14",
+      "engineScaleMax": 5,
+      "engineSource": "draftsim-bot-20261214",
+      "why": "Voto originale della simulazione Draftsim su scala 0–5.",
+      "condition": "Valutazione per il Draft. Verifica ruolo, colori e curva nel tuo pool."
+    },
+    "5aa5bec9-904f-42fb-9511-4706d6e6767e": {
+      "score": 2.8,
+      "engineRetrieved": "2026-12-14",
+      "engineScaleMax": 5,
+      "engineSource": "draftsim-bot-20261214",
+      "why": "Voto originale della simulazione Draftsim su scala 0–5.",
+      "condition": "Valutazione per il Draft. Verifica ruolo, colori e curva nel tuo pool."
+    },
+    "81031889-3d69-455e-9abe-27c1f8ecd4b5": {
+      "score": 2.4,
+      "engineRetrieved": "2026-12-14",
+      "engineScaleMax": 5,
+      "engineSource": "draftsim-bot-20261214",
+      "why": "Voto originale della simulazione Draftsim su scala 0–5.",
+      "condition": "Valutazione per il Draft. Verifica ruolo, colori e curva nel tuo pool."
+    },
+    "c172cdb5-aa2c-419d-b8ab-4795f4b7e160": {
+      "score": 2.2,
+      "engineRetrieved": "2026-12-14",
+      "engineScaleMax": 5,
+      "engineSource": "draftsim-bot-20261214",
+      "why": "Voto originale della simulazione Draftsim su scala 0–5.",
+      "condition": "Valutazione per il Draft. Verifica ruolo, colori e curva nel tuo pool."
+    },
+    "c417f8ce-e156-4c9a-af30-792606d861bd": {
+      "score": 2.9,
+      "engineRetrieved": "2026-12-14",
+      "engineScaleMax": 5,
+      "engineSource": "draftsim-bot-20261214",
+      "why": "Voto originale della simulazione Draftsim su scala 0–5.",
+      "condition": "Valutazione per il Draft. Verifica ruolo, colori e curva nel tuo pool."
+    },
+    "cabf021b-23e9-404d-90c6-eef629e1283e": {
+      "score": 2.9,
+      "engineRetrieved": "2026-12-14",
+      "engineScaleMax": 5,
+      "engineSource": "draftsim-bot-20261214",
+      "why": "Voto originale della simulazione Draftsim su scala 0–5.",
+      "condition": "Valutazione per il Draft. Verifica ruolo, colori e curva nel tuo pool."
+    },
+    "cd4b9fc5-fe3d-41d9-9d0e-77f1aebef618": {
+      "score": 2.8,
+      "engineRetrieved": "2026-12-14",
+      "engineScaleMax": 5,
+      "engineSource": "draftsim-bot-20261214",
+      "why": "Voto originale della simulazione Draftsim su scala 0–5.",
+      "condition": "Valutazione per il Draft. Verifica ruolo, colori e curva nel tuo pool."
+    },
+    "d06e4086-2e38-4da3-8354-c7fa0446f5f4": {
+      "score": 2.4,
+      "engineRetrieved": "2026-12-14",
+      "engineScaleMax": 5,
+      "engineSource": "draftsim-bot-20261214",
+      "why": "Voto originale della simulazione Draftsim su scala 0–5.",
+      "condition": "Valutazione per il Draft. Verifica ruolo, colori e curva nel tuo pool."
+    },
+    "de819fd7-0823-42da-99bc-db87bb71acc8": {
+      "score": 3.1,
+      "engineRetrieved": "2026-12-14",
+      "engineScaleMax": 5,
+      "engineSource": "draftsim-bot-20261214",
+      "why": "Voto originale della simulazione Draftsim su scala 0–5.",
+      "condition": "Valutazione per il Draft. Verifica ruolo, colori e curva nel tuo pool."
     }
   },
   "identityCrosswalk": "research/through-the-omenpaths-20261028/digital-identity-crosswalk.json"

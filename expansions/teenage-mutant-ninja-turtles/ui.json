@@ -1,6 +1,19 @@
 {
+  "$schema": "../../schemas/ui.schema.json",
   "storageNote": "Pool separati per espansione. Esporta i salvataggi per conservarli.",
   "setLabels": {
     "TMT": "Magic: The Gathering | Teenage Mutant Ninja Turtles"
+  },
+  "analysisPresets": {
+    "sneak": {
+      "keyword": "Sneak"
+    },
+    "disappear": {
+      "keyword": "Disappear"
+    }
+  },
+  "analysisPresetLabels": {
+    "sneak": "Esplora Sneak",
+    "disappear": "Esplora Disappear"
   }
 }

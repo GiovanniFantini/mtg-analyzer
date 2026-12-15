@@ -1,6 +1,27 @@
 {
+  "$schema": "../../schemas/ui.schema.json",
   "storageNote": "Pool separati per espansione. Esporta i salvataggi per conservarli.",
   "setLabels": {
     "TLA": "Magic: The Gathering | Avatar: La leggenda di Aang"
+  },
+  "analysisPresets": {
+    "earthbend": {
+      "keyword": "Earthbend"
+    },
+    "waterbend": {
+      "keyword": "Waterbend"
+    },
+    "firebending": {
+      "keyword": "Firebending"
+    },
+    "airbend": {
+      "keyword": "Airbend"
+    }
+  },
+  "analysisPresetLabels": {
+    "earthbend": "Esplora Earthbend",
+    "waterbend": "Esplora Waterbend",
+    "firebending": "Esplora Firebending",
+    "airbend": "Esplora Airbend"
   }
 }

@@ -85,6 +85,7 @@
  function prompt(){
   if(!total()||!rules)return '';
   const mode=el('mode').value==='bo3'?'BO3 con sideboard':'BO1';
+  const mechanics=(rules.poolKeywords||[]).filter(k=>entries().some(c=>c.keywords?.includes(k)));
   const list=entries().map(c=>`${pool[c.name]} ${c.name}`).join('\n');
   const details=entries().map(c=>{
    const stats=f=>(f.power!=null?'\nForza/Costituzione: '+f.power+'/'+f.toughness:'')+(f.loyalty!=null?'\nFedeltà: '+f.loyalty:'')+(f.defense!=null?'\nDifesa: '+f.defense:'');
@@ -93,7 +94,7 @@
   }).join('\n\n');
   const guides=Object.entries(DRAFT_DATA.drill.guides).filter(([pair])=>[...pair].every(color=>entries().some(c=>c.color.includes(color)))).map(([pair,g])=>`${pair}: ${g.name}. Tema: ${g.theme}. ${g.plan}\nRischio: ${g.risk}`).join('\n\n');
   return `Agisci come consulente esperto di Magic: The Gathering Limited. Rispondi in italiano senza usare il trattino lungo (U+2014).
-Costruisci il miglior mazzo Draft di ${EXPANSION_CONFIG.name} dal pool qui sotto. Partite: ${mode}. Il pool contiene ${total()} carte. Catalogo e testi delle carte: ${DRAFT_DATA.catalogDate||'data non disponibile'}. ${DRAFT_DATA.statisticsAvailable?'Statistiche Draft: '+(DRAFT_DATA.statisticsDate||'data non disponibile')+'.':'Statistiche Draft non disponibili per questo set.'} Sono snapshot statici del sito: non presentarli come aggiornati.
+Costruisci il miglior mazzo Draft di ${EXPANSION_CONFIG.name} dal pool qui sotto. Evento: ${rules.name}. Partite: ${mode}. Il pool contiene ${total()} carte. Catalogo e testi delle carte: ${DRAFT_DATA.catalogDate||'data non disponibile'}. ${DRAFT_DATA.statisticsAvailable?'Statistiche Draft: '+(DRAFT_DATA.statisticsDate||'data non disponibile')+'.':'Statistiche Draft non disponibili per questo set.'} Sono snapshot statici del sito: non presentarli come aggiornati.
 
 VINCOLI
 - Usa soltanto le carte elencate e rispetta tutte le quantità, incluse le terre non base. ${extraBasics?'Puoi aggiungere liberamente Plains, Island, Swamp, Mountain e Forest.':'Non aggiungere terre base oltre alle copie presenti nel pool.'} Non presumere altre terre o altre carte. ${copyRule}
@@ -102,12 +103,13 @@ VINCOLI
 - Non ordinare semplicemente per GIH WR: è un dato osservazionale globale, influenzato da campione, colori e selezione dei mazzi. N/D non significa carta scarsa. Confronta potenza autonoma, supporto realmente presente, curva, interazione, consistenza e piano di vittoria.
 
 ANALISI RICHIESTA
+${mechanics.length?'Verifica costi, condizioni e supporti per le meccaniche presenti: '+mechanics.join(', ')+'.':''}
 1. Esamina tutte le coppie di colori sostenibili con questo pool e gli eventuali splash. Confronta almeno i due piani migliori se il pool li consente, motivando perché gli altri sono inferiori. Per ogni splash verifica fixing, fonti, doppi costi e turno in cui serve la carta.
-2. Cerca le sinergie e le antisinergie rilevanti fra TUTTE le carte del pool, incluse comuni, non comuni, carte fuori colore, facce alternative e Special Guests. Per ciascuna indica nomi, colori richiesti, quantità degli enabler e payoff, una sequenza di gioco concreta, limiti e risposte avversarie. Distingui combo deterministiche da sinergie di valore. Non dichiarare di avere esplorato matematicamente ogni combinazione.
+2. Cerca le sinergie e le antisinergie rilevanti fra TUTTE le carte del pool, incluse comuni, non comuni, carte fuori colore, facce alternative e carte dei prodotti aggiuntivi presenti nel pool. Per ciascuna indica nomi, colori richiesti, quantità degli enabler e payoff, una sequenza di gioco concreta, limiti e risposte avversarie. Distingui combo deterministiche da sinergie di valore. Non dichiarare di avere esplorato matematicamente ogni combinazione.
    Ricostruisci come il mazzo sviluppa il campo, stabilizza, produce risorse e chiude. Valuta gli effetti simultanei: una rimozione che dà vite può anche attivare una crescita e comprare turni per le bombe. Non sommare modi alternativi incompatibili. Distingui selezione, pescate aggiuntive e fixing, considerando costi e frequenza dei motori.
 3. Presenta la lista finale da ${deckSize} carte, poi i tagli: per ogni carta esclusa indica quantità, ragione concreta, quale carta svolge meglio il suo ruolo e quando potrebbe rientrare. Scartare significa lasciare fuori dal mazzo, non vendere o eliminare la carta.
 4. Spiega curva di mana, giocate iniziali, creature, interazione, vantaggio carte, condizioni di vittoria e base di mana con fonti per colore. Parti da una valutazione ragionata di ${Math.round(deckSize*.425)} terre, modificandola solo se curva e piano lo giustificano. Considera le facce alternative senza contare due volte la stessa carta.
-   Conta separatamente creature, pedine future, magie preparate e recuperi: le risorse tardive non sostituiscono le giocate iniziali. Nel confronto fra chiusure valuta anche il ruolo mancante, l'impatto immediato e la diversificazione; non scartare automaticamente una bomba per il doppio costo fuori colore. Verifica se il fixing reale sostiene quel costo al turno utile, tenendo conto che cicloterra costa mana e consuma la carta, mentre un produttore deve prima essere lanciato.
+   Conta separatamente creature, pedine future${mechanics.includes('Prepared')?', magie preparate':''} e recuperi: le risorse tardive non sostituiscono le giocate iniziali. Nel confronto fra chiusure valuta anche il ruolo mancante, l'impatto immediato e la diversificazione; non scartare automaticamente una bomba per il doppio costo fuori colore. Verifica se il fixing reale sostiene quel costo al turno utile, tenendo conto che cicloterra costa mana e consuma la carta, mentre un produttore deve prima essere lanciato.
 5. ${mode==='BO3 con sideboard'?'Proponi cambi di sideboard concreti contro aggro, control e minacce specifiche, indicando cosa entra ed esce dal pool.':'Ottimizza il main deck per BO1; indica comunque gli esclusi situazionali e quando sarebbero utili, senza presumere cambi di sideboard tra partite.'}
 6. Chiudi con una versione breve leggibile da cellulare, mantenendo la lista e gli esempi di sinergia con nomi delle carte e sequenze concrete.
    Se nelle note sono riportati risultati, distingui lista proposta e lista effettivamente giocata e separa Quick, Premier e Traditional. Una singola run non dimostra il contributo causale di una carta e non giustifica aumenti automatici dei voti.
@@ -156,7 +158,7 @@ ${DRAFT_DATA.statisticsAvailable?'Le statistiche sono quelle dello snapshot del 
   const n=(pool[name]||0)+delta;if(n>100||n<0)return false;
   if(n)pool[name]=n;else delete pool[name];
  },expectedPool,true);}
- window.DraftPool={get:()=>({...pool}),change,isBlocked:()=>writeBlocked,isTemporary:()=>temporary,getPlan:()=>savedExtra.assistantPlan||'',setPlan:plan=>transact(()=>{savedExtra={...savedExtra,assistantPlan:plan};})};
+ window.DraftPool={rules,get:()=>({...pool}),change,isBlocked:()=>writeBlocked,isTemporary:()=>temporary,getPlan:()=>savedExtra.assistantPlan||'',setPlan:plan=>transact(()=>{savedExtra={...savedExtra,assistantPlan:plan};})};
  function refresh(){const previous=savedRaw,blocked=writeBlocked,wasTemporary=temporary;load();if(savedRaw!==previous||blocked!==writeBlocked||wasTemporary!==temporary)update();}
  window.addEventListener('storage',e=>{if(e.key===key||e.key===null)refresh();});
  window.addEventListener('pageshow',refresh);

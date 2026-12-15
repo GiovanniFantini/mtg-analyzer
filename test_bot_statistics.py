@@ -2,6 +2,7 @@ import copy
 import unittest
 
 from bot_statistics import payload, semantic
+from statistics_data import validate_external_statistics
 
 
 def fixture():
@@ -20,6 +21,57 @@ def fixture():
 class BotStatisticsTests(unittest.TestCase):
     def model(self, cards, stats, event):
         return payload(stats, cards, {c['id'] for c in cards}, event)
+
+    def test_extreme_grade_is_capped_before_mapping_to_prior(self):
+        cards, stats, event = fixture()
+        for card in cards[:-1]:
+            card['score'] = 2
+        cards[0]['score'] = 5
+        result = self.model(cards, stats, event)['modes']['BO1']
+        model = result['model']
+        self.assertAlmostEqual(result['cards']['0']['priorRate'] / 100,
+                               min(.95, model['center'] + 2.5 * model['scale']))
+
+    def test_context_aliases_and_subset_outcomes(self):
+        cards, stats, event = fixture()
+        source = stats['draft']['externalSources']['public']
+        for card in cards:
+            card['name'] = card['id']
+        for key, definition in source['metrics'].items():
+            definition.update(label=key, unit='percent' if key == 'inHandWinRate' else 'games')
+        for row in source['cards']:
+            row['name'] = row['catalogId']
+        for wins in (50, 1950):
+            source['derivation'].update(games=2000, wins=wins)
+            with self.assertRaisesRegex(ValueError, 'sottocampione'):
+                validate_external_statistics(stats, cards)
+        source['derivation'].update(games=2000, wins=1000)
+        source['assessmentEligibility'] = None
+        with self.assertRaisesRegex(ValueError, 'idoneit'):
+            validate_external_statistics(stats, cards)
+        del source['assessmentEligibility']
+        context = dict(games=2000, wins=1000, cards=copy.deepcopy(source['cards']))
+        source['colorContexts'] = {'GW': context}
+        validate_external_statistics(stats, cards)
+        model = self.model(cards, stats, event)['modes']['BO1']
+        self.assertIn('WG', model['cards']['0']['contexts'])
+        source['colorContexts']['WG'] = context
+        with self.assertRaisesRegex(ValueError, 'duplicato'):
+            validate_external_statistics(stats, cards)
+        del source['colorContexts']['WG']
+        source['colorContexts']['WU'] = copy.deepcopy(context)
+        with self.assertRaisesRegex(ValueError, 'sottocampione'):
+            validate_external_statistics(stats, cards)
+        del source['colorContexts']['WU']
+        for wins in (449, 451):
+            context['cards'][0]['metrics'].update(wins=wins, inHandWinRate=wins / 10)
+            with self.assertRaisesRegex(ValueError, 'sottocampione'):
+                validate_external_statistics(stats, cards)
+        del source['colorContexts']
+        source['gameOne'] = context
+        source['cards'][0]['metrics'].update(games=None, wins=10, inHandWinRate=None)
+        with self.assertRaisesRegex(ValueError, 'sottocampione'):
+            validate_external_statistics(stats, cards)
 
     def test_variants_share_evidence_and_free_basics_are_excluded(self):
         cards, stats, event = fixture()
@@ -44,6 +96,42 @@ class BotStatisticsTests(unittest.TestCase):
         self.assertNotIn('BO3', self.model(cards, stats, event)['modes'])
         for changed in ({**event, 'product': 'different'}, {**event, 'botPolicy': {}}):
             self.assertFalse(self.model(cards, stats, changed)['available'])
+
+    def test_unrecognized_pick_count_has_no_evidence(self):
+        cards, stats, event = fixture()
+        for count in (0, 3, None):
+            result = self.model(cards, stats, dict(event, picksPerTurn=count))
+            self.assertFalse(result['referenceBound'])
+            self.assertFalse(result['available'])
+        event['picksPerTurn'] = 2
+        event['botPolicy']['statisticsReference']['events'] = {'BO1':'PickTwoDraft'}
+        self.assertFalse(self.model(cards, stats, event)['available'])
+        stats['draft']['externalSources']['public']['filters']['event'] = 'PickTwoDraft'
+        self.assertTrue(self.model(cards, stats, event)['available'])
+
+    def test_assessment_limits_apply_to_parent_game_one_and_color(self):
+        cards, stats, event = fixture()
+        source = stats['draft']['externalSources']['public']
+        audit = {'status':'experimental_only', 'reason':'audit'}
+        source['assessmentEligibility'] = audit
+        self.assertFalse(self.model(cards, stats, event)['available'])
+        source['filters']['event'] = 'TradDraft'
+        first = source['gameOne'] = {'cards':copy.deepcopy(source['cards'])}
+        self.assertFalse(self.model(cards, stats, event)['available'])
+        first['assessmentEligibility'] = source.pop('assessmentEligibility')
+        self.assertFalse(self.model(cards, stats, event)['available'])
+        del first['assessmentEligibility']
+        context = {'cards':copy.deepcopy(first['cards']), 'assessmentEligibility':audit}
+        first['colorContexts'] = {'WU':context}
+        row = lambda: self.model(cards, stats, event)['modes']['BO3']['cards']['0']
+        self.assertFalse(row()['contexts'])
+        del context['assessmentEligibility']
+        self.assertIn('WU', row()['contexts'])
+        context['metrics'] = copy.deepcopy(source['metrics'])
+        context['metrics']['games']['status'] = 'suspect'
+        self.assertFalse(row()['contexts'])
+        del first['cards']
+        self.assertFalse(self.model(cards, stats, event)['available'])
 
     def test_traditional_main_quality_never_uses_post_sideboard_games(self):
         cards, stats, event = fixture()

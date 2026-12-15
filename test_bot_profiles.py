@@ -10,6 +10,38 @@ from expansion_data import load_expansions
 
 
 class BotProfilesTests(unittest.TestCase):
+    def test_synergy_scope_and_printings(self):
+        from draft_synergies import compile_study, fingerprint, validate_study
+        cards = [dict(id=i, name=n, type='Creature', colors=['W','U'], cost='{W/U}', oracle=n)
+                 for i,n in [('1','A'),('2','A'),('3','B')]]
+        axis = dict(id='test', effect='Interazione', enablers=['A'], payoffs=['B'])
+        study = dict(version=1, catalogHash=fingerprint(cards), source='https://example.org',
+                     date='2026-12-14', axes=[axis])
+        validate_study(study)
+        def compile_cards(pool):
+            return compile_study(study, pool, ['WU','BR','UR'], 40)
+        relations, states, profiles = compile_cards(cards[::-1])
+        self.assertEqual(relations[0]['referenceSupport'], 11)
+        self.assertEqual(profiles['1'], profiles['2'])
+        self.assertEqual(states['BR']['status'], 'not_applicable')
+        self.assertEqual(states['UR']['status'], 'supported')
+        self.assertIsNone(compile_cards(cards[1:]))
+        self.assertIsNone(compile_cards([*cards[:2], dict(cards[2], oracle='Changed')]))
+        axis['payoffs'] = ['Missing']
+        self.assertIsNone(compile_cards(cards))
+        axis['payoffs'] = ['A']
+        self.assertIsNone(compile_cards(cards))
+        axis['payoffs'] = ['B','B']
+        with self.assertRaises(ValueError):
+            validate_study(study)
+
+    def test_land_subtypes_survive_paid_or_restricted_abilities(self):
+        for activation in ('{1}, {T}: Add {U}.', '{T}: Add {W}. Spend this mana only on spells.'):
+            profile = describe({'land': True, 'type': 'Land - Plains', 'oracle': activation})
+            self.assertIn({'colors': ['W'], 'activation': '{T}', 'restricted': False}, profile['mana']['abilities'])
+        profile = describe({'land': True, 'type': 'Land - Plains Island', 'oracle': '{T}: Add {U}.'})
+        self.assertEqual(sorted(c for a in profile['mana']['abilities'] for c in a['colors']), ['U', 'W'])
+
     def test_mana_and_alternative_uses_are_structured(self):
         for oracle in ('Deal 3 damage to any target.', 'This spell deals 3 damage to any target.',
                        'This spell deals X damage to target creature.',
@@ -54,11 +86,49 @@ class BotProfilesTests(unittest.TestCase):
         self.assertIn('fixing', fetch['roles'])
         self.assertEqual(describe({'cost': '{3}{G} // {1}{G}', 'mv': 4, 'oracle': ''})['status'], 'unsupported')
 
+    def test_independent_costs_do_not_stack(self):
+        faces = [{'mana_cost':'{3}{R}', 'type_line':'Creature', 'oracle_text':'Flying'},
+                 {'mana_cost':'{W/U}', 'type_line':'Instant', 'oracle_text':'Destroy target creature.'}]
+        card = {'cost':'{3}{R} // {W/U}', 'mv':5, 'faces':faces}
+        for layout in ('prepare', 'adventure'):
+            p = describe(dict(card, layout=layout))
+            self.assertEqual(p['castMode'], {'cost':'{3}{R}', 'mv':4, 'creature':True, 'colors':['R'], 'land':False})
+            self.assertEqual(p['symbols'], ['3','R'])
+            self.assertNotIn('interaction', p['roles'])
+        p = describe(dict(card, layout='split'))
+        self.assertEqual(p['castMode']['mv'], 1)
+        self.assertEqual(p['symbols'], ['W/U'])
+        self.assertEqual(p['castMode']['colors'], ['W','U'])
+        self.assertIn('interaction', p['roles'])
+        self.assertNotIn('evasion', p['roles'])
+        faces[1]['oracle_text'] = 'Aftermath'
+        self.assertEqual(describe(dict(card, layout='split'))['symbols'], ['3','R'])
+        self.assertEqual(describe(dict(card, layout='split', faces=[]))['status'], 'unsupported')
+        self.assertEqual(describe(dict(card, layout='unknown'))['status'], 'unsupported')
+
+    def test_suspend_without_mana_cost(self):
+        p = describe({'cost':'', 'mv':0, 'type':'Sorcery', 'oracle':'Suspend 3\u2014{2}{B}{B}\nDraw a card.'})
+        self.assertEqual(p['symbols'], ['2','B','B'])
+        self.assertEqual(p['castMode']['suspendTurns'], 3)
+        self.assertEqual(p['curve']['nominal'], 4)
+        self.assertEqual(describe({'cost':'', 'type':'Sorcery'})['status'], 'unsupported')
+        self.assertNotIn('castMode', describe({'cost':'{1}{G}', 'oracle':'Suspend 2\u2014{G}'}))
+
     def test_policy_coverage_is_uniform_and_does_not_change_legacy_revision(self):
-        e = load_expansions()[0]
+        expansions = load_expansions()
+        for expansion in expansions:
+            for key, event in expansion.data['limited']['events'].items():
+                if event['kind'] != 'draft' or not expansion.event_availability(key)['available']:
+                    continue
+                with self.subTest(expansion=expansion.manifest['code'], event=key):
+                    policy = expansion.draft_format(key)['botPolicy']
+                    self.assertTrue(policy['available'], policy['missing'])
+                    self.assertTrue(policy['coverage']['synergies'])
+                    self.assertEqual(policy['coverage']['active'], policy['coverage']['minimum'])
+        e = expansions[0]
         fmt = e.draft_format()
         self.assertTrue(fmt['botPolicy']['available'])
-        self.assertFalse(fmt['botPolicy']['coverage']['synergies'])
+        self.assertTrue(fmt['botPolicy']['coverage']['synergies'])
         # Broader negative-effect lexicon is an audit, not a role classifier:
         # self-restrictions need explicit reviewed exceptions with Oracle hashes.
         exceptions = json.loads((Path(__file__).parent / 'tests/fixtures/draft-interaction-audit.json').read_text(encoding='utf-8'))
@@ -93,6 +163,15 @@ class BotProfilesTests(unittest.TestCase):
         updated = e.draft_format()
         self.assertEqual(updated['revision'], old_revision)
         self.assertNotEqual(updated['botPolicy']['revision'], fmt['botPolicy']['revision'])
+
+    def test_cast_mode_cannot_be_overridden(self):
+        card = {'id':'a', 'cost':'{G}', 'mv':1, 'colors':['G'], 'score':2}
+        for value in (None, {}, {'mv':1}):
+            config = {'schemaVersion':1, 'cards':{'a':{'status':'supported', 'provenance':{}, 'castMode':value}}}
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'castMode'):
+                validate_config(config, ['a'])
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'castMode'):
+                payload([card], {'a'}, {'kind':'draft', 'minDeckSize':40}, config, True)
 
     def test_invalid_descriptors_rejected(self):
         with self.assertRaisesRegex(ValueError, 'carta sconosciuta'):

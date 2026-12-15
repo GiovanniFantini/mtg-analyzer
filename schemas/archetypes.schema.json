@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mtg-analyzer:archetypes:1",
+  "title": "MTG Analyzer archetypes v1",
+  "type": "object",
+  "additionalProperties": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string"
+      },
+      "theme": {
+        "type": "string"
+      },
+      "plan": {
+        "type": "string"
+      },
+      "risk": {
+        "type": "string"
+      },
+      "core": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "support": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "required": [
+      "core",
+      "support"
+    ]
+  }
+}

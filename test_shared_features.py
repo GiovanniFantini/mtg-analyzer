@@ -43,6 +43,11 @@ class SharedFeaturesTest(unittest.TestCase):
 
     def test_missing_preview_data_keeps_existing_tools(self):
         expansion=copy.deepcopy(self.preview)
+        expansion.data['guides']={'fragments':{}}
+        expansion.data['statistics']={}
+        for product in expansion.data['products']['products'].values():
+            product['collation']=None
+        expansion.availability=expansion.capabilities()
         prepare_shared_pages(expansion)
         pages=expansion.manifest['presentation']['pages']
         self.assertEqual(pages['draft']['template'],'templates/preview/draft.html')
@@ -80,6 +85,8 @@ class SharedFeaturesTest(unittest.TestCase):
 
     def test_missing_sealed_guide_has_one_availability_notice(self):
         expansion=copy.deepcopy(self.preview)
+        expansion.data['guides'].pop('sealed',None)
+        expansion.availability=expansion.capabilities()
         prepare_shared_pages(expansion)
         rendered=render_page(expansion,'strategy',expansion.manifest['presentation']['pages']['strategy'])
         self.assertEqual(rendered.count('class="notice feature-availability"'),1)

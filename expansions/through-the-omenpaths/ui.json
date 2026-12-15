@@ -1,6 +1,19 @@
 {
+  "$schema": "../../schemas/ui.schema.json",
   "storageNote": "Pool separati per espansione. Esporta i salvataggi per conservarli.",
   "setLabels": {
     "OM1": "Through the Omenpaths - Digital Only"
+  },
+  "analysisPresets": {
+    "mayhem": {
+      "keyword": "Mayhem"
+    },
+    "web-slinging": {
+      "keyword": "Web-slinging"
+    }
+  },
+  "analysisPresetLabels": {
+    "mayhem": "Esplora Mayhem",
+    "web-slinging": "Esplora Web-slinging"
   }
 }

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mtg-analyzer:guides:1",
+  "title": "Guide editoriali dell'espansione",
+  "type": "object",
+  "$defs": {
+    "text": {"type": "string", "pattern": "\\S"}
+  },
+  "properties": {
+    "draftOverview": {
+      "type": "object",
+      "required": ["title", "intro"],
+      "properties": {
+        "title": {"$ref": "#/$defs/text"},
+        "intro": {"$ref": "#/$defs/text"}
+      }
+    },
+    "sealedSummary": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/text"}
+    },
+    "fragments": {
+      "type": "object",
+      "additionalProperties": {"type": "string"}
+    },
+    "sealed": {"type": "boolean"},
+    "draft": {"type": "boolean"}
+  }
+}

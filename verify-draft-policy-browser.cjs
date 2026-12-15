@@ -9,9 +9,11 @@ const base=process.env.MTG_SITE_URL||'http://127.0.0.1:8767/',key='mtg-draft-tab
   context.setDefaultTimeout(120000);await context.route('https://**/*',r=>r.abort());page.on('pageerror',e=>errors.push(e.message));
   await context.addInitScript(()=>{const OriginalWorker=Worker;window.Worker=class extends OriginalWorker{constructor(...args){super(...args);window.mainDraftWorker=this;}};});
   const url=base+'sets/reality-fracture/Reality-Fracture-Draft-Engine.html';
-  await page.goto(url);assert.equal(await page.locator('#policy-version').inputValue(),'3');
+  await page.goto(url);assert.equal(await page.locator('#policy-version').inputValue(),'4');
   await page.locator('#policy-version').selectOption('4');await page.locator('#policy-match').selectOption('BO1');
-  assert.match(await page.locator('#policy-info').innerText(),/Sinergie contestuali disattivate/);
+  const policyInfo=await page.locator('#policy-info').innerText();
+  assert.match(policyInfo,/Sinergie attive per le interazioni studiate/);
+  assert.match(policyInfo,/copertura non esaustiva/);
   await page.locator('#seed').fill('browser-policy-v4');await page.locator('#start').click();
   await page.evaluate(()=>{window.workerTicks=0;window.workerGap=0;window.longestTask=0;new PerformanceObserver(list=>list.getEntries().forEach(e=>window.longestTask=Math.max(window.longestTask,e.duration))).observe({type:'longtask'});let last=performance.now();window.workerTimer=setInterval(()=>{const now=performance.now();window.workerGap=Math.max(window.workerGap,now-last);last=now;window.workerTicks++;},25);});
   await page.locator('#pack [data-pick]').first().dblclick();
@@ -31,12 +33,22 @@ const base=process.env.MTG_SITE_URL||'http://127.0.0.1:8767/',key='mtg-draft-tab
   await page.locator('[data-review-part=pool]').click();assert.equal(await page.locator('#table-analysis .analysis-total').innerText(),'42 carte');
   await page.locator('[data-review-part=sideboard]').click();assert.equal(await page.locator('#table-analysis .analysis-total').innerText(),'0 carte');
   await page.locator('[data-review-part=main]').click();assert.equal(await page.locator('#table-analysis .analysis-total').innerText(),'40 carte');
-  const basic=page.locator('.basic-land-strip [data-preview]').first();await basic.hover();await page.locator('#card-hover').waitFor({state:'visible'});
+  // The table closes previews on scroll. Finish scrolling the review into
+  // view before moving the pointer, just as a reader does after scrolling.
+  async function hoverReviewCard(card){
+   await card.scrollIntoViewIfNeeded();
+   await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
+   await card.hover();
+   await page.locator('#card-hover').waitFor({state:'visible'});
+   assert.equal(await page.locator('#card-hover img').getAttribute('src'),
+     await page.evaluate(id=>{const d=JSON.parse(document.getElementById('draft-data').textContent);return (d.formats?.draft||d).cards.find(c=>c.id===id).image;},await card.getAttribute('data-preview')));
+  }
+  const basic=page.locator('.basic-land-strip [data-preview]').first();await hoverReviewCard(basic);
   await page.keyboard.press('Escape');await page.keyboard.press('Tab');await basic.focus();await page.locator('#card-hover').waitFor({state:'visible'});
   await page.keyboard.press('Enter');await page.locator('#card-dialog').waitFor({state:'visible'});await page.locator('#close-card').click();assert.equal(await page.locator('#card-hover').isVisible(),false);
   await page.locator('#bot-review .review-decisions > summary').click();await page.locator('#bot-review .review-pick details summary').first().click();
   const before=await page.locator('#bot-review').innerText();assert.match(before,/Mazzo costruibile: 40\/40/);assert.match(before,/Pool precedente/);
-  const ref=page.locator('#bot-review .review-pick .card-ref').first();await ref.hover();await page.locator('#card-hover').waitFor({state:'visible'});
+  const ref=page.locator('#bot-review .review-pick .card-ref').first();await hoverReviewCard(ref);
   await page.keyboard.press('Escape');await page.keyboard.press('Tab');await ref.focus();await page.locator('#card-hover').waitFor({state:'visible'});
   await page.keyboard.press('Enter');await page.locator('#card-dialog').waitFor({state:'visible'});await page.locator('#close-card').click();
   await page.evaluate(()=>{window.originalWorkerPost=Worker.prototype.postMessage;Worker.prototype.postMessage=function(message,...args){if(message.command==='review'){setTimeout(()=>window.originalWorkerPost.call(this,message,...args),1200);return;}return window.originalWorkerPost.call(this,message,...args);};});
@@ -80,6 +92,6 @@ const base=process.env.MTG_SITE_URL||'http://127.0.0.1:8767/',key='mtg-draft-tab
   await page.locator('#reset').click();await page.locator('#resume').click();await page.locator('#pack [data-pick]').first().click();
   assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),original,'Memory resume must retain the pending backup of an incompatible record');
   assert.deepEqual(errors,[]);
-  console.log('PASS: default v3, opt-in v4 BO1, worker heartbeat '+JSON.stringify(responsiveness)+', partial and complete resume, detailed review, privacy, mouse/keyboard/touch, 390px, full backup and backup failure.');
+  console.log('PASS: default v4, BO1, worker heartbeat '+JSON.stringify(responsiveness)+', partial and complete resume, detailed review, privacy, mouse/keyboard/touch, 390px, full backup and backup failure.');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

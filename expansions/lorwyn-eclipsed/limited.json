@@ -1,4 +1,5 @@
 {
+  "$schema": "../../schemas/limited.schema.json",
   "schemaVersion": 1,
   "events": {
     "draft": {
@@ -41,8 +42,208 @@
             "url": "https://www.17lands.com/public_datasets",
             "note": "Riferimento empirico per identità canonica; non trasferisce collazione o WR complessiva al prodotto fisico. Un dato assente conserva il ripiego editoriale dichiarato."
           }
+        },
+        "synergyStudy": {
+          "version": 1,
+          "catalogHash": "7e6857cb20b21cba634aa45ea69a3779478507e012394d0d18ceea3589e05d4f",
+          "source": "https://magic.wizards.com/en/news/feature/lorwyn-eclipsed-mechanics",
+          "date": "2026-12-14",
+          "axes": [
+            {
+              "id": "elfi",
+              "effect": "Un altro Elfo riceve il potenziamento o attiva il beneficio.",
+              "enablers": [
+                "Bloom Tender",
+                "Champions of the Perfect",
+                "Creakwood Safewright",
+                "Dawn's Light Archer",
+                "Dawnhand Dissident",
+                "Dawnhand Eulogist",
+                "Devoted Druid",
+                "Eclipsed Elf",
+                "Formidable Speaker",
+                "Gloom Ripper",
+                "High Perfect Morcant",
+                "Iron-Shield Elf",
+                "Leaf-Crowned Visionary",
+                "Lluwen, Imperfect Naturalist",
+                "Lys Alana Dignitary",
+                "Lys Alana Informant",
+                "Maralen, Fae Ascendant",
+                "Moon-Vigil Adherents",
+                "Moonglove Extractor",
+                "Morcant's Loyalist",
+                "Rhys, the Evermore",
+                "Safewright Cavalry",
+                "Scarblade Scout",
+                "Selfless Safewright",
+                "Stoic Grove-Guide",
+                "Trystan, Callous Cultivator // Trystan, Penitent Culler",
+                "Twilight Diviner",
+                "Vinebred Brawler",
+                "Virulent Emissary"
+              ],
+              "payoffs": [
+                "High Perfect Morcant",
+                "Leaf-Crowned Visionary",
+                "Morcant's Loyalist",
+                "Vinebred Brawler"
+              ]
+            },
+            {
+              "id": "tritoni",
+              "effect": "Un altro Tritone alimenta i benefici tribali.",
+              "enablers": [
+                "Adept Watershaper",
+                "Champions of the Shoal",
+                "Deepchannel Duelist",
+                "Deepway Navigator",
+                "Disruptor of Currents",
+                "Eclipsed Merrow",
+                "Encumbered Reejerey",
+                "Gravelgill Scoundrel",
+                "Meanders Guide",
+                "Merrow Skyswimmer",
+                "Pestered Wellguard",
+                "Shore Lurker",
+                "Silvergill Mentor",
+                "Silvergill Peddler",
+                "Sygg, Wanderwine Wisdom // Sygg, Wanderbrine Shield",
+                "Tributary Vaulter",
+                "Wanderbrine Preacher",
+                "Wanderbrine Trapper",
+                "Wanderwine Distracter",
+                "Wanderwine Prophets"
+              ],
+              "payoffs": [
+                "Deepchannel Duelist",
+                "Deepway Navigator",
+                "Meanders Guide",
+                "Tributary Vaulter"
+              ]
+            },
+            {
+              "id": "kithkin",
+              "effect": "Un Kithkin aggiuntivo aumenta il supporto tribale.",
+              "enablers": [
+                "Brigid, Clachan's Heart // Brigid, Doun's Mind",
+                "Bristlebane Battler",
+                "Bristlebane Outrider",
+                "Champion of the Clachan",
+                "Crossroads Watcher",
+                "Dundoolin Weaver",
+                "Eclipsed Kithkin",
+                "Figure of Fable",
+                "Gallant Fowlknight",
+                "Goldmeadow Nomad",
+                "Kinsbaile Aspirant",
+                "Kinsbaile Cavalier",
+                "Kinscaer Sentry",
+                "Mistmeadow Council",
+                "Reluctant Dounguard",
+                "Surly Farrier",
+                "Thoughtweft Imbuer",
+                "Thoughtweft Lieutenant",
+                "Timid Shieldbearer",
+                "Wary Farmer"
+              ],
+              "payoffs": [
+                "Champion of the Clachan",
+                "Thoughtweft Imbuer",
+                "Thoughtweft Lieutenant"
+              ]
+            },
+            {
+              "id": "goblin",
+              "effect": "Un Goblin sostiene i bonus di attacco o gli inneschi di morte.",
+              "enablers": [
+                "Bile-Vial Boggart",
+                "Boggart Cursecrafter",
+                "Boggart Prankster",
+                "Boneclub Berserker",
+                "Champion of the Weird",
+                "Chaos Spewer",
+                "Eclipsed Boggart",
+                "Elder Auntie",
+                "Goblin Chieftain",
+                "Goblin Sharpshooter",
+                "Gristle Glutton",
+                "Grub, Storied Matriarch // Grub, Notorious Auntie",
+                "Gutsplitter Gang",
+                "Heirloom Auntie",
+                "Hexing Squelcher",
+                "Mudbutton Cursetosser",
+                "Retched Wretch",
+                "Sanar, Innovative First-Year",
+                "Scuzzback Scrounger",
+                "Sourbread Auntie",
+                "Sting-Slinger",
+                "Taster of Wares",
+                "Warren Torchmaster"
+              ],
+              "payoffs": [
+                "Boggart Cursecrafter",
+                "Boggart Mischief",
+                "Boggart Prankster",
+                "Goblin Chieftain"
+              ]
+            },
+            {
+              "id": "elementali",
+              "effect": "Un Elementale può essere rivelato, esiliato o ridurre un costo in base al beneficiario.",
+              "enablers": [
+                "Ashling, Rekindled // Ashling, Rimebound",
+                "Catharsis",
+                "Champion of the Path",
+                "Deceit",
+                "Eclipsed Flamekin",
+                "Eirdu, Carrier of Dawn // Isilu, Carrier of Twilight",
+                "Emptiness",
+                "Enraged Flamecaster",
+                "Explosive Prodigy",
+                "Flame-Chain Mauler",
+                "Flamebraider",
+                "Flamekin Gildweaver",
+                "Flaring Cinder",
+                "Kithkeeper",
+                "Kulrath Mystic",
+                "Kulrath Zealot",
+                "Lavaleaper",
+                "Luminollusk",
+                "Moonshadow",
+                "Prismabasher",
+                "Regal Force",
+                "Rimekin Recluse",
+                "Risen Reef",
+                "Shimmercreep",
+                "Shinestriker",
+                "Soulbright Seeker",
+                "Squawkroaster",
+                "Stratosoarer",
+                "Summit Sentinel",
+                "Sunderflock",
+                "Tanufel Rimespeaker",
+                "Twinflame Travelers",
+                "Vibrance",
+                "Wistfulness"
+              ],
+              "payoffs": [
+                "Champion of the Path",
+                "Eclipsed Flamekin",
+                "Soulbright Seeker",
+                "Sunderflock"
+              ]
+            }
+          ]
         }
-      }
+      },
+      "poolKeywords": [
+        "Blight",
+        "Vivid",
+        "Flashback",
+        "Cycling",
+        "Landcycling"
+      ]
     },
     "sealed": {
       "id": "ecl-play-sealed",
@@ -63,6 +264,13 @@
       },
       "sources": [
         "https://magic.wizards.com/en/formats/sealed-deck"
+      ],
+      "poolKeywords": [
+        "Blight",
+        "Vivid",
+        "Flashback",
+        "Cycling",
+        "Landcycling"
       ]
     }
   }

@@ -1,4 +1,5 @@
 {
+  "$schema": "../../schemas/limited.schema.json",
   "schemaVersion": 1,
   "events": {
     "draft": {
@@ -25,6 +26,10 @@
       "sources": [
         "https://magic.wizards.com/en/formats/booster-draft",
         "https://magic.wizards.com/en/news/feature/collecting-nauctis-the-sunken-realm"
+      ],
+      "poolKeywords": [
+        "Descend",
+        "Exhaust"
       ]
     },
     "sealed": {
@@ -47,6 +52,10 @@
       "sources": [
         "https://magic.wizards.com/en/formats/sealed-deck",
         "https://magic.wizards.com/en/news/feature/collecting-nauctis-the-sunken-realm"
+      ],
+      "poolKeywords": [
+        "Descend",
+        "Exhaust"
       ]
     }
   }

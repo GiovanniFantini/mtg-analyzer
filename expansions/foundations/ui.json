@@ -1,6 +1,20 @@
 {
+  "$schema": "../../schemas/ui.schema.json",
   "storageNote": "Pool separati per espansione. Esporta i salvataggi per conservarli.",
   "setLabels": {
-    "FDN": "Fondamenti di Magic: The Gathering"
+    "FDN": "Fondamenti di Magic: The Gathering",
+    "SPG": "Special Guests"
+  },
+  "analysisPresets": {
+    "flying": {
+      "keyword": "Flying"
+    },
+    "flash": {
+      "keyword": "Flash"
+    }
+  },
+  "analysisPresetLabels": {
+    "flying": "Esplora Flying",
+    "flash": "Esplora Flash"
   }
 }

@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mtg-analyzer:bot-defaults:1",
+  "type": "object",
+  "$ref": "urn:mtg-analyzer:bot-policy:1",
+  "required": ["seatStrategies"]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "../schemas/ui.schema.json",
+  "analysisPresets": {
+    "early": {
+      "type": "Creature",
+      "rarity": "common",
+      "mana": "2"
+    },
+    "removal": {
+      "role": "Rimozione"
+    }
+  },
+  "analysisPresetLabels": {
+    "early": "Creature comuni a 2 mana",
+    "removal": "Esplora le rimozioni"
+  }
+}

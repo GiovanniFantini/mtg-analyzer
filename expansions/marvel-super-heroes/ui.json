@@ -1,6 +1,19 @@
 {
+  "$schema": "../../schemas/ui.schema.json",
   "storageNote": "Pool separati per espansione. Esporta i salvataggi per conservarli.",
   "setLabels": {
     "MSH": "Magic: The Gathering | Marvel Super Heroes"
+  },
+  "analysisPresets": {
+    "power-up": {
+      "keyword": "Power-up"
+    },
+    "teamwork": {
+      "keyword": "Teamwork"
+    }
+  },
+  "analysisPresetLabels": {
+    "power-up": "Esplora Power-up",
+    "teamwork": "Esplora Teamwork"
   }
 }

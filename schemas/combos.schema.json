@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mtg-analyzer:combos:1",
+  "title": "MTG Analyzer combos v1",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "cards": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "minItems": 1
+      },
+      "family": {
+        "type": "string",
+        "minLength": 1
+      },
+      "power": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 5
+      },
+      "practical": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 5
+      },
+      "colors": {"type": "string"},
+      "steps": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      }
+    },
+    "required": [
+      "id",
+      "title",
+      "colors",
+      "steps",
+      "cards",
+      "family",
+      "power",
+      "practical"
+    ]
+  }
+}

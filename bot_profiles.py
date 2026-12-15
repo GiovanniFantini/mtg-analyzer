@@ -4,6 +4,7 @@ The minimum profile is a functional classification, not a complete Oracle
 interpreter. Unsupported contextual relations disable the whole component.
 """
 import hashlib
+from itertools import product as combinations_of_sources
 import json
 import re
 from pathlib import Path
@@ -49,7 +50,66 @@ def is_interaction(text):
     return False
 
 
+def _cast_profile(card):
+    """Choose one playable mode without changing the catalog or replay card."""
+    cost = card.get('cost', '')
+    layout = card.get('layout')
+    delay = 0
+    if '//' in cost and layout in ('adventure', 'prepare', 'split'):
+        faces = card.get('faces', [])
+        if len(faces) != 2 or [f.get('mana_cost') for f in faces] != [part.strip() for part in cost.split('//')]:
+            return None
+        # A prepared spell isn't freely available. For Adventure/Omen keep the
+        # permanent. On split cards prefer a fixed, cheaper independently
+        # castable half, never treating Aftermath as available from hand.
+        options = faces[:1]
+        if layout == 'split' and not re.search(r'\bAftermath\b', faces[1].get('oracle_text', ''), re.I):
+            options = faces
+    elif not cost and not card.get('land'):
+        suspend = re.search(r'^Suspend (\d+)\s*[\u2014-]\s*((?:\{[^}]+\})+)', card.get('oracle', ''), re.M | re.I)
+        if not suspend:
+            return None
+        delay = int(suspend[1])
+        options = [{'mana_cost': suspend[2], 'type_line': card.get('type', ''), 'oracle_text': card['oracle']}]
+    else:
+        return None
+
+    def mana_value(symbols):
+        return sum(max(int(part) if part.isdigit() else 0 if part in ('X', 'P') else 1
+                       for part in symbol.split('/')) for symbol in symbols)
+
+    modes = []
+    for face in options:
+        cost = face['mana_cost']
+        if not re.fullmatch(r'(?:\{[0-9WUBRGCXP/]+\})+', cost) or not face.get('type_line'):
+            continue
+        symbols = re.findall(r'\{([^}]+)\}', cost)
+        mv = mana_value(symbols)
+        colors = [color for color in COLORS if color in cost]
+        mode = {'mv': mv, 'cost': cost, 'colors': colors,
+                'creature': bool(re.search(r'\bCreature\b', face['type_line'])), 'land': False}
+        if delay:
+            mode['suspendTurns'] = delay
+        modes.append((('X' in symbols, mv), mode, face))
+    if not modes:
+        return None
+    _, mode, face = min(modes, key=lambda row: row[0])
+    profile = describe({**mode, 'type': face['type_line'], 'oracle': face.get('oracle_text', ''),
+                        'power': face.get('power', card.get('power')),
+                        'toughness': face.get('toughness', card.get('toughness'))})
+    profile['castMode'] = mode
+    profile['provenance']['limitations'] = (
+        'Sospensione: costo iniziale e ritardo separati. La risoluzione non è garantita.' if delay else
+        'Una sola metà con costo fisso preferita a quella con X, poi costo minore. Escluso aftermath.' if layout == 'split' else
+        'Solo la faccia principale. La magia aggiuntiva non contribuisce ai ruoli o ai costi.')
+    return profile
+
+
 def describe(card):
+    if not card.get('cost') or '//' in card['cost']:
+        mode_profile = _cast_profile(card)
+        if mode_profile is not None:
+            return mode_profile
     text = re.sub(r'\([^)]*\)', '', card.get('oracle', ''))
     symbols = re.findall(r'\{([^}]+)\}', card.get('cost', ''))
     roles = ['land' if card.get('land') else 'creature' if card.get('creature') else 'spell']
@@ -79,8 +139,12 @@ def describe(card):
             abilities.append({'colors': produced, 'activation': cost.strip(),
                               'restricted': bool(re.search(r'only|spend this mana|choose a color|pay|sacrifice|remove|tap .*untapped', cost + effect, re.I))})
     subtypes = [t for t in TYPES if re.search(r'\b' + t + r'\b', card.get('type', ''))]
-    if card.get('land') and subtypes and not abilities:
-        abilities.append({'colors': [COLORS[TYPES.index(t)] for t in subtypes], 'activation': '{T}', 'restricted': False})
+    if card.get('land') and subtypes:
+        direct = {color for ability in abilities if not ability['restricted']
+                  and not re.search(r'\{[0-9WUBRGC]', ability['activation']) for color in ability['colors']}
+        intrinsic = [COLORS[TYPES.index(t)] for t in subtypes if COLORS[TYPES.index(t)] not in direct]
+        if intrinsic:
+            abilities.append({'colors': intrinsic, 'activation': '{T}', 'restricted': False})
     cycling = []
     for match in re.finditer(r'\b(basic land|Plains|Island|Swamp|Mountain|Forest)cycling\s+((?:\{[^}]+\})+)', text, re.I):
         target = match[1]
@@ -127,11 +191,21 @@ def describe(card):
     }
 
 
+def _check_derived_fields(profile):
+    if 'castMode' in profile:
+        raise ValueError('botPolicy: castMode viene calcolato dalla stampa e non può essere sovrascritto')
+
+
 def validate_config(config, ids, plans=None):
     if not isinstance(config, dict) or config.get('schemaVersion') != 1:
         raise ValueError('botPolicy: schemaVersion non supportata')
     if config.get('match', 'BO3') not in ('BO1', 'BO3', 'unknown'):
         raise ValueError('botPolicy: contesto match non supportato')
+    if 'seatStrategies' in config:
+        strategies = config['seatStrategies']
+        allowed = {'power','bomb','signals','force','synergy','aggro','control','fixing','denial'}
+        if not isinstance(strategies,list) or not strategies or any(not isinstance(s,str) or s not in allowed for s in strategies):
+            raise ValueError('botPolicy: seatStrategies non valide')
     if 'statisticsReference' in config:
         reference = config['statisticsReference']
         if (not isinstance(reference, dict) or reference.get('population') != 'MTG Arena'
@@ -142,6 +216,13 @@ def validate_config(config, ids, plans=None):
             raise ValueError('botPolicy: riferimento statistico non valido')
     if not isinstance(config.get('cards', {}), dict) or not set(config.get('cards', {})) <= set(ids):
         raise ValueError('botPolicy: carta sconosciuta')
+    if 'synergyStudy' in config:
+        from draft_synergies import validate_study
+        validate_study(config['synergyStudy'])
+        if config.get('relations') or config.get('planCoverage') or any(
+                isinstance(row, dict) and ('reference' in row or 'synergy' in row)
+                for row in config.get('cards', {}).values()):
+            raise ValueError('botPolicy: studio e profili relazionali manuali incompatibili')
     relations = config.get('relations', [])
     if not isinstance(relations, list) or any(not isinstance(r, dict) for r in relations) or len({r.get('id') for r in relations}) != len(relations):
         raise ValueError('botPolicy: relazioni duplicate o non valide')
@@ -167,6 +248,7 @@ def validate_config(config, ids, plans=None):
     for profile in config.get('cards', {}).values():
         if not isinstance(profile, dict) or not isinstance(profile.get('provenance'), dict):
             raise ValueError('botPolicy: provenienza profilo mancante')
+        _check_derived_fields(profile)
         if profile.get('status') not in ('supported', 'unsupported', 'not_applicable'):
             raise ValueError('botPolicy: stato profilo non valido')
         if 'roles' in profile and (not isinstance(profile['roles'], list) or any(not isinstance(x, str) for x in profile['roles'])):
@@ -235,6 +317,7 @@ def payload(cards, active, event, config, table_ready, plans=None, statistics=No
             continue
         profile = describe(card)
         override = config.get('cards', {}).get(card['id'], {})
+        _check_derived_fields(override)
         for key, value in override.items():
             if key in ('mana', 'curve', 'synergy', 'reference'):
                 profile[key] = {**profile[key], **value}
@@ -248,6 +331,14 @@ def payload(cards, active, event, config, table_ready, plans=None, statistics=No
         and isinstance(profiles[c['id']].get('mana'), dict)) for c in active_cards)
     relations = config.get('relations', [])
     plan_coverage = config.get('planCoverage', {})
+    study = config.get('synergyStudy')
+    if study:
+        from draft_synergies import compile_study
+        compiled = compile_study(study, active_cards, plans, event['minDeckSize'], profiles)
+        if compiled:
+            relations, plan_coverage, overrides = compiled
+            for key, values in overrides.items():
+                profiles[key].update(values)
     covered = bool(relations) and bool(plans) and all(plan_coverage.get(plan, {}).get('status') in ('supported', 'not_applicable') for plan in plans) and all(
         p.get('synergy', {}).get('status') in ('supported', 'not_applicable')
         and p.get('reference', {}).get('status') == 'supported' for p in profiles.values())
@@ -264,13 +355,22 @@ def payload(cards, active, event, config, table_ready, plans=None, statistics=No
     if not minimum:
         missing.append('Voti o profili minimi incompleti sulle stampe attive.')
     gaps = [] if covered else ['Sinergie contestuali disattivate per tutto l’evento: relazioni o contesti di riferimento incompleti.']
+    if covered and study:
+        gaps.append('Sinergie attive per le interazioni studiate. Densità di riferimento stimata, copertura non esaustiva.')
     if not empirical['available']:
         gaps.append('Dati GIH pubblici idonei assenti: qualità basata sulle recensioni.')
     gaps.append('Costi ridotti, ruoli e fonti condizionate usano approssimazioni dichiarate, non un simulatore di partita.')
     root = Path(__file__).resolve().parent
-    algorithm_revision = hashlib.sha256(b'\0'.join((root / name).read_bytes() for name in ('draft-policy.js', 'draft-engine.js', 'collation.js'))).hexdigest()
+    code = b'\0'.join((root / name).read_bytes() for name in ('draft-policy.js', 'draft-engine.js', 'collation.js'))
+    algorithm_revision = hashlib.sha256(code).hexdigest()
+    # Workers still verify the exact bytes served. Only saved sessions may
+    # cross checkouts with different line endings of these same sources.
+    parts = code.replace(b'\r\n', b'\n').split(b'\0')
+    endings = [(part, part.replace(b'\n', b'\r\n')) for part in parts]
+    equivalent = {hashlib.sha256(b'\0'.join(files)).hexdigest() for files in combinations_of_sources(*endings)}
     worker_revision = hashlib.sha256((root / 'draft-worker.js').read_bytes()).hexdigest()
     return {'schemaVersion': 1, 'inferenceVersion': VERSION, 'revision': revision, 'algorithmRevision': algorithm_revision, 'workerRevision': worker_revision,
+            'compatibleAlgorithms': sorted(equivalent - {algorithm_revision}),
             'available': bool(table_ready and minimum), 'status': 'experimental',
             'missing': missing, 'gaps': gaps, 'empirical': empirical, 'coverage': {
                 'active': len(active_cards), 'minimum': sum(bool(p.get('roles')) and p['status'] == 'supported' for p in profiles.values()),
@@ -278,4 +378,4 @@ def payload(cards, active, event, config, table_ready, plans=None, statistics=No
             'match': config.get('match', 'BO3'), 'minDeckSize': event['minDeckSize'],
             'extraBasicLands': event.get('extraBasicLands', False), 'maxCopies': event.get('maxCopies'),
             'allowedBasics': list(COLORS) if event.get('extraBasicLands') else [],
-            'defaultEngineVersion': 3, 'exposedAdaptive': False}
+            'defaultEngineVersion': 4 if table_ready and minimum and event.get('kind', 'draft') == 'draft' and event.get('picksPerTurn', 1) in (1, 2) else 3, 'exposedAdaptive': False}

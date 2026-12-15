@@ -1,6 +1,19 @@
 {
+  "$schema": "../../schemas/ui.schema.json",
   "storageNote": "Pool separati per espansione. Esporta i salvataggi per conservarli.",
   "setLabels": {
     "HOB": "Magic: The Gathering | Lo Hobbit"
+  },
+  "analysisPresets": {
+    "amass": {
+      "keyword": "Amass"
+    },
+    "recruit": {
+      "keyword": "Recruit"
+    }
+  },
+  "analysisPresetLabels": {
+    "amass": "Esplora Amass",
+    "recruit": "Esplora Recruit"
   }
 }

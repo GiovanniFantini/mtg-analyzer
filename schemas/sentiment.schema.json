@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mtg-analyzer:sentiment:1",
+  "title": "MTG Analyzer sentiment v1",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "cards": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object"
+      }
+    }
+  }
+}

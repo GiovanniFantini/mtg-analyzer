@@ -45,7 +45,7 @@ def icon_links(prefix):
     return f'<link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg">'
 
 
-def shell(content, key, root=False, expansion=None, expansions=None):
+def shell(content, key, root=False, expansion=None, expansions=None, *, atlas_routes=False):
     if root and expansions is not None:
         import html
         e=html.escape
@@ -58,6 +58,7 @@ def shell(content, key, root=False, expansion=None, expansions=None):
             groups.append('<a href="'+base+e(pages['set']['url'],quote=True)+'">'+e(item['name'])+phase_suffix(item.get('status'))+'</a>')
         if expansions:groups.append('</div>')
         aside='<aside class="site-sidebar" id="site-sidebar" aria-label="Navigazione principale"><a class="site-home" href="index.html" aria-current="page">⌂ Home</a><a class="site-tournament" href="tournament.html">Gestisci un torneo Draft</a>'+''.join(groups)+'<p class="site-storage-note">Pool e carte osservate si salvano in questo browser.</p></aside>'
+        aside = aside.replace('<a class="site-tournament"', '<a class="site-tournament" href="prices.html">Prezzi per espansione</a><a class="site-tournament"', 1)
         return re.sub(r'<aside class="site-sidebar".*?</aside>',lambda _:aside,output,count=1,flags=re.S)
     if expansion is not None:
         return configured_shell(content, key, expansion)
@@ -101,8 +102,9 @@ def shell(content, key, root=False, expansion=None, expansions=None):
         toolbar = f'<div class="toolbar"><div class="tools site-catalog-search">{search}{order}<button type="button" id="show-results" class="action" hidden>Vai ai risultati</button></div>{"".join(basic)}<details class="site-catalog-filters"><summary>Filtri del catalogo</summary><p class="site-filter-help">Colore, rarità, tipo e mana descrivono la carta. Stelle Sealed, ranking Draft e win rate valgono nel rispettivo contesto: non misurano la legalità Constructed.</p>{filters}</details><div class="statusrow">{status}'
         content = content[:start] + toolbar + content[end:]
         content = content.replace('<title>Reality Fracture · Atlante Sealed completo</title>', '<title>Reality Fracture · Catalogo e pool Sealed</title>')
-        redirects = ','.join(f"'{id_}':'{PAGES[id_][1]}'" for id_ in ['draft','analysis','simulator','combos','discovery'])
-        content = content.replace('function openWorkspace(hash){', f"function openWorkspace(hash){{if(hash==='#site-content'){{if(workspaceSections.some(x=>x.hidden))return;hash='#gallery'}}const pages={{{redirects}}};const destination=pages[(hash||'').slice(1)];if(destination){{location.replace(destination);return}}")
+        aliases = ['draft','analysis','simulator','combos','discovery']
+        redirects = ','.join(f"'{k}':EXPANSION_CONFIG.routes['{k}']" if atlas_routes else f"'{k}':'{PAGES[k][1]}'" for k in aliases)
+        content = content.replace('function openWorkspace(hash){', f"function openWorkspace(hash){{if(hash==='#site-content'){{if(workspaceSections.some(x=>x.hidden))return;hash='#gallery'}}const pages={{{redirects}}};const alias=(hash||'').slice(1);const destination=Object.hasOwn(pages,alias)&&pages[alias];if(destination){{location.replace(destination);return}}")
         content = re.sub(r'<section id="(?:draft|analysis|simulator|combos|discovery)" class="workspace-embed">.*?</section>', '', content, flags=re.S)
         content = content.replace("$('combos').querySelector('iframe').src='Reality-Fracture-Combo.html?card='+encodeURIComponent(b.dataset.combo)+'#catalogo';location.hash='combos';openWorkspace('#combos')", "location.href='Reality-Fracture-Combo.html?card='+encodeURIComponent(b.dataset.combo)+'#catalogo'")
         content = content.replace("$('combos').querySelector('iframe').src=a.getAttribute('href');$('zoom').close();location.hash='combos';openWorkspace('#combos')", "location.href=a.getAttribute('href')")
@@ -149,7 +151,7 @@ def configured_shell(content, key, expansion):
     pages = presentation['pages']
     adapt_atlas = presentation['style'] == 'atlas' and not expansion.get('minimal')
     if adapt_atlas:
-        content = shell(content,key if key in PAGES else 'set')
+        content = shell(content,key if key in PAGES else 'set',atlas_routes=True)
         def page_identity(match):
             attrs=re.sub(r'\sdata-page="[^"]*"','',match[1])
             if key not in PAGES:attrs=attrs.replace('site-page-set','site-page-'+key)
@@ -185,6 +187,7 @@ def configured_shell(content, key, expansion):
 <div class="site-bar"><a class="site-brand" href="../../index.html"><span class="site-mark" aria-hidden="true">M<span>✦</span></span><span>MTG <b>Analyzer</b></span></a><span class="site-bar-note">Il tuo tavolo di Magic</span><button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-sidebar">☰ Menu</button></div>
 <div class="site-backdrop" hidden></div><aside class="site-sidebar" id="site-sidebar" aria-label="Navigazione principale"><a class="site-home" href="../../index.html">⌂ Home</a><a class="site-tournament" href="../../tournament.html">Gestisci un torneo Draft</a><div class="site-set-label"><span>ESPANSIONE</span><strong>{e(expansion['name'])}<small>{e(expansion['code'])}{phase_suffix(expansion.get('status'))}</small></strong></div>{switcher}<nav>{''.join(groups)}</nav><p class="site-storage-note">{e(storage_note)}</p></aside>
 <div class="site-body"><nav class="site-breadcrumb" aria-label="Percorso"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="{e(overview_url,quote=True)}">{e(expansion['name'])}</a><span aria-hidden="true">/</span><span id="site-page-label">{e(pages[key]['label'])}</span></nav>'''
+    nav = nav.replace('<a class="site-tournament"', f'<a class="site-tournament" href="../../prices.html?set={e(expansion["code"])}">Prezzi per espansione</a><a class="site-tournament"', 1)
     if adapt_atlas:
         content=re.sub(r'<a class="site-skip".*?(?=<main)',lambda _:nav,content,count=1,flags=re.S)
     else:

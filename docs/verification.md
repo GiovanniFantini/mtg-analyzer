@@ -13,6 +13,8 @@ La build rigenera `index.html`, prepara `dist/`, carica e valida le espansioni e
 
 ## Scegliere i controlli
 
+Per verificare tutti i manifest e i documenti associati, eseguire `python verify-json-contracts.py` con `jsonschema` e `referencing` disponibili nell'ambiente di verifica. Il controllo usa il registro locale degli schemi e comprende anche i due profili condivisi. Il nome logico del dataset identifica lo schema anche per liste come `combos.json` e mappe come `archetypes.json`, dove inserire `$schema` altererebbe la struttura. La build offline conserva il solo requisito della libreria standard.
+
 Applicare tutte le righe pertinenti alla modifica, senza ripetere controlli già passati in assenza di nuove ragioni. Una modifica soltanto documentale richiede collegamenti, riferimenti e diff; non richiede l'intera suite del sito.
 
 | Area modificata | Controlli richiesti |

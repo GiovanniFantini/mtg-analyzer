@@ -61,6 +61,8 @@ class Links(HTMLParser):
 
 def validate_site():
     errors=[]
+    root = DIST.resolve()
+    checked = {}
     for page in DIST.rglob('*.html'):
         content=page.read_text(encoding='utf-8')
         if re.search(r'</option\s+[^>]+>',content):errors.append(f'Malformed option closing tag: {page.name}')
@@ -71,8 +73,11 @@ def validate_site():
             url=urlsplit(ref)
             if url.scheme or url.netloc or not url.path:
                 continue
-            target=(page.parent/unquote(url.path)).resolve()
-            if not target.is_relative_to(DIST.resolve()) or not target.exists():
+            path = page.parent / unquote(url.path)
+            if path not in checked:
+                target = path.resolve()
+                checked[path] = target.is_relative_to(root) and target.exists()
+            if not checked[path]:
                 errors.append(f'{page.relative_to(DIST)}: missing {ref}')
     if errors:
         raise ValueError('\n'.join(errors))
@@ -93,6 +98,15 @@ def build():
         shutil.rmtree(DIST)
     DIST.mkdir()
     (DIST/'index.html').write_text(home,encoding='utf-8')
+    from market_prices import publish
+    publish(loaded, DIST)
+    prices = shell((ROOT/'prices-template.html').read_text(encoding='utf-8'), 'home', root=True, expansions=expansions)
+    prices = prices.replace('class="site-home" href="index.html" aria-current="page"', 'class="site-home" href="index.html"')
+    prices = prices.replace('href="prices.html">Prezzi per espansione', 'href="prices.html" aria-current="page">Prezzi per espansione')
+    prices = prices.replace('id="site-page-label">Home', 'id="site-page-label">Prezzi per espansione')
+    (DIST/'prices.html').write_text(prices, encoding='utf-8')
+    for asset in ('market.css', 'market.js'):
+        shutil.copy2(ROOT/asset, DIST/asset)
     tournament=shell((ROOT/'tournament-template.html').read_text(encoding='utf-8'),'home',root=True,expansions=expansions)
     tournament=tournament.replace('class="site-home" href="index.html" aria-current="page"','class="site-home" href="index.html"')
     tournament=tournament.replace('class="site-tournament" href="tournament.html"','class="site-tournament" href="tournament.html" aria-current="page"')
@@ -103,7 +117,7 @@ def build():
         shutil.copy2(ROOT/name,DIST/name)
     shutil.copytree(ROOT/'schemas',DIST/'schemas')
     for expansion in loaded:
-        build_expansion(expansion,DIST/'sets'/expansion.manifest['id'])
+        build_expansion(expansion,DIST/'sets'/expansion.manifest['id'],registry=loaded)
     validate_site()
     print(f'Site built: {len(expansions)} expansion(s), {len(list(DIST.rglob("*.html")))} HTML pages. Local links verified.')
 

@@ -1,6 +1,20 @@
 {
+  "$schema": "../../schemas/ui.schema.json",
   "storageNote": "Pool separati per espansione. Esporta i salvataggi per conservarli.",
   "setLabels": {
-    "DSK": "Duskmourn: La Casa degli Orrori"
+    "DSK": "Duskmourn: La Casa degli Orrori",
+    "SPG": "Special Guests"
+  },
+  "analysisPresets": {
+    "manifest-dread": {
+      "keyword": "Manifest dread"
+    },
+    "eerie": {
+      "keyword": "Eerie"
+    }
+  },
+  "analysisPresetLabels": {
+    "manifest-dread": "Esplora Manifest dread",
+    "eerie": "Esplora Eerie"
   }
 }

@@ -1,4 +1,5 @@
 {
+  "$schema": "../../schemas/limited.schema.json",
   "schemaVersion": 1,
   "events": {
     "draft": {
@@ -41,8 +42,174 @@
             "url": "https://www.17lands.com/public_datasets",
             "note": "Riferimento empirico per identità canonica; non trasferisce collazione o WR complessiva al prodotto fisico. Un dato assente conserva il ripiego editoriale dichiarato."
           }
+        },
+        "synergyStudy": {
+          "version": 1,
+          "catalogHash": "5ad9ab397d2d419c371d34ec4ac39bb9d482d7b2075a5e99f5ad1cb423ce8439",
+          "source": "https://magic.wizards.com/en/news/feature/foundations-mechanics",
+          "date": "2026-12-14",
+          "axes": [
+            {
+              "id": "vita",
+              "effect": "Guadagnare vite attiva il beneficio. Legame vitale richiede danno.",
+              "enablers": [
+                "Apothecary Stomper",
+                "Authority of the Consuls",
+                "Bloodthirsty Conqueror",
+                "Dazzling Angel",
+                "Dwynen, Gilt-Leaf Daen",
+                "Elenda, Saint of Dusk",
+                "Felidar Savior",
+                "Guarded Heir",
+                "Healer's Hawk",
+                "Joust Through",
+                "Lathril, Blade of the Elves",
+                "Sanguine Syphoner",
+                "Scavenging Ooze",
+                "Sire of Seven Deaths",
+                "Soul-Shackled Zombie",
+                "Sun-Blessed Healer",
+                "Tatyova, Benthic Druid",
+                "Vampire Nighthawk",
+                "Vengeful Bloodwitch",
+                "Wardens of the Cycle"
+              ],
+              "payoffs": [
+                "Ajani's Pridemate",
+                "Exemplar of Light",
+                "Fiendish Panda",
+                "Vanguard Seraph"
+              ]
+            },
+            {
+              "id": "volanti",
+              "effect": "Una creatura con volare riceve il potenziamento.",
+              "enablers": [
+                "Angel of Finality",
+                "Arbiter of Woe",
+                "Balmor, Battlemage Captain",
+                "Billowing Shriekmass",
+                "Bloodthirsty Conqueror",
+                "Clinquant Skymage",
+                "Curator of Destinies",
+                "Dazzling Angel",
+                "Drakuseth, Maw of Flames",
+                "Dreadwing Scavenger",
+                "Empyrean Eagle",
+                "Exemplar of Light",
+                "Firespitter Whelp",
+                "Flamewake Phoenix",
+                "Giada, Font of Hope",
+                "Healer's Hawk",
+                "Herald of Eternal Dawn",
+                "High Fae Trickster",
+                "High-Society Hunter",
+                "Icewind Elemental",
+                "Kykar, Zephyr Awakener",
+                "Mischievous Mystic",
+                "Mocking Sprite",
+                "Niv-Mizzet, Visionary",
+                "Rune-Scarred Demon",
+                "Serra Angel",
+                "Shivan Dragon",
+                "Skyship Buccaneer",
+                "Spectral Sailor",
+                "Sphinx of Forgotten Lore",
+                "Strix Lookout",
+                "Twinflame Tyrant",
+                "Vampire Nighthawk",
+                "Vampire Soulcaller",
+                "Vanguard Seraph",
+                "Youthful Valkyrie"
+              ],
+              "payoffs": [
+                "Empyrean Eagle"
+              ]
+            },
+            {
+              "id": "magie",
+              "effect": "Il lancio di un istantaneo o una stregoneria alimenta la ricompensa.",
+              "enablers": [
+                "Abrade",
+                "Aetherize",
+                "An Offer You Can't Refuse",
+                "Arcane Epiphany",
+                "Bake into a Pie",
+                "Bite Down",
+                "Blasphemous Edict",
+                "Boltwave",
+                "Brass's Bounty",
+                "Broken Wings",
+                "Bulk Up",
+                "Burst Lightning",
+                "Bushwhack",
+                "Claws Out",
+                "Condemn",
+                "Day of Judgment",
+                "Divine Resilience",
+                "Eaten Alive",
+                "Electroduplicate",
+                "Essence Scatter",
+                "Exsanguinate",
+                "Faebloom Trick",
+                "Fake Your Own Death",
+                "Felling Blow",
+                "Fiery Annihilation",
+                "Fleeting Distraction",
+                "Fleeting Flight",
+                "Genesis Wave",
+                "Giant Growth",
+                "Goblin Negotiation",
+                "Goblin Surprise",
+                "Grim Tutor",
+                "Grow from the Ashes",
+                "Hero's Downfall",
+                "Heroic Reinforcements",
+                "Hidetsugu's Second Rite",
+                "Incinerating Blast",
+                "Inspiration from Beyond",
+                "Inspiring Call",
+                "Involuntary Employment",
+                "Joust Through",
+                "Luminous Rebuke",
+                "Lunar Insight",
+                "Macabre Waltz",
+                "Make Your Move",
+                "Overrun",
+                "Pilfer",
+                "Preposterous Proportions",
+                "Raise the Past",
+                "Refute",
+                "Revenge of the Rats",
+                "Rise of the Dark Realms",
+                "Run Away Together",
+                "Seeker's Folly",
+                "Seismic Rupture",
+                "Self-Reflection",
+                "Slagstorm",
+                "Snakeskin Veil",
+                "Stab",
+                "Stroke of Midnight",
+                "Sure Strike",
+                "Temporal Manipulation",
+                "Think Twice",
+                "Thrill of Possibility",
+                "Time Stop",
+                "Uncharted Voyage",
+                "Zombify"
+              ],
+              "payoffs": [
+                "Balmor, Battlemage Captain"
+              ]
+            }
+          ]
         }
-      }
+      },
+      "poolKeywords": [
+        "Flying",
+        "Flash",
+        "Flashback"
+      ]
     },
     "sealed": {
       "id": "fdn-play-sealed",
@@ -63,6 +230,11 @@
       },
       "sources": [
         "https://magic.wizards.com/en/formats/sealed-deck"
+      ],
+      "poolKeywords": [
+        "Flying",
+        "Flash",
+        "Flashback"
       ]
     }
   }

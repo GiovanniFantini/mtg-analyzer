@@ -41,7 +41,15 @@ def render_tokens(content, expansion):
         if kind == 'ratingsDate':return html.escape(expansion.data['ratings'].get('date') or 'data non specificata')
         if kind == 'poolImportExample':return html.escape(expansion.data['ui'].get('poolImportExample','2 Nome carta\n1 Altra carta'),quote=True)
         if kind == 'sentimentLabel':return html.escape(expansion.data['ui'].get('sentimentLabels',{}).get(key,{'regional':'Ricontrollo internazionale','updated':'Ricontrollo esteso'}[key]))
-        if kind == 'presetLabel':return html.escape(expansion.data['ui'].get('analysisPresetLabels',{}).get(key,'Esplora il tema'))
+        if kind == 'analysisButtons':
+            ui = expansion.data['ui']
+            buttons = []
+            for name, filters in ui['analysisPresets'].items():
+                group = 'roles' if 'role' in filters else 'mechanics' if 'keyword' in filters else 'curve'
+                if group == key:
+                    label = ui['analysisPresetLabels'].get(name, filters.get('keyword', name))
+                    buttons.append(f'<button type="button" data-preset="{html.escape(name, quote=True)}" hidden>{html.escape(label)}</button>')
+            return ' '.join(buttons)
         if kind == 'analysisSetOptions':
             codes=[m['code']]+sorted({c['set'] for c in expansion.cards}-{m['code']})
             labels=expansion.data['ui'].get('setLabels',{})
@@ -65,10 +73,17 @@ def render_tokens(content, expansion):
             item=expansion.data['sources'].get('downloads',{}).get(key)
             if not item:return ''
             return '<a href="'+html.escape(item['url'],quote=True)+'" download>'+html.escape(item['label'])+'</a>'
-        if kind == 'reportNav':
-            if not expansion.availability['draftStatistics']['available']:return ''
+        if kind == 'availabilityTable':
+            return availability_table(expansion)
+        if kind in ('reportNav','reportBody','reportLink','reportHeader','reportHidden'):
+            sections=expansion.report_sections() if expansion.availability['draftStatistics']['available'] else []
+            if kind=='reportHidden':return '' if sections else 'hidden '
+            if not sections:return ''
+            if kind=='reportLink':return '<a href="#draft-report">Report e fonti</a>'
+            if kind=='reportHeader':return '<p class="small">Snapshot del {{draftDate}}. Risultati osservati e valutazioni editoriali restano distinti.</p>'
+            if kind=='reportBody':return ''.join(body for _,body in sections)
             labels=expansion.data['ui'].get('reportLabels',{})
-            return ''.join('<a href="#report-'+str(i)+'">'+html.escape(labels.get(str(i),'Sezione '+str(i+1)))+'</a>' for i in range(8) if 'draft.report-'+str(i) in fragments)
+            return ''.join('<a href="#report-'+str(i)+'">'+html.escape(labels.get(str(i),'Sezione '+str(i+1)))+'</a>' for i,_ in sections)
         if kind == 'cardCount': return str(len(expansion.cards))
         if kind == 'printingCount': return str(expansion.data['cards'].get('print_count',len(expansion.data['printings']['cards'])))
         if kind == 'code': return html.escape(m['code'])
@@ -112,6 +127,9 @@ def render_tokens(content, expansion):
         if kind in ('fragment','optionalFragment'):
             value = fragments.get(key)
             if key=='gallery.strategy' and not expansion.availability['sealedGuide']['available']:
+                summary=expansion.data['guides'].get('sealedSummary')
+                if summary and expansion.availability['sealedGuide']['requested']:
+                    return '{{guide:sealedSummary}}'
                 return '<section id="strategy"><h2>Guida Sealed</h2><p>La guida è in preparazione. Consulta i dati da completare nella disponibilità degli strumenti.</p></section>'
             if key=='gallery.method' and not value:
                 return '<section id="method"><h2>Fonti e metodo</h2><p>Le fonti disponibili sono riportate nelle schede delle carte e nei documenti dell’espansione.</p>{{sourceGroup:gallery}}</section>'
@@ -180,18 +198,24 @@ def configured_routes(content, expansion):
     pages=expansion.manifest['presentation']['pages']
     legacy={'index.html':'set','catalogo.html':'gallery','draft.html':'draft','sealed.html':'pool',
             'simulatore.html':'simulator','sinergie.html':'combos','analisi.html':'analysis',
-            'discovery.html':'discovery','regole.html':'rules','fonti.html':'method',
-            'Reality-Fracture-Sealed.html':'gallery','Reality-Fracture-Draft.html':'draft',
-            'Reality-Fracture-Draft-Engine.html':'draft-engine','Reality-Fracture-Simulatore.html':'simulator',
-            'Reality-Fracture-Combo.html':'combos','Reality-Fracture-Analisi.html':'analysis',
-            'Reality-Fracture-Discovery.html':'discovery',
-            'Reality-Fracture-Sealed.html#pool':'pool','Reality-Fracture-Sealed.html#strategy':'strategy',
-            'Reality-Fracture-Sealed.html#method':'method'}
+            'discovery.html':'discovery','regole.html':'rules','fonti.html':'method'}
+    legacy.update(expansion.data['ui'].get('legacyRoutes',{}))
     configured={page['url'] for page in pages.values()}
     targets={url:pages[key]['url'] for url,key in legacy.items() if key in pages and (url not in configured or pages[key]['url']==url)}
     if not targets:return content
     pattern=re.compile(r'([\'\"])('+ '|'.join(re.escape(url) for url in sorted(targets,key=len,reverse=True))+r')(?=[?#\'\"])')
     return pattern.sub(lambda match:match[1]+targets[match[2]],content)
+
+
+def availability_table(expansion):
+    rows=[]
+    for value in expansion.availability.values():
+        target=expansion.manifest['presentation']['pages'].get(value['page'])
+        label=html.escape(value['label'])
+        if target:label='<a href="'+html.escape(target['url'],quote=True)+'">'+label+'</a>'
+        detail='Disponibile' if value['available'] else 'Occorre completare: '+'; '.join(value['missing'])
+        rows.append('<tr><th scope="row">'+label+'</th><td>'+html.escape(detail)+'</td></tr>')
+    return '<div class="tablewrap trk-table-wrap"><table><thead><tr><th>Strumento</th><th>Disponibilità e dati necessari</th></tr></thead><tbody>'+''.join(rows)+'</tbody></table></div>'
 
 
 def availability_notice(expansion, page):
@@ -209,7 +233,7 @@ def availability_notice(expansion, page):
     return '<details class="notice feature-availability"><summary>Disponibilità degli strumenti: '+str(len(missing))+' '+('funzione non disponibile' if len(missing)==1 else 'funzioni non disponibili')+'</summary><ul>'+rows+'</ul><p><a href="data/availability.json">Dettagli dei dati mancanti (JSON)</a></p></details>'
 
 
-def data_for_page(expansion, key):
+def data_for_page(expansion, key, registry=None):
     if key == 'draft':
         source=expansion.data['statistics'].get('draft') or {}
         cards=[]
@@ -218,7 +242,7 @@ def data_for_page(expansion, key):
                           'type':card['type'],'color':''.join(card['colors']),'oracle':card['oracle'],
                           'faces':card.get('faces',[]),'power':card.get('power'),'toughness':card.get('toughness'),
                           'image':card['image'],'url':card['url'],'set':card['set'],'number':card['number'],
-                          'basic':card['basic'],'gih':None,'n':0,'alsa':None,'rarity':card['rarity']})
+                          'basic':card['basic'],'keywords':card['keywords'],'gih':None,'n':0,'alsa':None,'rarity':card['rarity']})
         identities=[{'id':card['id'],'name':card['name']} for card in cards]
         distinct={}
         for card in cards:distinct.setdefault(card['name'],card)
@@ -236,7 +260,7 @@ def data_for_page(expansion, key):
         if not result['statisticsAvailable']:result['date']=''
         result['drill']={'guides':expansion.data['archetypes'],'contexts':{},'fields':[],'colors':{},'retrieved':'',**(source.get('drill') or {})}
         assistant_fields=('id','full','colors','cost','mv','type','rarity','basic','land','image','oracle',
-                          'community','score','role','why','condition','build')
+                          'community','score','role','why','condition','build','keywords')
         assistant_cards=[{**{key:c.get(key) for key in assistant_fields},'name':c.get('full',c['name']),
                           'shortName':c['name'],'faces':[{'name':f.get('name',''),'mana_cost':f.get('mana_cost',''),
                           'type_line':f.get('type_line','')} for f in c.get('faces',[])]} for c in expansion.cards]
@@ -266,7 +290,9 @@ def data_for_page(expansion, key):
             profile['summary']=event_summary(expansion,key)
             profile['intro']='Una sedia per te, '+str(words.get(profile['seats']-1,profile['seats']-1))+' avversari con un piano. Scegli come draftano e impara a leggere quello che ti lasciano.'
         data['unavailableFormats']=[{'name':expansion.data['limited']['events'][key]['name'],'missing':value['missing']} for key,value in states.items() if not value['available']]
-        data['unavailableFormats'] += [{'name':other.manifest['name'],'missing':other.availability['draftTable']['missing']} for other in load_expansions() if other.manifest['id']!=expansion.manifest['id'] and not other.availability['draftTable']['available']]
+        if registry is None:
+            registry = load_expansions()
+        data['unavailableFormats'] += [{'name':other.manifest['name'],'missing':other.availability['draftTable']['missing']} for other in registry if other.manifest['id']!=expansion.manifest['id'] and not other.availability['draftTable']['available']]
         return data
     data = catalog_data(expansion, include_prospects=key=='gallery')
     if key == 'simulator' and expansion.availability['sealedSimulator']['available']:
@@ -274,7 +300,7 @@ def data_for_page(expansion, key):
     return data
 
 
-def render_page(expansion, key, page):
+def render_page(expansion, key, page, registry=None):
     content = confined(ROOT,page['template']).read_text(encoding='utf-8')
     content = render_tokens(content,expansion)
     if key in ('simulator','draft-engine'):
@@ -283,7 +309,7 @@ def render_page(expansion, key, page):
         if model_notice:content=content.replace('<main>','<main><p class="notice" data-collation-model>'+html.escape(model_notice)+'</p>',1)
     if not expansion.availability['sentiment']['available']:
         content=re.sub(r'(<section\b[^>]*\bid="sentiment")',r'\1 hidden',content,count=1)
-    data = {} if '/preview/' in page['template'] else data_for_page(expansion,key)
+    data = {} if '/preview/' in page['template'] else data_for_page(expansion,key,registry)
     if page.get('editorialPrefix'):
         prefix=page['editorialPrefix']
         fragments=expansion.data['guides'].get('fragments',{})
@@ -309,14 +335,7 @@ def render_page(expansion, key, page):
     notice = availability_notice(expansion,key)
     if key=='set':
         ready=sum(value['available'] for value in expansion.availability.values())
-        rows=[]
-        for value in expansion.availability.values():
-            target=expansion.manifest['presentation']['pages'].get(value['page'])
-            label=html.escape(value['label'])
-            if target:label='<a href="'+html.escape(target['url'],quote=True)+'">'+label+'</a>'
-            detail='Disponibile' if value['available'] else 'Occorre completare: '+'; '.join(value['missing'])
-            rows.append('<tr><th scope="row">'+label+'</th><td>'+html.escape(detail)+'</td></tr>')
-        notice+='<details class="notice feature-availability"><summary>Strumenti del set: '+str(ready)+' disponibili, '+str(len(expansion.availability)-ready)+' da completare</summary><div class="tablewrap"><table><thead><tr><th>Strumento</th><th>Disponibilità e dati necessari</th></tr></thead><tbody>'+''.join(rows)+'</tbody></table></div></details>'
+        notice+='<details class="notice feature-availability"><summary>Strumenti del set: '+str(ready)+' disponibili, '+str(len(expansion.availability)-ready)+' da completare</summary>'+availability_table(expansion)+'</details>'
         hero=expansion.data['guides'].get('fragments',{}).get('set.hero')
         if hero and '/atlas/' in page['template']:
             notice+='<details class="notice"><summary>Informazioni sull’espansione</summary>'+render_tokens(hero,expansion)+'</details>'
@@ -328,10 +347,29 @@ def render_page(expansion, key, page):
 
 
 def unavailable_page(expansion,key,label,feature):
-    return shell('<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+html.escape(expansion.manifest['name']+' · '+label)+'</title></head><body><main><h1>'+html.escape(label)+'</h1><p>Questo strumento richiede dati ancora incompleti per questa espansione.</p><p><a href="'+html.escape(expansion.manifest['presentation']['pages']['gallery']['url'],quote=True)+'">Consulta il catalogo delle carte</a></p>'+availability_notice(expansion,key)+'</main></body></html>',key,expansion={**expansion.manifest,'minimal':True})
+    details = []
+    kind = {'draft-engine':'draft', 'simulator':'sealed'}.get(key)
+    for event_id, event in expansion.data['limited']['events'].items():
+        if event['kind'] != kind:
+            continue
+        coverage = expansion.event_coverage(event_id)
+        product = expansion.product_for(event_id)
+        details.append('<h2>'+html.escape(event['name'])+'</h2>')
+        details.append(f"<p>{event['packsPerPlayer']} buste per giocatore, prodotto {html.escape(product['name'])}. Minimo {event['minDeckSize']} carte nel mazzo.</p>")
+        if 'bots' in coverage:
+            bots = coverage['bots']
+            details.append(f"<p>Nel catalogo ci sono {len(bots['archetypes'])} archetipi e {bots['catalogRated']} carte non base con voto su {bots['catalogNonbasic']}. La composizione delle buste determina quali voti servono ai bot.</p>")
+        route = 'workbench' if kind == 'draft' else 'pool'
+        page = expansion.manifest['presentation']['pages'].get(route)
+        if page and page.get('manualPool'):
+            from urllib.parse import quote
+            url = page['url']+'?mode='+quote(event_id,safe='')
+            details.append('<p><a href="'+html.escape(url,quote=True)+'">Inserisci il pool manualmente</a></p>')
+
+    return shell('<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+html.escape(expansion.manifest['name']+' · '+label)+'</title></head><body><main><h1>'+html.escape(label)+'</h1><p>Questo strumento richiede dati ancora incompleti per questa espansione.</p><p><a href="'+html.escape(expansion.manifest['presentation']['pages']['gallery']['url'],quote=True)+'">Consulta il catalogo delle carte</a></p>'+''.join(details)+availability_notice(expansion,key)+'</main></body></html>',key,expansion={**expansion.manifest,'minimal':True})
 
 
-def build(expansion, dest):
+def build(expansion, dest, registry=None):
     dest.mkdir(parents=True,exist_ok=True)
     pages = expansion.manifest['presentation']['pages']
     # Every expansion exposes the same feature contract, including unavailable tools.
@@ -349,7 +387,7 @@ def build(expansion, dest):
         if feature and not expansion.availability[feature]['available']:
             content = unavailable_page(expansion,key,page['label'],feature)
         else:
-            content = render_page(expansion,key,page)
+            content = render_page(expansion,key,page,registry)
         filename = page['url'].split('#')[0]
         if filename in written: raise ValueError('Due pagine scrivono lo stesso URL: '+filename)
         (dest/filename).write_text(content,encoding='utf-8');written.add(filename)

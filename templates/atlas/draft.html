@@ -47,14 +47,15 @@
 </div></div></section>
 
 <div data-draft-panel="guide">
-<nav class="draft-guide-nav" aria-label="Argomenti della guida"><a href="#pick-guide">Priorità</a>{{optionalFragment:draft.limited-link}}<a href="#draft-combos">Combo da cercare</a><a href="#pick-baits">Rare da valutare</a><a href="#pick-decisions">Situazioni di scelta</a><a href="#draft-report">Report e fonti</a></nav>
+<nav class="draft-guide-nav" aria-label="Argomenti della guida"><a href="#pick-guide">Priorità</a>{{optionalFragment:draft.limited-link}}<a href="#draft-combos">Combo da cercare</a><a href="#pick-baits">Rare da valutare</a><a href="#pick-decisions">Situazioni di scelta</a>{{reportLink}}</nav>
+{{guide:draftOverview}}
 {{guide:pickGuide}}
 {{guide:limitedImpact}}
 {{guide:limitedReview}}
 {{guide:draftCombos}}
 {{guide:pickBaits}}
 <div class="report">{{guide:pickDecisions}}</div>
-<details id="draft-report" class="draft-report-details"><summary>Approfondisci il formato: report e fonti</summary><p class="small">Snapshot del {{draftDate}}. Risultati osservati e valutazioni editoriali restano distinti.</p><nav class="report-nav" aria-label="Indice del report">{{reportNav}}</nav><div class="report">{{optionalFragment:draft.report-0}}{{optionalFragment:draft.report-1}}{{optionalFragment:draft.report-2}}{{optionalFragment:draft.report-3}}{{optionalFragment:draft.report-4}}{{optionalFragment:draft.report-5}}{{optionalFragment:draft.report-6}}{{optionalFragment:draft.report-7}}</div></details>
+<details {{reportHidden}}id="draft-report" class="draft-report-details"><summary>Approfondisci il formato: report e fonti</summary>{{reportHeader}}<nav class="report-nav" aria-label="Indice del report">{{reportNav}}</nav><div class="report">{{reportBody}}</div></details>
 </div>
 <div data-draft-panel="data">
 <nav class="draft-guide-nav" aria-label="Viste statistiche"><a href="#draft-drilldown">Confronto per archetipo</a><a href="#card-statistics">Tutte le carte</a></nav>

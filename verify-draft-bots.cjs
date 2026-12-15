@@ -81,7 +81,7 @@ for(const strategy of Object.keys(E.STRATEGIES)){
  }
 }
 // First pack from an actual reported seed, with the old human policy held fixed.
-const session=E.createSession(data,'bot-audit-134',configs);
+const session=E.createSession(data,'bot-audit-134',configs,3);
 const humanEv=E.createEvaluator(data,2),human=E.botState('signals');
 session.step(humanEv.take(human,{packetId:0,cards:session.current()},1,1,E.rng('bot-audit-134-human')).uid);
 assert.equal(ev.byId[session.bots[3].log[0].id].name,'The Theorist, Jace Beleren');

@@ -233,14 +233,14 @@
   }
   return {byId,rating,observe,context,rank,take};
  }
- function createSession(format,seed,configs,engineVersion=3,options={}){
+ function createSession(format,seed,configs,engineVersion=format.botPolicy?.defaultEngineVersion??3,options={}){
   if(![2,3,4].includes(engineVersion))throw Error('Versione del motore non supportata');
   if(typeof seed!=='string'||seed.length>200)throw Error('Seme non valido');
   const policyOptions=engineVersion===4?{match:options.match??format.botPolicy?.match??'BO3',deterministic:options.deterministic??false}:{};
   if(engineVersion===4&&(!['BO1','BO3','unknown'].includes(policyOptions.match)||typeof policyOptions.deterministic!=='boolean'))throw Error('Opzioni della politica non valide');
   if(!Number.isInteger(format.picksPerTurn)||format.picksPerTurn<1||!Number.isInteger(format.seats)||format.seats<2||format.directions.length!==format.rounds||format.directions.some(x=>x!==1&&x!==-1))throw Error('Regole del Draft non valide');
   if(!Array.isArray(configs)||configs.length!==format.seats-1)throw Error('Invalid bot count');
-  for(const c of configs)if(!c||(!STRATEGIES[c.strategy]&&!(engineVersion===4&&c.strategy==='adaptive'))||(c.strategy==='force'&&!format.archetypes[c.target]))throw Error('Invalid bot configuration');
+  for(const c of configs)if(!c||(typeof c.strategy!=='string'||!Object.hasOwn(STRATEGIES,c.strategy)&&!(engineVersion===4&&c.strategy==='adaptive'))||(c.strategy==='force'?typeof c.target!=='string'||!Object.hasOwn(format.archetypes,c.target):engineVersion===4&&c.target!=null))throw Error('Invalid bot configuration');
   const random=rng(seed),collator=createCollator(format,random),evaluator=createEvaluator(format,engineVersion);
   const bots=configs.map(c=>botState(c.strategy,c.target));
   const rounds=Array.from({length:format.rounds},(_,round)=>Array.from({length:format.seats},(_,seat)=>({packetId:round*format.seats+seat,cards:collator.pack()})));
@@ -293,7 +293,7 @@
  }
  function createReplaySession(format,record){
   if(record?.version===3){
-   if(record.engineVersion!==4||record.policyRevision!==format.botPolicy?.revision||typeof record.algorithmRevision!=='string'||record.algorithmRevision!==format.botPolicy?.algorithmRevision||record.randomSchema!=='seat-pick-v1'||record.revision!==format.revision||record.format!==format.id||typeof record.seed!=='string'||record.seed.length>200||!record.options||!['BO1','BO3','unknown'].includes(record.options.match)||typeof record.options.deterministic!=='boolean'||!Array.isArray(record.picks)||record.picks.length>format.rounds*format.packSize||record.picks.some(x=>!Number.isInteger(x)))throw Error('Salvataggio v4 incompatibile con i dati funzionali');
+   if(record.engineVersion!==4||record.policyRevision!==format.botPolicy?.revision||typeof record.algorithmRevision!=='string'||(record.algorithmRevision!==format.botPolicy?.algorithmRevision&&!format.botPolicy?.compatibleAlgorithms?.includes(record.algorithmRevision))||record.randomSchema!=='seat-pick-v1'||record.revision!==format.revision||record.format!==format.id||typeof record.seed!=='string'||record.seed.length>200||!record.options||!['BO1','BO3','unknown'].includes(record.options.match)||typeof record.options.deterministic!=='boolean'||!Array.isArray(record.picks)||record.picks.length>format.rounds*format.packSize||record.picks.some(x=>!Number.isInteger(x)))throw Error('Salvataggio v4 incompatibile con i dati funzionali');
    return createSession(format,record.seed,record.configs,4,record.options);
   }
   if(!record||(record.version===1?!format.legacyReplay:record.version!==2||![2,3].includes(record.engineVersion)||(record.revision!==format.revision&&!(format.compatibleRevisions||[]).includes(record.revision)))||record.format!==format.id||typeof record.seed!=='string'||record.seed.length>200||!Array.isArray(record.picks)||record.picks.length>format.rounds*format.packSize||record.picks.some(x=>!Number.isInteger(x)))throw Error('Salvataggio non valido o riferito a un profilo differente');

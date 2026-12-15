@@ -1,0 +1,330 @@
+{
+  "training": {
+    "testHash": "9d5516698d877e0711783c223f18700cf36ba215351eeaf736c351e1db7d19b8",
+    "codeHash": "edbfc9cd16005af53210669297938b203a68c6602ce52757fc14ddc3b5f261b0",
+    "format": "b8507e3f2b0065d879d9c570c3f321bd5c8ad90f64097d8b72967de38cf88bab",
+    "policy": "4f88f3fad15cafbde63808bac449969a667d1b67901f44f888c3c92f4dc6088a",
+    "cases": [
+      {
+        "seed": "policy-train-0",
+        "scenario": "mixed",
+        "version": 3,
+        "before": "4d4c6b4a96ebf8beff254c4b7d2d7402d346c80770bc64560bd5c858f7daebae",
+        "after": "4d4c6b4a96ebf8beff254c4b7d2d7402d346c80770bc64560bd5c858f7daebae",
+        "collation": "103c3b497562796355fe4f6564cd52b7a565e467e52e0e10cdab6338a2269371"
+      },
+      {
+        "seed": "policy-train-0",
+        "scenario": "mixed",
+        "version": 4,
+        "before": "222e64c10b8e12aee91dafd5189764d2e6fb4f3d7e559dabfc3fd6a56ef4621f",
+        "after": "77e351847ab119af00a707224228d99fcd4c797c5841073e44d8366009870ac0",
+        "collation": "103c3b497562796355fe4f6564cd52b7a565e467e52e0e10cdab6338a2269371",
+        "firstPickSeatBeforeAfter": [
+          2,
+          1,
+          "fra-94",
+          "fra-205"
+        ]
+      },
+      {
+        "seed": "policy-train-1",
+        "scenario": "mixed",
+        "version": 3,
+        "before": "234c0734fc8d12790b952458f6dbaf27085b8344862d21115d4ce79228e84b70",
+        "after": "234c0734fc8d12790b952458f6dbaf27085b8344862d21115d4ce79228e84b70",
+        "collation": "e4c52b1a3abe2ee89741cefabd52bf2d248ce69d738ccd125f72ef82ec35f5a6"
+      },
+      {
+        "seed": "policy-train-1",
+        "scenario": "mixed",
+        "version": 4,
+        "before": "e13234f54642766cb80a72be74521a073bd5e4e723f325398d5bb6d070b8fdde",
+        "after": "15203b60d073baa8e385c9f4ba7cab682b7e4cd6667e257bd6e6fcdb7beaa356",
+        "collation": "e4c52b1a3abe2ee89741cefabd52bf2d248ce69d738ccd125f72ef82ec35f5a6",
+        "firstPickSeatBeforeAfter": [
+          3,
+          1,
+          "fra-144",
+          "fra-96"
+        ]
+      }
+    ],
+    "before": {
+      "3": {
+        "decks": 14,
+        "slots40": 14,
+        "total": {
+          "early": 136,
+          "interaction": 78,
+          "spells": 322,
+          "manaErrors": 0
+        }
+      },
+      "4": {
+        "decks": 14,
+        "slots40": 14,
+        "total": {
+          "early": 146,
+          "interaction": 74,
+          "spells": 322,
+          "manaErrors": 0
+        }
+      }
+    },
+    "after": {
+      "3": {
+        "decks": 14,
+        "slots40": 14,
+        "total": {
+          "early": 136,
+          "interaction": 79,
+          "spells": 322,
+          "manaErrors": 0
+        }
+      },
+      "4": {
+        "decks": 14,
+        "slots40": 14,
+        "total": {
+          "early": 132,
+          "interaction": 81,
+          "spells": 322,
+          "manaErrors": 0
+        }
+      }
+    }
+  },
+  "reserved": {
+    "testHash": "9d5516698d877e0711783c223f18700cf36ba215351eeaf736c351e1db7d19b8",
+    "codeHash": "edbfc9cd16005af53210669297938b203a68c6602ce52757fc14ddc3b5f261b0",
+    "format": "b8507e3f2b0065d879d9c570c3f321bd5c8ad90f64097d8b72967de38cf88bab",
+    "policy": "4f88f3fad15cafbde63808bac449969a667d1b67901f44f888c3c92f4dc6088a",
+    "cases": [
+      {
+        "seed": "policy-reserved-17",
+        "scenario": "mixed",
+        "version": 3,
+        "before": "ad699b75e15503803ad666e4af1a20576803241c8f5175091e875a67230c0245",
+        "after": "ad699b75e15503803ad666e4af1a20576803241c8f5175091e875a67230c0245",
+        "collation": "f249cdc81487a4e109b0b759f94c8fd48865137a497fd39a0fc039a31877bdf9"
+      },
+      {
+        "seed": "policy-reserved-17",
+        "scenario": "mixed",
+        "version": 4,
+        "before": "a80cb11bc6b4fd35f45876352ac57f7893703a1fe13596af61a1777bed71070c",
+        "after": "ad78df724bf3445327ac200f640e385fd0570268f739fe1d1093e95b43f5bcd7",
+        "collation": "f249cdc81487a4e109b0b759f94c8fd48865137a497fd39a0fc039a31877bdf9",
+        "firstPickSeatBeforeAfter": [
+          8,
+          1,
+          "fra-226",
+          "fra-91"
+        ]
+      },
+      {
+        "seed": "policy-reserved-29",
+        "scenario": "mixed",
+        "version": 3,
+        "before": "6ae120fceb9f7ae3ea0d8c01ab96c7eed16a642d8e4adaf5b70a2d1feb687ede",
+        "after": "6ae120fceb9f7ae3ea0d8c01ab96c7eed16a642d8e4adaf5b70a2d1feb687ede",
+        "collation": "570ece4798232f9c5e9e34eb176c9d892274c16b650099e843b05470de090046"
+      },
+      {
+        "seed": "policy-reserved-29",
+        "scenario": "mixed",
+        "version": 4,
+        "before": "ff5adaf60a3193c268f200d21f55b4da38b7e52684254eb79c1261a49dbe97a3",
+        "after": "2c163d327ad5e22e90612be4fcb3328abb3142fc4d6d87007aa96ef63572512a",
+        "collation": "570ece4798232f9c5e9e34eb176c9d892274c16b650099e843b05470de090046",
+        "firstPickSeatBeforeAfter": [
+          3,
+          3,
+          "fra-171",
+          "fra-120"
+        ]
+      },
+      {
+        "seed": "policy-reserved-43",
+        "scenario": "mixed",
+        "version": 3,
+        "before": "e67ab15cb23dd47ce1ff7514f0fee38e81a436d56697c90cf523d7fb817a41f3",
+        "after": "e67ab15cb23dd47ce1ff7514f0fee38e81a436d56697c90cf523d7fb817a41f3",
+        "collation": "e964433ad516451a56b5eab923c687e3a795b9b94960cf9f744475e55ffc10a3"
+      },
+      {
+        "seed": "policy-reserved-43",
+        "scenario": "mixed",
+        "version": 4,
+        "before": "586ed924b831df13b7da9c32ae3a28164583330cb10d42a616bb78249e8ace82",
+        "after": "a26286024c10889fe2d0817bbdc44e0ca290835eafe6d6f7c3dd8275a741e63c",
+        "collation": "e964433ad516451a56b5eab923c687e3a795b9b94960cf9f744475e55ffc10a3",
+        "firstPickSeatBeforeAfter": [
+          13,
+          7,
+          "fra-190",
+          "fra-46"
+        ]
+      },
+      {
+        "seed": "policy-reserved-71",
+        "scenario": "mixed",
+        "version": 3,
+        "before": "5fbeacdd29904429060c29e62aa440d7e0178681d0bcaa3287057a4673fb9343",
+        "after": "5fbeacdd29904429060c29e62aa440d7e0178681d0bcaa3287057a4673fb9343",
+        "collation": "b629a108cc35cac51bd7ce43a03e45109a449e7cff1f3d57997bd130f9ac3aa5"
+      },
+      {
+        "seed": "policy-reserved-71",
+        "scenario": "mixed",
+        "version": 4,
+        "before": "55d3f1517eface41bda01bbcde5c68d3a212617bb0885bd74b14e627c22e7653",
+        "after": "4b07a4d97522027e3e873fd34ee610deb4e3ef89c3b32e50ab66b33743818cc1",
+        "collation": "b629a108cc35cac51bd7ce43a03e45109a449e7cff1f3d57997bd130f9ac3aa5",
+        "firstPickSeatBeforeAfter": [
+          4,
+          4,
+          "fra-126",
+          "fra-156"
+        ]
+      },
+      {
+        "seed": "policy-reserved-17-homogeneous",
+        "scenario": "signals",
+        "version": 3,
+        "before": "a13ccf06e12380a71dd5928d408a47af9c7fb1465fd8f6b056127cf99272e047",
+        "after": "a13ccf06e12380a71dd5928d408a47af9c7fb1465fd8f6b056127cf99272e047",
+        "collation": "4b7922293bb20152bcb434e9af1f1d512453994c6ac6e826aaacc16747ba9d3b"
+      },
+      {
+        "seed": "policy-reserved-17-homogeneous",
+        "scenario": "signals",
+        "version": 4,
+        "before": "d1569da1ff41a1c7c04ae38516a9fc42405dce27d1fd0352628837707d91e153",
+        "after": "20c5eb3bf76042bf8d49b72b8b2d2c10e34d962442b1d71534612ab6a87969ff",
+        "collation": "4b7922293bb20152bcb434e9af1f1d512453994c6ac6e826aaacc16747ba9d3b",
+        "firstPickSeatBeforeAfter": [
+          11,
+          3,
+          "fra-183",
+          "fra-114"
+        ]
+      },
+      {
+        "seed": "policy-reserved-17-homogeneous",
+        "scenario": "adaptive",
+        "version": 4,
+        "before": "a0df949931341b5f848fa8f66ae0781b80151507e44b440230c5611a93d59cc0",
+        "after": "48bba4cc8881dadd41968e8c2e5b9fb7db2364914315531e00a5495330c397f1",
+        "collation": "4b7922293bb20152bcb434e9af1f1d512453994c6ac6e826aaacc16747ba9d3b",
+        "firstPickSeatBeforeAfter": [
+          6,
+          6,
+          "fra-227",
+          "fra-297"
+        ]
+      },
+      {
+        "seed": "policy-reserved-17",
+        "scenario": "mixedAdaptive",
+        "version": 4,
+        "before": "1b0147e81688d3ba4f906f2fe0b39008fc0b9308821a73f6d6a89d72c78e8255",
+        "after": "5b2fb9ce917f292f799928e960736fe2434428faa07e3c40a4d092edf5daafc0",
+        "collation": "f249cdc81487a4e109b0b759f94c8fd48865137a497fd39a0fc039a31877bdf9",
+        "firstPickSeatBeforeAfter": [
+          3,
+          5,
+          "fra-222",
+          "fra-17"
+        ]
+      },
+      {
+        "seed": "policy-reserved-29",
+        "scenario": "mixedAdaptive",
+        "version": 4,
+        "before": "824236299a6bffdc1591785eede68d4e56a668d722f2e886623dde21bdac7958",
+        "after": "e5b39d50abce5b73670217fcde6ea73970b4ea3b5f401db0ec1df369cb3597fd",
+        "collation": "570ece4798232f9c5e9e34eb176c9d892274c16b650099e843b05470de090046",
+        "firstPickSeatBeforeAfter": [
+          4,
+          4,
+          "fra-171",
+          "fra-133"
+        ]
+      },
+      {
+        "seed": "policy-reserved-43",
+        "scenario": "mixedAdaptive",
+        "version": 4,
+        "before": "6dab62b10ded635afeaecc9a7340ea84632ec7d5c965ea56e0fe980bd4c36f87",
+        "after": "eebf6755c4d7ca60f83d81a990d956d90dd0ac8b42d6d96609468c271c116657",
+        "collation": "e964433ad516451a56b5eab923c687e3a795b9b94960cf9f744475e55ffc10a3",
+        "firstPickSeatBeforeAfter": [
+          2,
+          1,
+          "fra-234",
+          "fra-113"
+        ]
+      },
+      {
+        "seed": "policy-reserved-71",
+        "scenario": "mixedAdaptive",
+        "version": 4,
+        "before": "6d04af63881c1a9710b6325af1533f833ff77664c5c0180e35179d0ee87768c2",
+        "after": "d6386589e2c4f9a2627ec8e616a54466d21168a5002a3c78d83e801246652a43",
+        "collation": "b629a108cc35cac51bd7ce43a03e45109a449e7cff1f3d57997bd130f9ac3aa5",
+        "firstPickSeatBeforeAfter": [
+          2,
+          1,
+          "fra-31",
+          "fra-234"
+        ]
+      }
+    ],
+    "before": {
+      "3": {
+        "decks": 28,
+        "slots40": 28,
+        "total": {
+          "early": 242,
+          "interaction": 173,
+          "spells": 644,
+          "manaErrors": 0
+        }
+      },
+      "4": {
+        "decks": 28,
+        "slots40": 28,
+        "total": {
+          "early": 256,
+          "interaction": 181,
+          "spells": 644,
+          "manaErrors": 0
+        }
+      }
+    },
+    "after": {
+      "3": {
+        "decks": 28,
+        "slots40": 28,
+        "total": {
+          "early": 242,
+          "interaction": 174,
+          "spells": 644,
+          "manaErrors": 0
+        }
+      },
+      "4": {
+        "decks": 28,
+        "slots40": 28,
+        "total": {
+          "early": 261,
+          "interaction": 172,
+          "spells": 644,
+          "manaErrors": 0
+        }
+      }
+    }
+  }
+}

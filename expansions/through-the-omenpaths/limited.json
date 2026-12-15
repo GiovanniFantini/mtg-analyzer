@@ -1,4 +1,5 @@
 {
+  "$schema": "../../schemas/limited.schema.json",
   "schemaVersion": 1,
   "events": {
     "draft": {
@@ -42,7 +43,11 @@
             "note": "Riferimento empirico per identità canonica; non trasferisce collazione o WR complessiva al prodotto fisico. Un dato assente conserva il ripiego editoriale dichiarato."
           }
         }
-      }
+      },
+      "poolKeywords": [
+        "Mayhem",
+        "Web-slinging"
+      ]
     },
     "sealed": {
       "id": "om1-sealed",
@@ -64,7 +69,237 @@
       "sources": [
         "https://www.mtgo.com/news/through-the-omenpaths-event-structure"
       ],
-      "platform": "Magic Online"
+      "platform": "Magic Online",
+      "poolKeywords": [
+        "Mayhem",
+        "Web-slinging"
+      ]
+    },
+    "draft-training": {
+      "id": "om1-draft-training",
+      "name": "Pick-Two Draft di allenamento (buste Arena)",
+      "kind": "draft",
+      "product": "arena",
+      "packsPerPlayer": 3,
+      "seats": 4,
+      "picksPerTurn": 2,
+      "directions": [
+        1,
+        -1,
+        1
+      ],
+      "minDeckSize": 40,
+      "maxCopies": null,
+      "extraBasicLands": true,
+      "mulligan": {
+        "kind": "london",
+        "handSize": 7,
+        "freeMulligans": 0
+      },
+      "sources": [
+        "https://www.mtgo.com/news/through-the-omenpaths-event-structure",
+        "https://mtgjson.com/api/v5/OM1.json"
+      ],
+      "platform": "Simulazione",
+      "botPolicy": {
+        "schemaVersion": 1,
+        "statisticsReference": {
+          "population": "MTG Arena",
+          "purpose": "card-quality-prior",
+          "product": "arena",
+          "events": {
+            "BO1": "PickTwoDraft"
+          },
+          "provenance": {
+            "kind": "explicit-canonical-card-quality-reference",
+            "date": "2026-11-05",
+            "url": "https://www.17lands.com/public_datasets",
+            "note": "Riferimento empirico per identità canonica; non trasferisce collazione o WR complessiva al prodotto fisico. Un dato assente conserva il ripiego editoriale dichiarato."
+          }
+        },
+        "synergyStudy": {
+          "version": 1,
+          "catalogHash": "6c8324cd1a191134a1ce5b6c9c849d2f171916930dfb65459aacbab955a1de09",
+          "source": "https://magic.wizards.com/en/news/mtg-arena/through-the-omenpaths-card-and-event-updates",
+          "date": "2026-12-14",
+          "axes": [
+            {
+              "id": "scarto",
+              "effect": "Lo scarto volontario abilita i benefici da scarto o Mayhem nello stesso turno, se resta mana.",
+              "enablers": [
+                "Caldaia Brawlers",
+                "Crash, Reckless Endrider",
+                "Goben, Gene-Splice Savant // Fleem, Goben's Creation",
+                "Kivni, Orb Weaver",
+                "Knife Trick",
+                "Nu and Sumi, Career Criminals",
+                "Obscura Alleylurkers",
+                "Quint's Insight",
+                "Romantic Rendezvous",
+                "Ruzic, Booed but Victorious",
+                "Skittering Kitten",
+                "The House Grows Hungry",
+                "Thrill of Possibility",
+                "Unexpected Windfall",
+                "Wardens of Silverweb Summit"
+              ],
+              "payoffs": [
+                "Cam and Farrik, Havoc Duo",
+                "Deathflame Burst",
+                "Desecrex, Gift of Servitude",
+                "Kivni, Orb Weaver",
+                "Lavaborn Goblins",
+                "Miasmic Mist",
+                "Prison Break",
+                "Ruzic, Booed but Victorious",
+                "Sadistic String-Puller",
+                "Stitcher's Wings",
+                "Vazin, Two-Faced Trickster",
+                "Wekhdu, Midnight Hunter"
+              ]
+            },
+            {
+              "id": "rimbalzo",
+              "effect": "Una creatura economica che si tappa può tornare in mano per il costo alternativo.",
+              "enablers": [
+                "Eccentric Arachnologist",
+                "Fizik, Etherium Mechanic",
+                "Leyline Weaver",
+                "Merata, Neuron Hacker"
+              ],
+              "payoffs": [
+                "Alenni, Brood Recruiter",
+                "Alessos and Pras, Acrobats",
+                "Borys, the Spider Rider",
+                "Darval, Whose Web Protects",
+                "Detect Intrusion",
+                "Sarn of the Silken Throne",
+                "The Clutter Cluster",
+                "Yera and Oski, Weaver and Guide",
+                "Zan, Tunnelweb Explorer"
+              ]
+            },
+            {
+              "id": "grandi",
+              "effect": "Lanciare una magia di valore di mana almeno quattro permette di stappare il produttore.",
+              "enablers": [
+                "A Trail of Teacups",
+                "Alenni, Brood Recruiter",
+                "Alessos and Pras, Acrobats",
+                "Alibou, Ancient Witness",
+                "Angler's Shield",
+                "Arachnomania",
+                "Arala, Hedron Scaler",
+                "Arasta of the Endless Web",
+                "Caldaia Brawlers",
+                "Chizak, Apex Arachnosaur",
+                "Chosen by Valgavoth",
+                "Cirina Bargainspinner",
+                "Clever Impersonator",
+                "Comeuppance",
+                "Damning Caress",
+                "Desecrex, Gift of Servitude",
+                "Diligent Webkeepers",
+                "Egrix the Bile Bulwark",
+                "Error-9, Viral Node",
+                "Eztli of the Thousand Moons",
+                "Favored Fighter",
+                "Hex",
+                "Hex of Undeath",
+                "Impostor Syndrome",
+                "Kavaero, Mind-Bitten",
+                "Kazuo, Ruthless Rival",
+                "Kephon, Rage Incubator",
+                "King of the Coldblood Curse",
+                "Kroble, Envoy of the Bog",
+                "Kumonosu, the Watchful",
+                "Lavaborn Goblins",
+                "Lavabrink Repels the Magmaloth",
+                "Leyline Binding",
+                "Lorthos, the Tidemaker",
+                "Lost in Littjara",
+                "Mindbreak Trap",
+                "Mystic Confluence",
+                "Neach, Pinnacle Pariah",
+                "Nu and Sumi, Career Criminals",
+                "Olx, Mouth to Many Eyes",
+                "Orris, Last of the Web Lords",
+                "Outsmart the Amateur",
+                "Ozor, Chronicler of Collapse",
+                "Parallel Lives",
+                "Pinnacle Research Team",
+                "Principled Referee",
+                "Prison Break",
+                "Qoneus, Horizon Splicer",
+                "Reality Fulcrum",
+                "Relentless Assault",
+                "Remarkable Readings",
+                "Rishei, Getaway Accomplice",
+                "Rite of Replication",
+                "Robotics Mastery",
+                "Rouse the Swarm",
+                "Sadistic String-Puller",
+                "Sarn of the Silken Throne",
+                "Savage Beating",
+                "Scions of the Ur-Spider",
+                "Scorvus Ames, Crimelord",
+                "Selesnya Archivist",
+                "Skithiryx, the Blight Dragon",
+                "Tearle, Entropic Hunger",
+                "Temple Trap",
+                "Terrific Team-Up",
+                "Tethex, Gift of Malice",
+                "The Watcher on the Road",
+                "Through the Omenpath",
+                "Traumatize",
+                "Unexpected Windfall",
+                "Vazin, Two-Faced Trickster",
+                "Verilax the Havenskin",
+                "Villainous Wrath",
+                "Wedding Ring",
+                "Withar, Cocoon Keeper",
+                "Wrench, Speedway Saboteur",
+                "Xecau, Predation's Shadow",
+                "Zan, Tunnelweb Explorer"
+              ],
+              "payoffs": [
+                "Leyline Weaver"
+              ]
+            }
+          ]
+        }
+      },
+      "poolKeywords": [
+        "Mayhem",
+        "Web-slinging"
+      ]
+    },
+    "sealed-training": {
+      "id": "om1-sealed-training",
+      "name": "Sealed di allenamento (buste Arena)",
+      "kind": "sealed",
+      "product": "arena",
+      "packsPerPlayer": 6,
+      "seats": 1,
+      "picksPerTurn": 0,
+      "directions": [],
+      "minDeckSize": 40,
+      "maxCopies": null,
+      "extraBasicLands": true,
+      "mulligan": {
+        "kind": "london",
+        "handSize": 7,
+        "freeMulligans": 0
+      },
+      "sources": [
+        "https://www.mtgo.com/news/through-the-omenpaths-event-structure",
+        "https://mtgjson.com/api/v5/OM1.json"
+      ],
+      "platform": "Simulazione",
+      "poolKeywords": [
+        "Mayhem",
+        "Web-slinging"
+      ]
     }
   },
   "limitations": []

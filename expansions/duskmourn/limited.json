@@ -1,4 +1,5 @@
 {
+  "$schema": "../../schemas/limited.schema.json",
   "schemaVersion": 1,
   "events": {
     "draft": {
@@ -41,8 +42,125 @@
             "url": "https://www.17lands.com/public_datasets",
             "note": "Riferimento empirico per identità canonica; non trasferisce collazione o WR complessiva al prodotto fisico. Un dato assente conserva il ripiego editoriale dichiarato."
           }
+        },
+        "synergyStudy": {
+          "version": 1,
+          "catalogHash": "e2cf3179a611b9d5ae0060a7d0646c4329a02d94fb11889694841a5fb058f007",
+          "source": "https://magic.wizards.com/en/news/feature/duskmourn-house-of-horror-mechanics",
+          "date": "2026-12-14",
+          "axes": [
+            {
+              "id": "incantesimi",
+              "effect": "Un incantesimo che entra attiva la ricompensa.",
+              "enablers": [
+                "Appendage Amalgam",
+                "Bottomless Pool // Locker Room",
+                "Central Elevator // Promising Stairs",
+                "Charred Foyer // Warped Space",
+                "Clammy Prowler",
+                "Cracked Skull",
+                "Dazzling Theater // Prop Room",
+                "Defiled Crypt // Cadaver Lab",
+                "Derelict Attic // Widow's Walk",
+                "Disturbing Mirth",
+                "Dollmaker's Shop // Porcelain Gallery",
+                "Duskmourn's Domination",
+                "Enduring Courage",
+                "Enduring Curiosity",
+                "Enduring Innocence",
+                "Enduring Tenacity",
+                "Enduring Vitality",
+                "Ethereal Armor",
+                "Fear of Abduction",
+                "Fear of Being Hunted",
+                "Fear of Burning Alive",
+                "Fear of Exposure",
+                "Fear of Failed Tests",
+                "Fear of Falling",
+                "Fear of Immobility",
+                "Fear of Impostors",
+                "Fear of Infinity",
+                "Fear of Isolation",
+                "Fear of Lost Teeth",
+                "Fear of Missing Out",
+                "Fear of Surveillance",
+                "Fear of the Dark",
+                "Frantic Strength",
+                "Funeral Room // Awakening Hall",
+                "Glassworks // Shattered Yard",
+                "Grand Entryway // Elegant Rotunda",
+                "Grasping Longneck",
+                "Greenhouse // Rickety Gazebo",
+                "Grievous Wound",
+                "Growing Dread",
+                "Hallowed Haunting",
+                "Inquisitive Glimmer",
+                "Leyline of Hope",
+                "Leyline of Mutation",
+                "Leyline of Resonance",
+                "Leyline of Transformation",
+                "Leyline of the Void",
+                "Lionheart Glimmer",
+                "Maddening Hex",
+                "Meat Locker // Drowned Diner",
+                "Meathook Massacre II",
+                "Mirror Room // Fractured Realm",
+                "Moldering Gym // Weight Room",
+                "Nowhere to Run",
+                "Overlord of the Balemurk",
+                "Overlord of the Boilerbilges",
+                "Overlord of the Floodpits",
+                "Overlord of the Hauntwoods",
+                "Overlord of the Mistmoors",
+                "Painter's Studio // Defaced Gallery",
+                "Restricted Office // Lecture Hall",
+                "Roaring Furnace // Steaming Sauna",
+                "Shardmage's Rescue",
+                "Sheltered by Ghosts",
+                "Silent Hallcreeper",
+                "Smoky Lounge // Misty Salon",
+                "Sporogenic Infection",
+                "Stay Hidden, Stay Silent",
+                "Surgical Suite // Hospital Room",
+                "The Mindskinner",
+                "The Rollercrusher Ride",
+                "The Tale of Tamiyo",
+                "Threats Around Every Corner",
+                "Ticket Booth // Tunnel of Hate",
+                "Trapped in the Screen",
+                "Unable to Scream",
+                "Underwater Tunnel // Slimy Aquarium",
+                "Unholy Annex // Ritual Chamber",
+                "Walk-In Closet // Forgotten Cellar"
+              ],
+              "payoffs": [
+                "Balemurk Leech",
+                "Cult Healer",
+                "Dashing Bloodsucker",
+                "Entity Tracker",
+                "Erratic Apparition",
+                "Fear of Infinity",
+                "Ghostly Dancers",
+                "Gremlin Tamer",
+                "Infernal Phantom",
+                "Optimistic Scavenger",
+                "Scrabbling Skullcrab",
+                "Skullsnap Nuisance",
+                "Stalked Researcher",
+                "Unwilling Vessel",
+                "Victor, Valgavoth's Seneschal"
+              ]
+            }
+          ]
         }
-      }
+      },
+      "poolKeywords": [
+        "Manifest dread",
+        "Eerie",
+        "Flashback",
+        "Cycling",
+        "Landcycling"
+      ]
     },
     "sealed": {
       "id": "dsk-play-sealed",
@@ -63,6 +181,13 @@
       },
       "sources": [
         "https://magic.wizards.com/en/formats/sealed-deck"
+      ],
+      "poolKeywords": [
+        "Manifest dread",
+        "Eerie",
+        "Flashback",
+        "Cycling",
+        "Landcycling"
       ]
     }
   }

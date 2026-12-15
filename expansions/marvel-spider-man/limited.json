@@ -1,4 +1,5 @@
 {
+  "$schema": "../../schemas/limited.schema.json",
   "schemaVersion": 1,
   "events": {
     "draft": {
@@ -40,8 +41,163 @@
             "url": "https://www.17lands.com/public_datasets",
             "note": "Riferimento empirico per identità canonica; non trasferisce collazione o WR complessiva al prodotto fisico. Un dato assente conserva il ripiego editoriale dichiarato."
           }
+        },
+        "synergyStudy": {
+          "version": 1,
+          "catalogHash": "717d70387350f3edd4a59ce624d305cd72fc69925ed0bc57cbb0060b4bcbc90f",
+          "source": "https://magic.wizards.com/en/news/feature/spider-man-mechanics",
+          "date": "2026-12-14",
+          "axes": [
+            {
+              "id": "scarto",
+              "effect": "Lo scarto volontario abilita i benefici da scarto o Mayhem nello stesso turno, se resta mana.",
+              "enablers": [
+                "Doc Ock's Henchmen",
+                "Green Goblin, Revenant",
+                "Inner Demons Gangsters",
+                "Masked Meower",
+                "Norman Osborn // Green Goblin",
+                "Pumpkin Bombardment",
+                "Romantic Rendezvous",
+                "Scarlet Spider, Kaine",
+                "Shadow of the Goblin",
+                "Shriek, Treblemaker",
+                "Spider-Gwen, Free Spirit",
+                "The Death of Gwen Stacy",
+                "Thrill of Possibility",
+                "Ultimate Green Goblin",
+                "Unexpected Windfall"
+              ],
+              "payoffs": [
+                "Carnage, Crimson Chaos",
+                "Chameleon, Master of Disguise",
+                "Electro's Bolt",
+                "Hobgoblin, Mantled Marauder",
+                "Prison Break",
+                "Raging Goblinoids",
+                "Rocket-Powered Goblin Glider",
+                "Sandman's Quicksand",
+                "Scarlet Spider, Kaine",
+                "Spider-Islanders",
+                "Swarm, Being of Bees",
+                "Ultimate Green Goblin"
+              ]
+            },
+            {
+              "id": "rimbalzo",
+              "effect": "Una creatura economica che si tappa può tornare in mano per il costo alternativo.",
+              "enablers": [
+                "Guy in the Chair",
+                "Iron Spider, Stark Upgrade",
+                "Lady Octopus, Inspired Inventor",
+                "Spider Manifestation"
+              ],
+              "payoffs": [
+                "Arachne, Psionic Weaver",
+                "Scarlet Spider, Ben Reilly",
+                "Silk, Web Weaver",
+                "Spider-Man India",
+                "Spider-Man, Brooklyn Visionary",
+                "Spider-Man, Web-Slinger",
+                "Spider-Sense",
+                "Spider-UK",
+                "Spiders-Man, Heroic Horde"
+              ]
+            },
+            {
+              "id": "grandi",
+              "effect": "Lanciare una magia di valore di mana almeno quattro permette di stappare il produttore.",
+              "enablers": [
+                "Alibou, Ancient Witness",
+                "Anti-Venom, Horrifying Healer",
+                "Arasta of the Endless Web",
+                "Beetle, Legacy Criminal",
+                "Behold the Sinister Six!",
+                "Biorganic Carapace",
+                "Black Cat, Cunning Thief",
+                "Carnage, Crimson Chaos",
+                "Chameleon, Master of Disguise",
+                "Clever Impersonator",
+                "Comeuppance",
+                "Cosmic Spider-Man",
+                "Daily Bugle Reporters",
+                "Damage Control Crew",
+                "Doc Ock, Sinister Scientist",
+                "Doctor Octopus, Master Planner",
+                "Ezekiel Sims, Spider-Totem",
+                "Friendly Neighborhood",
+                "Green Goblin, Revenant",
+                "Gwenom, Remorseless",
+                "Hex",
+                "Impostor Syndrome",
+                "Inner Demons Gangsters",
+                "Interdimensional Web Watch",
+                "Kraven's Last Hunt",
+                "Leyline Binding",
+                "Living Brain, Mechanical Marvel",
+                "Lizard, Connors's Curse",
+                "Lorthos, the Tidemaker",
+                "Madame Web, Clairvoyant",
+                "Maximum Carnage",
+                "Mindbreak Trap",
+                "Mister Negative",
+                "Morbius the Living Vampire",
+                "Mysterio, Master of Illusion",
+                "Mystic Confluence",
+                "Oscorp Research Team",
+                "Parallel Lives",
+                "Prison Break",
+                "Professional Wrestler",
+                "Raging Goblinoids",
+                "Relentless Assault",
+                "Rhino, Barreling Brute",
+                "Rite of Replication",
+                "Robotics Mastery",
+                "SP//dr, Piloted by Peni",
+                "Savage Beating",
+                "School Daze",
+                "Scorpion, Seething Striker",
+                "Shocker, Unshakable",
+                "Silk, Web Weaver",
+                "Skithiryx, the Blight Dragon",
+                "Spider-Islanders",
+                "Spider-Man India",
+                "Spider-Man Noir",
+                "Spider-Man, Brooklyn Visionary",
+                "Spider-Rex, Daring Dino",
+                "Spider-UK",
+                "Spider-Verse",
+                "Starling, Aerial Ally",
+                "Steel Wrecking Ball",
+                "Stegron the Dinosaur Man",
+                "Sun-Spider, Nimble Webber",
+                "Superior Spider-Man",
+                "Terrific Team-Up",
+                "The Clone Saga",
+                "The Spot, Living Portal",
+                "Traumatize",
+                "Unexpected Windfall",
+                "Venom's Hunger",
+                "Venom, Evil Unleashed",
+                "Villainous Wrath",
+                "Vulture, Scheming Scavenger",
+                "Wall Crawl",
+                "Web of Life and Destiny",
+                "Web-Warriors",
+                "Wedding Ring",
+                "With Great Power . . ."
+              ],
+              "payoffs": [
+                "Spider Manifestation"
+              ]
+            }
+          ]
         }
-      }
+      },
+      "poolKeywords": [
+        "Mayhem",
+        "Web-slinging"
+      ]
     },
     "sealed": {
       "id": "spm-sealed",
@@ -62,6 +218,10 @@
       },
       "sources": [
         "https://magic.wizards.com/en/formats/sealed-deck"
+      ],
+      "poolKeywords": [
+        "Mayhem",
+        "Web-slinging"
       ]
     }
   },

@@ -1,4 +1,5 @@
 {
+  "$schema": "../../schemas/limited.schema.json",
   "schemaVersion": 1,
   "events": {
     "draft": {
@@ -41,8 +42,132 @@
             "url": "https://www.17lands.com/public_datasets",
             "note": "Riferimento empirico per identità canonica; non trasferisce collazione o WR complessiva al prodotto fisico. Un dato assente conserva il ripiego editoriale dichiarato."
           }
+        },
+        "synergyStudy": {
+          "version": 1,
+          "catalogHash": "1b17580de6f65693de721040b911394bf419f860b709d2f633c1fbd8b690852e",
+          "source": "https://magic.wizards.com/en/news/feature/final-fantasy-mechanics",
+          "date": "2026-12-14",
+          "axes": [
+            {
+              "id": "equipaggiamenti",
+              "effect": "Un Equipaggiamento alimenta il piano, tenendo conto del costo di assegnazione.",
+              "enablers": [
+                "Aettir and Priwen",
+                "Astrologian's Planisphere",
+                "Bard's Bow",
+                "Black Mage's Rod",
+                "Buster Sword",
+                "Coral Sword",
+                "Crystal Fragments // Summon: Alexander",
+                "Dark Knight's Greatsword",
+                "Dragoon's Lance",
+                "Excalibur II",
+                "Genji Glove",
+                "Lion Heart",
+                "Machinist's Arsenal",
+                "Monk's Fist",
+                "Ninja's Blades",
+                "Paladin's Arms",
+                "Red Mage's Rapier",
+                "Sage's Nouliths",
+                "Samurai's Katana",
+                "Summoner's Grimoire",
+                "The Masamune",
+                "Thief's Knife",
+                "Warrior's Sword",
+                "White Mage's Staff"
+              ],
+              "payoffs": [
+                "Adelbert Steiner",
+                "Firion, Wild Rose Warrior",
+                "Giott, King of the Dwarves",
+                "Raubahn, Bull of Ala Mhigo",
+                "Weapons Vendor"
+              ]
+            },
+            {
+              "id": "artefatti",
+              "effect": "Un artefatto lanciato e risolto sostiene il piano artefatti.",
+              "enablers": [
+                "Adventurer's Airship",
+                "Aettir and Priwen",
+                "Astrologian's Planisphere",
+                "Bard's Bow",
+                "Black Mage's Rod",
+                "Blitzball",
+                "Bolas's Citadel",
+                "Buster Sword",
+                "Cargo Ship",
+                "Chocobo Racetrack",
+                "Chromatic Lantern",
+                "Coral Sword",
+                "Crystal Fragments // Summon: Alexander",
+                "Dark Knight's Greatsword",
+                "Demon Wall",
+                "Diamond Weapon",
+                "Dragoon's Lance",
+                "Elixir",
+                "Ether",
+                "Excalibur II",
+                "Genji Glove",
+                "Instant Ramen",
+                "Iron Giant",
+                "Lion Heart",
+                "Lunatic Pandora",
+                "Machinist's Arsenal",
+                "Magic Pot",
+                "Magitek Armor",
+                "Magitek Infantry",
+                "Monk's Fist",
+                "Ninja's Blades",
+                "Omega, Heartless Evolution",
+                "Paladin's Arms",
+                "Phantom Train",
+                "Phoenix Down",
+                "PuPu UFO",
+                "Red Mage's Rapier",
+                "Relentless X-ATM092",
+                "Ring of the Lucii",
+                "Rook Turret",
+                "Sage's Nouliths",
+                "Samurai's Katana",
+                "Scorpion Sentinel",
+                "Smuggler's Copter",
+                "Strixhaven Stadium",
+                "Summoner's Grimoire",
+                "The Darkness Crystal",
+                "The Earth Crystal",
+                "The Fire Crystal",
+                "The Lunar Whale",
+                "The Masamune",
+                "The Prima Vista",
+                "The Regalia",
+                "The Water Crystal",
+                "The Wind Crystal",
+                "Thief's Knife",
+                "Traxos, Scourge of Kroog",
+                "Valkyrie Aerial Unit",
+                "Warrior's Sword",
+                "White Auracite",
+                "White Mage's Staff",
+                "World Map"
+              ],
+              "payoffs": [
+                "Golbez, Crystal Collector",
+                "Rook Turret"
+              ]
+            }
+          ]
         }
-      }
+      },
+      "poolKeywords": [
+        "Job select",
+        "Transform",
+        "Flashback",
+        "Cycling",
+        "Landcycling"
+      ]
     },
     "sealed": {
       "id": "fin-sealed",
@@ -63,6 +188,13 @@
       },
       "sources": [
         "https://magic.wizards.com/en/formats/sealed-deck"
+      ],
+      "poolKeywords": [
+        "Job select",
+        "Transform",
+        "Flashback",
+        "Cycling",
+        "Landcycling"
       ]
     }
   },

@@ -1,4 +1,5 @@
 {
+  "$schema": "../../schemas/limited.schema.json",
   "schemaVersion": 1,
   "events": {
     "draft": {
@@ -41,8 +42,163 @@
             "url": "https://www.17lands.com/public_datasets",
             "note": "Riferimento empirico per identità canonica; non trasferisce collazione o WR complessiva al prodotto fisico. Un dato assente conserva il ripiego editoriale dichiarato."
           }
+        },
+        "synergyStudy": {
+          "version": 1,
+          "catalogHash": "f46905bcb4f4ccfaabb68c822d5e0ae20169faa4b01cca32fd169e5466c9503c",
+          "source": "https://magic.wizards.com/en/news/feature/the-lost-caverns-of-ixalan-mechanics",
+          "date": "2026-12-14",
+          "axes": [
+            {
+              "id": "dinosauri",
+              "effect": "Un Dinosauro aggiuntivo abilita ricompense di attacco o rapidità.",
+              "enablers": [
+                "Armored Kincaller",
+                "Belligerent Yearling",
+                "Bonehoard Dracosaur",
+                "Cavern Stomper",
+                "Colossadactyl",
+                "Dinotomaton",
+                "Earthshaker Dreadmaw",
+                "Ghalta, Stampede Tyrant",
+                "Gishath, Sun's Avatar",
+                "Hulking Raptor",
+                "Itzquinth, Firstborn of Gishath",
+                "Marauding Brinefang",
+                "Nurturing Bristleback",
+                "Palani's Hatcher",
+                "Panicked Altisaur",
+                "Pathfinding Axejaw",
+                "Pugnacious Hammerskull",
+                "Rampaging Ceratops",
+                "Rampaging Spiketail",
+                "Scytheclaw Raptor",
+                "Seismic Monstrosaur",
+                "Sinuous Benthisaur",
+                "Soaring Sandwing",
+                "Thrashing Brontodon",
+                "Trumpeting Carnosaur"
+              ],
+              "payoffs": [
+                "Palani's Hatcher",
+                "Poetic Ingenuity",
+                "Pugnacious Hammerskull"
+              ]
+            },
+            {
+              "id": "artefatti",
+              "effect": "Un artefatto lanciato e risolto sostiene il piano artefatti.",
+              "enablers": [
+                "Adaptive Gemguard",
+                "Attentive Sunscribe",
+                "Bloodthorn Flail",
+                "Braided Net // Braided Quipu",
+                "Brass's Tunnel-Grinder // Tecutlan, the Searing Rift",
+                "Buried Treasure",
+                "Careening Mine Cart",
+                "Cartographer's Companion",
+                "Chimil, the Inner Sun",
+                "Clay-Fired Bricks // Cosmium Kiln",
+                "Cogwork Wrestler",
+                "Compass Gnome",
+                "Contested Game Ball",
+                "Deconstruction Hammer",
+                "Diamond Pick-Axe",
+                "Digsite Conservator",
+                "Dinotomaton",
+                "Dire Flail // Dire Blunderbuss",
+                "Disruptor Wanderglyph",
+                "Dowsing Device // Geode Grotto",
+                "Dusk Rose Reliquary",
+                "Explorer's Cache",
+                "Fabrication Foundry",
+                "Glowcap Lantern",
+                "Goldfury Strider",
+                "Hermitic Nautilus",
+                "Hotfoot Gnome",
+                "Hoverstone Pilgrim",
+                "Hunter's Blowgun",
+                "Idol of the Deep King // Sovereign's Macuahuitl",
+                "Inverted Iceberg // Iceberg Titan",
+                "Jade Seedstones // Jadeheart Attendant",
+                "Kaslem's Stonetree // Kaslem's Strider",
+                "Lodestone Needle // Guidestone Compass",
+                "Magmatic Galleon",
+                "Malamet Scythe",
+                "Market Gnome",
+                "Master's Guide-Mural // Master's Manufactory",
+                "Matzalantli, the Great Door // The Core",
+                "Mephitic Draught",
+                "Oaken Siren",
+                "Orazca Puzzle-Door",
+                "Oteclan Landmark // Oteclan Levitator",
+                "Pirate Hat",
+                "Roaming Throne",
+                "Runaway Boulder",
+                "Saheeli's Lattice // Mastercraft Raptor",
+                "Scampering Surveyor",
+                "Sorcerous Spyglass",
+                "Spring-Loaded Sawblades // Bladewheel Chariot",
+                "Subterranean Schooner",
+                "Sunbird Standard // Sunbird Effigy",
+                "Sunfire Torch",
+                "Swashbuckler's Whip",
+                "Tarrian's Journal // The Tomb of Aclazotz",
+                "Tarrian's Soulcleaver",
+                "The Belligerent",
+                "The Enigma Jewel // Locus of Enlightenment",
+                "The Everflowing Well // The Myriad Pools",
+                "The Millennium Calendar",
+                "The Skullspore Nexus",
+                "Thousand Moons Smithy // Barracks of the Thousand",
+                "Threefold Thunderhulk",
+                "Throne of the Grim Captain // The Grim Captain",
+                "Tinker's Tote",
+                "Tithing Blade // Consuming Sepulcher",
+                "Treasure Map // Treasure Cove",
+                "Unstable Glyphbridge // Sandswirl Wanderglyph",
+                "Visage of Dread // Dread Osseosaur",
+                "Volatile Wanderglyph",
+                "Waterlogged Hulk // Watertight Gondola"
+              ],
+              "payoffs": [
+                "Captain Storm, Cosmium Raider",
+                "Dowsing Device // Geode Grotto",
+                "Poetic Ingenuity"
+              ]
+            },
+            {
+              "id": "pirati",
+              "effect": "Un Pirata che attacca aggiunge un innesco.",
+              "enablers": [
+                "Brazen Blademaster",
+                "Breeches, Eager Pillager",
+                "Captain Storm, Cosmium Raider",
+                "Enterprising Scallywag",
+                "Goblin Tomb Raider",
+                "Greedy Freebooter",
+                "Kitesail Larcenist",
+                "Malcolm, Alluring Scoundrel",
+                "Oaken Siren",
+                "Plundering Pirate",
+                "Spyglass Siren",
+                "Staunch Crewmate",
+                "Waylaying Pirates"
+              ],
+              "payoffs": [
+                "Breeches, Eager Pillager"
+              ]
+            }
+          ]
         }
-      }
+      },
+      "poolKeywords": [
+        "Discover",
+        "Craft",
+        "Flashback",
+        "Cycling",
+        "Landcycling"
+      ]
     },
     "sealed": {
       "id": "lci-draft-sealed",
@@ -63,6 +219,13 @@
       },
       "sources": [
         "https://magic.wizards.com/en/formats/sealed-deck"
+      ],
+      "poolKeywords": [
+        "Discover",
+        "Craft",
+        "Flashback",
+        "Cycling",
+        "Landcycling"
       ]
     }
   }

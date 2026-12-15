@@ -1,6 +1,20 @@
 {
+  "$schema": "../../schemas/ui.schema.json",
   "storageNote": "Pool separati per espansione. Esporta i salvataggi per conservarli.",
   "setLabels": {
-    "OTJ": "Banditi di Crocevia Tonante (incluso The Big Score)"
+    "OTJ": "Banditi di Crocevia Tonante (incluso The Big Score)",
+    "SPG": "Special Guests"
+  },
+  "analysisPresets": {
+    "plot": {
+      "keyword": "Plot"
+    },
+    "spree": {
+      "keyword": "Spree"
+    }
+  },
+  "analysisPresetLabels": {
+    "plot": "Esplora Plot",
+    "spree": "Esplora Spree"
   }
 }

@@ -19,7 +19,7 @@ for(let i=0;i<count;i++){
  guests+=pack.some(e=>e.slot==='guest');rareMain+=byId[pack.find(e=>e.slot==='rare').id].number<=194&&byId[pack.find(e=>e.slot==='rare').id].rarity==='rare';foilLands+=pack.find(e=>e.slot==='land').foil;
 }
 assert.ok(Math.abs(guests/count-1/55)<.004);assert.ok(Math.abs(rareMain/count-.744)<.012);assert.ok(Math.abs(foilLands/count-.2)<.012);
-const session=E.createSession(data,'replay-check',configs),initial=session.current().map(e=>e.uid);
+const session=E.createSession(data,'replay-check',configs,3),initial=session.current().map(e=>e.uid);
 assert.equal(session.current().length,14);session.step(initial[0]);
 assert.equal(session.current().length,13);assert.ok(session.current().every(e=>!initial.includes(e.uid)));
 for(let i=1;i<42;i++)session.step(session.current()[i%session.current().length].uid);
@@ -30,7 +30,7 @@ assert.throws(()=>session.step(0));assert.throws(()=>E.replay(data,{...session.e
 // Bots receive only packets they actually observed, before taking a card.
 session.bots.forEach(b=>b.log.forEach(x=>{assert.ok(x.observed.includes(x.id));assert.ok(x.alternatives.every(a=>x.observed.includes(a.id)));}));
 // Both directions: packet IDs seen at pick two must originate from the correct neighbor.
-const route=E.createSession(data,'routing',configs);for(let n=0;n<42;n++)route.step(route.current()[0].uid);
+const route=E.createSession(data,'routing',configs,3);for(let n=0;n<42;n++)route.step(route.current()[0].uid);
 route.bots.forEach((b,i)=>{const seat=i+1;for(const round of [1,2,3]){for(const pick of [1,2,9,14]){const item=b.log.find(x=>x.round===round&&x.pick===pick);assert.equal(item.observed.length,15-pick);const expected=(round-1)*8+(seat-(pick-1)*data.directions[round-1]%8+8)%8;assert.equal(item.packetId,expected);}}});
 // Counterpick uses inferred demand and gives up only a weak own-color option.
 const card=name=>data.cards.find(c=>c.name===name&&c.number<=280),entry=(name,uid)=>({id:card(name).id,uid});

@@ -1,6 +1,20 @@
 {
+  "$schema": "../../schemas/ui.schema.json",
   "storageNote": "Pool separati per espansione. Esporta i salvataggi per conservarli.",
   "setLabels": {
-    "MKM": "Delitti al Maniero Karlov"
+    "MKM": "Delitti al Maniero Karlov",
+    "SPG": "Special Guests"
+  },
+  "analysisPresets": {
+    "investigate": {
+      "keyword": "Investigate"
+    },
+    "disguise": {
+      "keyword": "Disguise"
+    }
+  },
+  "analysisPresetLabels": {
+    "investigate": "Esplora Investigate",
+    "disguise": "Esplora Disguise"
   }
 }

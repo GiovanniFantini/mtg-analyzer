@@ -5,6 +5,7 @@ regularized within-event ordering, never a card's probability of winning.
 """
 import math
 from urllib.parse import urlsplit
+from catalog_metrics import assessment_eligible
 
 METHOD = 'public-gih-editorial-prior-context-v2'
 MIN_GAMES = 100
@@ -39,27 +40,39 @@ def utility(probability, model):
     return max(0, min(5, 2.5 + (probability - model['center']) / model['scale']))
 
 
+def eligible_sample(sample, event, *, nested=False):
+    """Subsamples inherit the parent audit and may impose tighter limits."""
+    if not assessment_eligible(sample) or sample.get('filters', {}).get('event', event) != event:
+        return False
+    if sample.get('rateUnit', 'percent' if nested else None) != 'percent':
+        return False
+    if nested and 'metrics' not in sample:
+        return True
+    return all(sample.get('metrics', {}).get(key, {}).get('status') == 'public'
+               for key in ('inHandWinRate', 'games', 'wins'))
+
+
 def payload(statistics, cards, active, event):
     eligible = {c.get('catalogId') or c['id']: c for c in cards if c['id'] in active and not c.get('basic')}
     reference = event.get('botPolicy', {}).get('statisticsReference', {})
-    family = {'BO1': 'PickTwoDraft'} if event.get('picksPerTurn') == 2 else {'BO1': 'PremierDraft', 'BO3': 'TradDraft'}
-    bound = (event.get('kind') == 'draft' and reference.get('product') == event.get('product')
+    family = {1: {'BO1': 'PremierDraft', 'BO3': 'TradDraft'},
+              2: {'BO1': 'PickTwoDraft'}}.get(event.get('picksPerTurn'), {})
+    bound = (bool(family) and event.get('kind') == 'draft' and reference.get('product') == event.get('product')
              and reference.get('purpose') == 'card-quality-prior' and reference.get('population') == 'MTG Arena')
     expected = {value: mode for mode, value in reference.get('events', {}).items() if bound and family.get(mode) == value}
     candidates = {}
     for source_id, snapshot in (statistics.get('draft', {}).get('externalSources') or {}).items():
         derivation = snapshot.get('derivation', {})
         source_event = snapshot.get('filters', {}).get('event')
-        if source_event not in expected or snapshot.get('rateUnit') != 'percent':
+        if source_event not in expected or not eligible_sample(snapshot, source_event):
             continue
         if source_event == 'TradDraft':
-            if not snapshot.get('gameOne'):
+            first = snapshot.get('gameOne')
+            if not first or not first.get('cards') or not eligible_sample(first, source_event, nested=True):
                 continue
-            snapshot = {**snapshot, **snapshot['gameOne'], 'colorContexts': snapshot['gameOne'].get('colorContexts', {}), 'cohort': 'game-one'}
+            snapshot = {**snapshot, 'cards': first['cards'], 'colorContexts': first.get('colorContexts', {}), 'cohort': 'game-one'}
         if (derivation.get('license') != 'CC BY 4.0'
-                or urlsplit(derivation.get('datasetUrl', '')).netloc != '17lands-public.s3.amazonaws.com'
-                or any(snapshot.get('metrics', {}).get(key, {}).get('status') != 'public'
-                       for key in ('inHandWinRate', 'games', 'wins'))):
+                or urlsplit(derivation.get('datasetUrl', '')).netloc != '17lands-public.s3.amazonaws.com'):
             continue
         rows = [row for row in snapshot.get('cards', []) if row.get('catalogId') in eligible]
         model = fit(rows)
@@ -99,6 +112,9 @@ def payload(statistics, cards, active, event):
         # Global and color observations overlap. This is a bounded descriptive
         # correction, not two independent samples or a causal synergy estimate.
         for lane, context in sorted(snapshot.get('colorContexts', {}).items()):
+            if not eligible_sample(context, snapshot['filters']['event'], nested=True):
+                continue
+            lane = ''.join(color for color in 'WUBRG' if color in lane)
             context_rows = [row for row in context.get('cards', []) if row.get('catalogId') in eligible]
             context_model = fit(context_rows)
             if context_model is None:

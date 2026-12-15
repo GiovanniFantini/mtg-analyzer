@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prezzi per espansione · MTG Analyzer</title><link rel="stylesheet" href="market.css"><script defer src="market.js"></script></head><body>
+<main>
+<div id="market">
+<div class="market-top"><div><p class="site-eyebrow">Cardmarket / EUR</p><h1>Prezzi per espansione</h1>
+<p id="stamp" aria-live="polite">Caricamento delle rilevazioni…</p></div>
+<details id="manual"><summary>Aggiorna prezzi</summary>
+<p>Scarica la <a href="https://downloads.s3.cardmarket.com/productCatalog/priceGuide/price_guide_1.json" target="_blank" rel="noopener">guida Magic di Cardmarket</a> e seleziona il file <code>price_guide_1.json</code>. Usa solo il file originale. Le nuove date restano in questo browser finché non ne cancelli i dati.</p>
+<label>Importa guida <input type="file" id="import-guide" disabled accept=".json,application/json" aria-describedby="import-status"></label>
+<p id="import-status" role="status">Apertura dell’archivio locale…</p></details></div>
+<div class="market-controls">
+<label>Espansione<select id="market-set"><option value="">Tutte le espansioni</option></select></label>
+<label>Media<select id="window"><option value="2">30 giorni</option><option value="1">7 giorni</option><option value="0">1 giorno</option></select></label>
+<label>Finitura<select id="finish"><option value="0">Guida standard</option><option value="3">Foil</option></select></label>
+<label>Rilevazione<select id="market-day"></select></label>
+</div>
+<p id="failure" role="alert"></p>
+<div id="market-view" hidden>
+<div class="market-title"><h2 id="market-heading" tabindex="-1"></h2><button id="all-sets" hidden>← Tutte le espansioni</button></div>
+<div id="figures"></div>
+<details id="history" hidden><summary>Storico della media per carta</summary>
+<p>Ultime 30 rilevazioni, dalla più recente. Ogni data include le carte quotate in quella guida. Seleziona una data per vedere i dettagli.</p><div id="series"></div></details>
+<div class="market-tools"><label id="find-label">Cerca <input type="search" id="market-query" placeholder="Nome o codice"></label>
+<label>Ordina per<select id="market-order"><option value="mean">Prezzo decrescente</option><option value="asc">Prezzo crescente</option><option value="name">Nome</option><option value="change">Variazione più alta</option><option value="down">Variazione più bassa</option></select></label></div>
+<p id="hint"></p>
+<div id="market-table" aria-labelledby="market-heading"></div>
+</div>
+<details id="method"><summary>Come leggere i prezzi</summary>
+<p>Ogni carta del catalogo principale cartaceo conta una volta, con la sua stampa di riferimento. Set bonus, varianti aggiuntive e carte digitali sono esclusi. La media aritmetica dà lo stesso peso a ciascuna carta quotata. La mediana è il valore centrale e risente meno delle carte molto costose. I dati mancanti sono esclusi.</p>
+<p>La guida standard usa AVG1, AVG7 e AVG30 senza attribuire una finitura non verificata. La serie foil usa i campi specifici. Importi in euro senza spedizione e senza ulteriori filtri per lingua, condizioni o paese del venditore. I valori sono medie di Cardmarket, distinte dai minimi delle offerte e dal Price Trend.</p>
+<p>La variazione confronta due rilevazioni della stessa media e finitura sui soli prodotti quotati in entrambe. Il confronto 7/30 giorni usa finestre sovrapposte della stessa guida. Una sola rilevazione non basta per misurare un andamento storico.</p>
+<a href="https://news.cardmarket.com/en/Magic/were-making-the-price-guide-and-product-catalogue-available-for-download" target="_blank" rel="noopener">Fonte e frequenza della guida Cardmarket ↗</a></details>
+</div>
+<dialog id="market-card"><button id="close-preview">Chiudi</button><img alt=""></dialog>
+<div id="market-hover" hidden><img alt=""></div>
+</main></body></html>

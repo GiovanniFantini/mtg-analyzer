@@ -1,6 +1,20 @@
 {
+  "$schema": "../../schemas/ui.schema.json",
   "storageNote": "Pool separati per espansione. Esporta i salvataggi per conservarli.",
   "setLabels": {
-    "DFT": "Aetherdrift"
+    "DFT": "Aetherdrift",
+    "SPG": "Special Guests"
+  },
+  "analysisPresets": {
+    "crew": {
+      "keyword": "Crew"
+    },
+    "exhaust": {
+      "keyword": "Exhaust"
+    }
+  },
+  "analysisPresetLabels": {
+    "crew": "Esplora Crew",
+    "exhaust": "Esplora Exhaust"
   }
 }

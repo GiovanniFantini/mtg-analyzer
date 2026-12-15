@@ -1,6 +1,20 @@
 {
+  "$schema": "../../schemas/ui.schema.json",
   "storageNote": "Pool separati per espansione. Esporta i salvataggi per conservarli.",
   "setLabels": {
-    "ECL": "Eclissi di Lorwyn"
+    "ECL": "Eclissi di Lorwyn",
+    "SPG": "Special Guests"
+  },
+  "analysisPresets": {
+    "blight": {
+      "keyword": "Blight"
+    },
+    "vivid": {
+      "keyword": "Vivid"
+    }
+  },
+  "analysisPresetLabels": {
+    "blight": "Esplora Blight",
+    "vivid": "Esplora Vivid"
   }
 }

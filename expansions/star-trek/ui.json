@@ -1,4 +1,21 @@
 {
-  "storageNote": "Pool Star Trek separati da Reality Fracture. Esporta i salvataggi per conservarli.",
-  "searchExample": "Es. station, Spock, draw"
+  "$schema": "../../schemas/ui.schema.json",
+  "storageNote": "Pool separati per espansione. Esporta i salvataggi per conservarli.",
+  "searchExample": "Es. station, Spock, draw",
+  "setLabels": {
+    "TRK": "Star Trek",
+    "SDS": "Stardates"
+  },
+  "analysisPresets": {
+    "station": {
+      "keyword": "Station"
+    },
+    "strange-new-worlds": {
+      "keyword": "Strange new worlds"
+    }
+  },
+  "analysisPresetLabels": {
+    "station": "Esplora Station",
+    "strange-new-worlds": "Esplora Strange new worlds"
+  }
 }

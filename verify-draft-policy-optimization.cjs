@@ -3,10 +3,11 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const {fixture}=require('./tests/draft-policy-fixture.cjs'),policy=fs.readFileSync('draft-policy.js','utf8'),engine=fs.readFileSync('draft-engine.js','utf8');
 const fast="    if(!p.mana.cycling.length&&!p.mana.alternativeLand&&!direct(c).length){uses[c.id]=(uses[c.id]||[]).concat(entryUse);continue;}";
 assert.ok(policy.includes(fast));
-let reference=policy.replace(fast,'').replace('const cached=allocationCache.get(allocationKey);','const cached=null;').replace(/  const directColors=new Map\(\);\r?\n  function direct\(c\)\{[^\n]+\}/,"  function direct(c){const m=profile(c).mana;return [...new Set(m.abilities.filter(a=>!a.restricted).flatMap(a=>a.colors))];}");
+let reference=policy.replace(fast,'').replace('const cached=allocationCache.get(allocationKey);','const cached=null;').replace(/  const directColors=new Map\(\);\r?\n  function direct\(c\)\{[^\n]+\}/,"  function direct(c){const m=profile(c).mana;return [...new Set(m.abilities.filter(a=>!a.restricted&&!requiresMana(a)).flatMap(a=>a.colors))];}");
 assert.ok(!reference.includes('directColors'));
-const symbolStart=reference.indexOf('  function symbolChance('),symbolEnd=reference.indexOf('  function synergy(',symbolStart);
-reference=reference.slice(0,symbolStart)+fs.readFileSync('tests/fixtures/draft-symbol-chance-reference.js.txt','utf8')+reference.slice(symbolEnd);
+// Preserve the joint payment model in the uncached implementation.
+// Independent hand enumeration is in verify-draft-mana.cjs.
+reference=reference.replaceAll('if(jointCache.has(key))','if(false)').replaceAll('if(!jointCache.has(key))','if(true)');
 const groupStart=reference.indexOf('  function takeGroup('),groupEnd=reference.indexOf('  const api={byId',groupStart);
 reference=reference.slice(0,groupStart)+fs.readFileSync('tests/fixtures/draft-policy-group-reference.js.txt','utf8')+reference.slice(groupEnd);
 const load=source=>{const context=vm.createContext({module:{exports:{}}});vm.runInContext(source,context);return context.module.exports;};

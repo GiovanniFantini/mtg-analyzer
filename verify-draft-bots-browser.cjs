@@ -19,7 +19,7 @@ const fixture=JSON.parse(fs.readFileSync('tests/fixtures/draft-bots-v2.json','ut
   const readSave=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('mtg-draft-table-fra-v1')));
   const continued=await readSave();assert.equal(continued.engineVersion,2);assert.equal(continued.picks.length,20);
   await page.reload();await page.locator('#resume').click();assert.equal(await page.locator('#pool-count').innerText(),'(20)');
-  await page.locator('#reset').click();await page.locator('#seed').fill('bots-v3-browser');await page.locator('#start').click();
+  await page.locator('#reset').click();assert.equal(await page.inputValue('#policy-version'),'4');await page.selectOption('#policy-version','3');await page.locator('#seed').fill('bots-v3-browser');await page.locator('#start').click();
   assert.equal((await readSave()).engineVersion,3);
   const preview=page.locator('#pack .card-ref').first();
   await preview.hover();await page.locator('#card-hover').waitFor({state:'visible'});
@@ -33,9 +33,16 @@ const fixture=JSON.parse(fs.readFileSync('tests/fixtures/draft-bots-v2.json','ut
   const downloadPromise=page.waitForEvent('download');await page.locator('#export').click();const download=await downloadPromise;
   const exported=JSON.parse(fs.readFileSync(await download.path(),'utf8'));
   assert.equal(exported.engineVersion,3);assert.equal(exported.review.length,7);
+  const stale=await context.newPage();
+  await stale.goto(url);
+  await page.evaluate(()=>localStorage.setItem('mtg-draft-table-fra-v1','another-version'));
+  await stale.selectOption('#policy-version','3');
+  await stale.locator('#start').click();
+  assert.equal(await page.evaluate(()=>localStorage.getItem('mtg-draft-table-fra-v1')),'another-version');
+  await stale.close();
   const mobile=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
   await mobile.route('https://**/*',route=>route.abort());
-  const phone=await mobile.newPage();phone.on('pageerror',e=>errors.push(e.message));await phone.goto(url);await phone.locator('#start').tap();
+  const phone=await mobile.newPage();phone.on('pageerror',e=>errors.push(e.message));await phone.goto(url);await phone.locator('#start').tap();await phone.waitForFunction(()=>!document.querySelector('#start').disabled);
   await phone.locator('#pack .card-ref').first().tap();await phone.locator('#card-dialog').waitFor({state:'visible'});await phone.locator('#close-card').tap();
   assert.ok(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   assert.deepEqual(errors,[]);

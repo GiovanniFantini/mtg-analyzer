@@ -1,4 +1,5 @@
 {
+  "$schema": "../../schemas/ui.schema.json",
   "botExamples": {
     "power": "[[The Theorist, Jace Beleren]] è una scelta di potenza in blu: il profilo lo valuta senza correggere il costo di abbandonare altri colori.",
     "bomb": "Dopo [[The Theorist, Jace Beleren]], cerca una base blu. In bianco/blu, [[Surveillance Phantasm]] è una giocata difensiva iniziale che aiuta a proteggere il planeswalker.",
@@ -82,12 +83,16 @@
     },
     "removal": {
       "role": "Rimozione"
+    },
+    "surveil": {
+      "keyword": "Surveil"
     }
   },
   "analysisPresetLabels": {
     "early": "Creature comuni a 2 mana",
     "prepared": "Esplora Prepared",
-    "removal": "Esplora le rimozioni"
+    "removal": "Esplora le rimozioni",
+    "surveil": "Esplora Surveil"
   },
   "buildAroundLabel": "Casual Spike segnala questa carta come build-around.",
   "reportLabels": {
@@ -99,5 +104,17 @@
     "5": "Counterpick e risposte alle minacce",
     "6": "Esempi di draft e linee di gioco",
     "7": "Metodo, limiti e fonti"
+  },
+  "legacyRoutes": {
+    "Reality-Fracture-Sealed.html": "gallery",
+    "Reality-Fracture-Draft.html": "draft",
+    "Reality-Fracture-Analisi.html": "analysis",
+    "Reality-Fracture-Simulatore.html": "simulator",
+    "Reality-Fracture-Combo.html": "combos",
+    "Reality-Fracture-Discovery.html": "discovery",
+    "Reality-Fracture-Draft-Engine.html": "draft-engine",
+    "Reality-Fracture-Sealed.html#pool": "pool",
+    "Reality-Fracture-Sealed.html#strategy": "strategy",
+    "Reality-Fracture-Sealed.html#method": "method"
   }
 }

@@ -12,8 +12,12 @@ from urllib.parse import urlsplit, unquote
 
 
 class ExpansionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.registered={e.manifest['id']:e for e in load_expansions()}
+
     def setUp(self):
-        self.source=load_expansions()[0]
+        self.source=copy.deepcopy(self.registered['reality-fracture'])
         self.temp=tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.directory=Path(self.temp.name)
@@ -28,6 +32,92 @@ class ExpansionTests(unittest.TestCase):
         path.write_text(json.dumps(manifest),encoding='utf-8')
         return Expansion(path)
 
+    def test_analysis_profiles(self):
+        from build_expansion import render_tokens
+        for slug, expansion in self.registered.items():
+            with self.subTest(slug=slug):
+                ui = expansion.data['ui']
+                keywords = {k for c in expansion.cards if c['set'] == expansion.manifest['code']
+                            for k in c['keywords']}
+                buttons = render_tokens('{{analysisButtons:mechanics}}', expansion)
+                self.assertIn('early', ui['analysisPresets'])
+                for key, preset in ui['analysisPresets'].items():
+                    if 'keyword' in preset and 'set' not in preset:
+                        self.assertIn(preset['keyword'], keywords)
+                        self.assertIn(f'data-preset="{key}"', buttons)
+
+    def test_custom_ui_without_historical_profile(self):
+        from build_expansion import render_tokens
+        custom = self.fixture(lambda m,d: d.update(ui={
+            'analysisPresets': {'early': {'mana':'1'}, 'new': {'keyword':'A&B'}},
+            'analysisPresetLabels': {'early':'Costo uno'},
+            'legacyRoutes': {'old.html':'draft'}
+        }))
+        self.assertEqual(custom.runtime()['ui']['analysisPresets']['early'], {'mana':'1'})
+        self.assertIn('A&amp;B', render_tokens('{{analysisButtons:mechanics}}', custom))
+        self.assertNotIn('Prepared', render_tokens('{{analysisButtons:mechanics}}', custom))
+        self.assertEqual(configured_routes('"old.html"', custom),
+                         '"'+custom.manifest['presentation']['pages']['draft']['url']+'"')
+        for invalid in ([], {'bad':{}}, {'bad':{'mana':2}}, {'bad':{'other':'x'}}):
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, 'analysisPresets'):
+                self.fixture(lambda m,d: d['ui'].update(analysisPresets=invalid))
+
+    def test_registered_limited_profiles(self):
+        for slug, expansion in self.registered.items():
+            keywords = {k for c in expansion.cards for k in c['keywords']}
+            for key, event in expansion.data['limited']['events'].items():
+                with self.subTest(slug=slug, event=key):
+                    self.assertLessEqual(set(event.get('poolKeywords', [])), keywords)
+                    coverage = expansion.event_coverage(key)
+                    if not expansion.product_for(key).get('collation'):
+                        self.assertIsNone(coverage['activePrintings'])
+                        self.assertFalse(expansion.event_availability(key)['available'])
+                    if event['kind'] == 'sealed':
+                        self.assertNotIn('bots', coverage)
+                    else:
+                        self.assertEqual(len(coverage['bots']['seatStrategies']), event['seats']-1)
+                        if expansion.event_availability(key)['available']:
+                            self.assertEqual(coverage['bots']['unratedPrintings'], [])
+
+    def test_bot_seats_are_event_local(self):
+        e = self.registered['star-trek']
+        draft = e.data['limited']['events']['draft']
+        original = e.bot_seats('draft')
+        self.assertEqual(len(e.bot_seats('picktwo')), e.data['limited']['events']['picktwo']['seats']-1)
+        self.assertEqual(e.bot_seats('sealed'), [])
+        self.source.data['limited']['events']['draft']['botPolicy']['seatStrategies'] = ['force', 'power']
+        self.assertEqual(self.source.bot_seats('draft')[:3], ['force','power','force'])
+        self.assertEqual(e.bot_seats('draft'), original)
+        self.assertEqual(len(original), draft['seats']-1)
+        self.source.data['limited']['events']['draft']['botPolicy']['seatStrategies'] = ['unknown']
+        with self.assertRaisesRegex(ValueError, 'seatStrategies'):
+            self.source.validate()
+
+    def test_reject_cross_event_data(self):
+        sealed = self.source.data['limited']['events']['sealed']
+        sealed['botPolicy'] = {'schemaVersion':1}
+        with self.assertRaisesRegex(ValueError,'Sealed'):
+            self.source.validate()
+        del sealed['botPolicy']
+        sealed['poolKeywords'] = ['A','A']
+        with self.assertRaisesRegex(ValueError,'poolKeywords'):
+            self.source.validate()
+
+    def test_shared_profiles_and_renderer_contracts(self):
+        from unittest.mock import patch
+        with patch('expansion_data.read_json',return_value={'schemaVersion':1}):
+            with self.assertRaisesRegex(ValueError, 'bot-defaults.json: manca seatStrategies'):
+                self.source.bot_seats('draft')
+        for doc, fields in [('combos', ('colors','steps')), ('discovery', ('formats','sources','product'))]:
+            rows = self.source.data[doc]
+            row = (rows if doc=='combos' else rows['cards'])[0]
+            for key in fields:
+                with self.subTest(field=key):
+                    value = row.pop(key)
+                    with self.assertRaisesRegex(ValueError, doc+'.json'):
+                        self.source.validate()
+                    row[key] = value
+
     def test_incomplete_is_explicit(self):
         def incomplete(m,d):d['products']['products']['play']['collation']=None
         preview=self.fixture(incomplete)
@@ -35,6 +125,35 @@ class ExpansionTests(unittest.TestCase):
         self.assertFalse(preview.availability['draftTable']['available'])
         self.assertTrue(preview.data['cards']['complete'])
         self.assertTrue(any('collazione' in item.lower() for item in preview.availability['draftTable']['missing']))
+
+    def test_guides_without_statistical_report(self):
+        from build_expansion import render_tokens
+        e=self.registered['tarkir-dragonstorm']
+        self.assertTrue(e.availability['draftGuide']['available'])
+        self.assertIn('WBG',render_tokens('{{guide:draftOverview}}',e))
+        self.assertEqual(render_tokens('{{reportNav}}{{reportBody}}',e),'')
+        self.assertNotIn('Piano Limited',render_tokens('{{optionalFragment:gallery.strategy}}',e))
+        e=self.registered['foundations']
+        self.assertFalse(e.availability['sealedGuide']['available'])
+        summary = render_tokens('{{optionalFragment:gallery.strategy}}',e)
+        self.assertIn('Costruzione del pool',summary)
+        self.assertIn('La guida Sealed completa è in preparazione.</p></section>',summary)
+        self.assertIn('Disponibile',render_tokens('{{optionalFragment:method.panel-0}}',e))
+
+    def test_report_uses_existing_sections_in_numeric_order(self):
+        from build_expansion import render_tokens
+        self.source.data['guides']['fragments']={'draft.report-12':'ultimo','draft.report-2':'primo'}
+        self.assertEqual(render_tokens('{{reportBody}}',self.source),'primoultimo')
+        self.assertIn('#report-12',render_tokens('{{reportNav}}',self.source))
+
+    def test_empty_plans_and_invalid_summary(self):
+        self.source.data['guides']={'draftOverview':{'title':'Piani','intro':'Esempi'}}
+        for plan in self.source.data['archetypes'].values():
+            plan['plan']=' '
+        self.assertFalse(self.source.capabilities()['draftGuide']['available'])
+        self.source.data['guides']['sealedSummary']=[' ']
+        with self.assertRaisesRegex(ValueError,'sealedSummary'):
+            self.source.validate()
 
     def test_configured_practice_route_is_not_rewritten_to_sealed_simulator(self):
         pages=self.source.manifest['presentation']['pages']
@@ -155,7 +274,7 @@ class ExpansionTests(unittest.TestCase):
             self.fixture(lambda m,d:m['storage'].pop('draftPool'))
 
     def test_shared_preview_pool_storage_is_isolated_and_preserves_explicit_keys(self):
-        original=load_expansions()[1]
+        original=self.registered['star-trek']
         self.source=copy.deepcopy(original)
         for field in ('draftPool','sealedPool'):
             self.source.manifest['storage'].pop(field,None)

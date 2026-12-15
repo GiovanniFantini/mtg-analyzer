@@ -10,8 +10,34 @@ def inline(text):
     return re.sub(r'\*\*([^*]+)\*\*',r'<strong>\1</strong>',text)
 
 
+def render_overview(expansion):
+    plans=expansion.draft_plans()
+    if not plans or not expansion.availability['draftGuide']['available']:
+        return ''
+    overview=expansion.data['guides']['draftOverview']
+    parts=['<section id="draft-archetypes" class="report-section"><h2>',
+           html.escape(overview['title']),'</h2><p>',html.escape(overview['intro']),'</p>']
+    for key,plan in plans.items():
+        title=plan.get('theme') or plan.get('name') or key
+        heading=key if key==title else key+' · '+title
+        parts.append('<details><summary>'+html.escape(heading)+'</summary><p>'+html.escape(plan['plan'])+'</p>')
+        for field,label in (('core','Carte chiave'),('support','Supporti')):
+            if plan[field]:
+                parts.append('<p>'+label+' · '+html.escape(', '.join(plan[field]))+'</p>')
+        if plan.get('risk'):
+            parts.append('<p>'+html.escape(plan['risk'])+'</p>')
+        for note in plan.get('limitations',[]):
+            parts.append('<p class="small">'+html.escape(note)+'</p>')
+        parts.append('</details>')
+    return ''.join(parts)+'</section>'
+
+
 def render(expansion, feature):
     guides=expansion.data['guides']
+    if feature=='sealedSummary':
+        notice = '' if expansion.availability['sealedGuide']['available'] else '<p>La guida Sealed completa è in preparazione.</p>'
+        return '<section id="strategy"><h2>Costruzione del pool</h2>'+''.join('<p>'+html.escape(t)+'</p>' for t in guides.get('sealedSummary',[]))+notice+'</section>'
+    if feature=='draftOverview':return render_overview(expansion)
     if feature in ('limitedReview', 'sealedReview'):
         return render_limited(expansion, 'sealed' if feature=='sealedReview' else 'draft')
     if feature=='limitedImpact':
